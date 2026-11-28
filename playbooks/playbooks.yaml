@@ -1,0 +1,452 @@
+collection: Teams Forms Lab
+description: |
+  Teams SOC and NOC question flows for the standalone listener. Each manual input is
+  delivered to Teams as an Adaptive Card by the listener sender and answered by a click
+  (Bot Framework) or resumed directly through the FortiSOAR manual-input API.
+visible: true
+
+playbooks:
+  - name: Teams Ask One Question
+    description: Reusable child. Card spec in (question_kind, question_title, question_detail, question_label, question_required); the answer comes out as vars.steps.Ask_One_Question.answer.
+    is_active: true
+    parameters:
+      question_kind: string
+      question_title: string
+      question_detail: string
+      question_label: string
+      question_required: string
+    steps:
+      - name: Start
+        type: start
+        inputVariables:
+          - name: question_kind
+          - name: question_title
+          - name: question_detail
+          - name: question_label
+          - name: question_required
+        next: Route Kind
+      - name: Route Kind
+        type: decision
+        conditions:
+          - display: "text"
+            when: "{{ vars.input.params.question_kind == 'text' }}"
+            next: Ask Text
+          - display: "textarea"
+            when: "{{ vars.input.params.question_kind == 'textarea' }}"
+            next: Ask Textarea
+          - display: "integer"
+            when: "{{ vars.input.params.question_kind == 'integer' }}"
+            next: Ask Integer
+          - display: "email"
+            when: "{{ vars.input.params.question_kind == 'email' }}"
+            next: Ask Email
+          - display: "url"
+            when: "{{ vars.input.params.question_kind == 'url' }}"
+            next: Ask Url
+          - display: "checkbox"
+            when: "{{ vars.input.params.question_kind == 'checkbox' }}"
+            next: Ask Checkbox
+          - display: "datetime"
+            when: "{{ vars.input.params.question_kind == 'datetime' }}"
+            next: Ask Datetime
+        default: Ask Text
+      - name: Ask Text
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: text
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Text
+      - name: Ask Textarea
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: textarea
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Textarea
+      - name: Ask Integer
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: integer
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Integer
+      - name: Ask Email
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: email
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Email
+      - name: Ask Url
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: url
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Url
+      - name: Ask Checkbox
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: checkbox
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Checkbox
+      - name: Ask Datetime
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: answer
+            kind: datetime
+            label: "Answer"
+            required: true
+        options:
+          - display: "Submit"
+            primary: true
+            next: Export Datetime
+      - name: Export Text
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Text.input.answer }}"
+      - name: Export Textarea
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Textarea.input.answer }}"
+      - name: Export Integer
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Integer.input.answer }}"
+      - name: Export Email
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Email.input.answer }}"
+      - name: Export Url
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Url.input.answer }}"
+      - name: Export Checkbox
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Checkbox.input.answer }}"
+      - name: Export Datetime
+        type: set_variable
+        vars:
+          answer: "{{ vars.steps.Ask_Datetime.input.answer }}"
+
+  - name: SOC Containment and Handoff
+    parameters:
+      incident_ref: string
+      team_id: string
+    description: SOC flow. Containment approval with reason, phishing verdict and action, severity and assignee, team lookup for high severity, shift handoff.
+    is_active: true
+    steps:
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "SOC: Containment and Handoff"
+        inputVariables:
+          - name: incident_ref
+          - name: team_id
+        next: Containment Approval
+      - name: Containment Approval
+        type: manual_input
+        title: "Approve containment of the incident?"
+        description: "Give a reason. Approve starts containment; reject records the decision and moves to handoff."
+        is_approval: true
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: reason
+            kind: textarea
+            label: "Reason"
+            required: true
+        options:
+          - display: "Approve"
+            primary: true
+            next: Phishing Verdict
+          - display: "Reject"
+            next: Record Rejection
+      - name: Record Rejection
+        type: set_variable
+        vars:
+          outcome: "containment rejected"
+        next: Shift Handoff Note
+      - name: Phishing Verdict
+        type: manual_input
+        title: "Phishing verdict for the reported message"
+        description: "Choose the verdict. Phishing asks for the action taken."
+        external_channel_list:
+          - "CHANNEL_IRI"
+        options:
+          - display: "Phishing"
+            primary: true
+            next: Action Detail
+          - display: "Benign"
+            next: Severity and Assignee
+          - display: "Unsure"
+            next: Severity and Assignee
+      - name: Action Detail
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "textarea"
+        question_title: "Describe the action taken"
+        question_detail: "Block sender, quarantine, reset password, or none, and why."
+        question_label: "Action"
+        question_required: "true"
+        next: Severity and Assignee
+      - name: Severity and Assignee
+        type: manual_input
+        title: "Severity and assignee"
+        description: "Set the severity and who owns the incident next."
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: severity
+            kind: select
+            label: "Severity"
+            required: true
+            options: ["Low", "Medium", "High", "Critical"]
+          - name: assignee
+            kind: email
+            label: "Assignee email"
+            required: true
+        options:
+          - display: "Save"
+            primary: true
+            next: Severity Decision
+      - name: Severity Decision
+        type: decision
+        conditions:
+          - display: "High or critical"
+            when: "{{ vars.steps.Severity_and_Assignee.input.severity in ['High', 'Critical'] }}"
+            next: Team Lookup
+        default: Shift Handoff Note
+      - name: Team Lookup
+        type: connector
+        connector: microsoft-teams-v2
+        operation: get_team
+        config: "M365 Lab"
+        params:
+          group_id: "{{ vars.input.params.team_id }}"
+        next: Shift Handoff Note
+      - name: Shift Handoff Note
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "textarea"
+        question_title: "Shift handoff note"
+        question_detail: "What the next shift must know about this incident."
+        question_label: "Handoff note"
+        question_required: "true"
+        next: Escalate To Next Shift
+      - name: Escalate To Next Shift
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "checkbox"
+        question_title: "Escalate to the next shift?"
+        question_detail: "Tick to flag this incident for the next shift."
+        question_label: "Escalate"
+        question_required: "false"
+        next: Handoff Decision
+      - name: Handoff Decision
+        type: decision
+        conditions:
+          - display: "Escalate"
+            when: "{{ vars.steps.Escalate_To_Next_Shift.answer in [true, 'true', 'True'] }}"
+            next: Set Outcome
+        default: Set Outcome
+      - name: Set Outcome
+        type: set_variable
+        vars:
+          outcome: "handoff recorded"
+        next: SOC End
+      - name: SOC End
+        type: end
+
+  - name: NOC Change and Outage
+    parameters:
+      change_ref: string
+      team_id: string
+    description: NOC flow. Maintenance-window approval with a window start, outage acknowledgement with ETA, customer impact, and on-call escalation accept or decline.
+    is_active: true
+    steps:
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "NOC: Change and Outage"
+        inputVariables:
+          - name: change_ref
+          - name: team_id
+        next: Window Start
+      - name: Window Start
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "datetime"
+        question_title: "Maintenance window start"
+        question_detail: "Pick the date and time the window opens."
+        question_label: "Window start"
+        question_required: "true"
+        next: Change Approval
+      - name: Change Approval
+        type: manual_input
+        title: "Approve the change in this maintenance window?"
+        description: "Approve to proceed; reject to cancel the window. Give a reason."
+        is_approval: true
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: reason
+            kind: textarea
+            label: "Reason"
+            required: true
+        options:
+          - display: "Approve"
+            primary: true
+            next: Outage Ack
+          - display: "Reject"
+            next: Change Rejected
+      - name: Change Rejected
+        type: set_variable
+        vars:
+          outcome: "change rejected"
+        next: NOC End
+      - name: Outage Ack
+        type: manual_input
+        title: "Acknowledge the outage"
+        description: "Acknowledge to take ownership. You will be asked for an ETA next."
+        external_channel_list:
+          - "CHANNEL_IRI"
+        options:
+          - display: "Acknowledge"
+            primary: true
+            next: ETA
+      - name: ETA
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "datetime"
+        question_title: "ETA for restoration"
+        question_detail: "When service is expected back."
+        question_label: "ETA"
+        question_required: "true"
+        next: Customer Impact
+      - name: Customer Impact
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "checkbox"
+        question_title: "Customer-facing impact?"
+        question_detail: "Tick if customers are affected."
+        question_label: "Customer impact"
+        question_required: "false"
+        next: Impact Decision
+      - name: Impact Decision
+        type: decision
+        conditions:
+          - display: "Customer impact"
+            when: "{{ vars.steps.Customer_Impact.answer in [true, 'true', 'True'] }}"
+            next: Notify Team
+        default: Escalation
+      - name: Notify Team
+        type: connector
+        connector: microsoft-teams-v2
+        operation: get_team
+        config: "M365 Lab"
+        params:
+          group_id: "{{ vars.input.params.team_id }}"
+        next: Escalation
+      - name: Escalation
+        type: manual_input
+        title: "On-call escalation"
+        description: "Accept to take the escalation (give minutes to acknowledge), or decline with a reason."
+        external_channel_list:
+          - "CHANNEL_IRI"
+        options:
+          - display: "Accept"
+            primary: true
+            next: Minutes To Ack
+          - display: "Decline"
+            next: Decline Reason
+      - name: Minutes To Ack
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "integer"
+        question_title: "Minutes to acknowledge"
+        question_detail: "How many minutes until you acknowledge the page."
+        question_label: "Minutes"
+        question_required: "true"
+        next: NOC Done
+      - name: Decline Reason
+        type: workflow_reference
+        target: "Teams Ask One Question"
+        apply_async: false
+        question_kind: "textarea"
+        question_title: "Why are you declining?"
+        question_detail: "Say who should take it instead."
+        question_label: "Reason"
+        question_required: "true"
+        next: NOC Done
+      - name: NOC Done
+        type: set_variable
+        vars:
+          outcome: "noc complete"
+        next: NOC End
+      - name: NOC End
+        type: end
