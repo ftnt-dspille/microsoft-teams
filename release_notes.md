@@ -1,3 +1,7 @@
+#### Version 4.0.2
+- Dropdowns for Team/Group, Channel and User in the operations that take them. The lists come from Graph (Team/Group, Channel for the Team/Group ID picked, User), shown as "Name [id]". A bare ID still works.
+- Four hidden populating operations back the dropdowns: list_team_options, list_group_options, list_user_options, list_channel_options.
+
 #### Version 4.0.1
 - A 404 from Microsoft Graph now raises a ConnectorError with the status and the Graph message. It is no longer returned as {"message": "Not Found"}, which playbooks read as a successful result.
 - A 429 (throttled) is retried up to 3 times, waiting for the Retry-After seconds (default 5, capped at 60), before it is raised.

@@ -5,6 +5,7 @@
   Copyright end """
 
 import json
+import re
 import random
 import string
 from time import sleep as _real_sleep
@@ -874,6 +875,74 @@ def _check_health(config, connector_info={}, config_id=None):
         raise ConnectorError(str(err))
 
 
+
+# ---------------------------------------------------------------------------
+# Dropdown option providers (apiOperation). Each returns a plain list of
+# "Display name [id]" strings. Actions strip the "[id]" back out (a bare id
+# is accepted as well), see _accept_picker_value.
+# ---------------------------------------------------------------------------
+PICKER_OPS = {"list_team_options", "list_group_options", "list_user_options", "list_channel_options"}
+_PICKER_ID_RE = re.compile(r'^(?P<name>.*\S)\s*\[(?P<id>[^\[\]]+)\]$')
+_PICKER_PARAM_KEYS = ("group_id", "channel_id", "user_id", "owner_id", "id")
+_PICKER_LIMIT = 100
+
+
+def _picker_labels(resp):
+    items = resp.get('value', []) if isinstance(resp, dict) else []
+    labels = []
+    for item in items:
+        if not isinstance(item, dict) or not item.get('id'):
+            continue
+        name = item.get('displayName') or item.get('userPrincipalName') or item['id']
+        labels.append('{0} [{1}]'.format(name, item['id']))
+    return labels
+
+
+def list_team_options(config, params, connector_info):
+    resp = api_request("GET", "/groups", connector_info, config, params={
+        '$filter': "resourceProvisioningOptions/Any(x:x eq 'Team')",
+        '$select': 'id,displayName', '$top': _PICKER_LIMIT})
+    return _picker_labels(resp)
+
+
+def list_group_options(config, params, connector_info):
+    resp = api_request("GET", "/groups", connector_info, config, params={
+        '$select': 'id,displayName', '$top': _PICKER_LIMIT})
+    return _picker_labels(resp)
+
+
+def list_user_options(config, params, connector_info):
+    resp = api_request("GET", "/users", connector_info, config, params={
+        '$select': 'id,displayName,userPrincipalName', '$top': _PICKER_LIMIT})
+    return _picker_labels(resp)
+
+
+def list_channel_options(config, params, connector_info):
+    # Cascading: the UI passes the sibling Team/Group ID in params (apiOnchange).
+    group_id = _accept_picker_value(dict(params or {})).get('group_id')
+    if not group_id:
+        return []
+    resp = api_request("GET", '/teams/{0}/channels'.format(group_id), connector_info, config, params={
+        '$select': 'id,displayName'})
+    return _picker_labels(resp)
+
+
+def _accept_picker_value(params):
+    for key in _PICKER_PARAM_KEYS:
+        value = params.get(key)
+        if isinstance(value, str):
+            match = _PICKER_ID_RE.match(value.strip())
+            if match:
+                params[key] = match.group('id')
+    return params
+
+
+def _picker_tolerant(fn):
+    def wrapper(config, params, connector_info):
+        return fn(config, _accept_picker_value(dict(params or {})), connector_info)
+    wrapper.__name__ = fn.__name__
+    return wrapper
+
 operations = {
     'create_user': create_user,
     'list_users': list_users,
@@ -912,4 +981,11 @@ operations = {
     'get_users_all_messages': get_users_all_messages,
     'get_replies_to_channel_message': get_replies_to_channel_message,
     'execute_api_request': execute_api_request,
+    'list_team_options': list_team_options,
+    'list_group_options': list_group_options,
+    'list_user_options': list_user_options,
+    'list_channel_options': list_channel_options,
 }
+
+# Action ops accept a picker's 'Name [id]' value as well as a bare id.
+operations = {k: (v if k in PICKER_OPS else _picker_tolerant(v)) for k, v in operations.items()}

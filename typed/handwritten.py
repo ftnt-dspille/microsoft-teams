@@ -50,3 +50,13 @@ class ExecuteApiRequestOutput(_HwOut):
     """Raw Graph JSON. Empty on 204. A 404 raises a ConnectorError (no value is returned)."""
 
     message: Optional[str] = None
+
+
+class PickerOut(BaseModel):
+    """Output of a dropdown option provider: a plain list of "Name [id]" strings.
+
+    The offline mock is a Graph collection, so the shape is permissive on the items.
+    """
+    model_config = ConfigDict(extra="allow")
+
+    value: list[Any] = Field(default_factory=list)

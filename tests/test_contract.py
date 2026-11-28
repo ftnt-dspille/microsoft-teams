@@ -34,7 +34,7 @@ def _operations_map_keys() -> set[str]:
 
 def test_info_identity():
     assert INFO["name"] == "microsoft-teams-v2"
-    assert INFO["version"] == "4.0.1"
+    assert INFO["version"] == "4.0.2"
 
 
 def test_every_op_has_input_and_output_models():
@@ -48,9 +48,9 @@ def test_operations_map_matches_info():
     assert set(OPS) == _operations_map_keys()
 
 
-def test_op_count_is_37():
-    # 36 stock ops plus execute_api_request.
-    assert len(OPS) == 37
+def test_op_count_is_41():
+    # 36 stock ops, execute_api_request and four dropdown option providers.
+    assert len(OPS) == 41
 
 
 @pytest.mark.parametrize("op", OPS)

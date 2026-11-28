@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "op": "list_channel_options",
+    "provenance": "synthetic-shape",
+    "basis": "Graph collection shape for a dropdown option provider; values are synthetic"
+  },
+  "value": [
+    {
+      "id": "19:synthetic-channel@thread.tacv2",
+      "displayName": "General"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any, ClassVar, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from .handwritten import ExecuteApiRequestInput, ExecuteApiRequestOutput, PickerOut  # noqa: E402
 
 
 class _In(BaseModel):
@@ -481,7 +482,42 @@ class SendMessageOrApprovalFormToBotOutput(ResourceOut):
     """Output of send_message_or_approval_form_to_bot."""
 
 
-from .handwritten import ExecuteApiRequestInput, ExecuteApiRequestOutput  # noqa: E402
+
+class ListTeamOptionsInput(_In):
+    pass
+
+
+class ListTeamOptionsOutput(PickerOut):
+    """Output of list_team_options."""
+
+
+
+class ListGroupOptionsInput(_In):
+    pass
+
+
+class ListGroupOptionsOutput(PickerOut):
+    """Output of list_group_options."""
+
+
+
+class ListUserOptionsInput(_In):
+    pass
+
+
+class ListUserOptionsOutput(PickerOut):
+    """Output of list_user_options."""
+
+
+
+class ListChannelOptionsInput(_In):
+    group_id: Optional[str] = Field(None)
+
+
+class ListChannelOptionsOutput(PickerOut):
+    """Output of list_channel_options."""
+
+
 
 
 OPERATION_MODELS = {
@@ -521,5 +557,9 @@ OPERATION_MODELS = {
     "delete_meeting": (DeleteMeetingInput, DeleteMeetingOutput),
     "send_chat": (SendChatInput, SendChatOutput),
     "send_message_or_approval_form_to_bot": (SendMessageOrApprovalFormToBotInput, SendMessageOrApprovalFormToBotOutput),
+    "list_team_options": (ListTeamOptionsInput, ListTeamOptionsOutput),
+    "list_group_options": (ListGroupOptionsInput, ListGroupOptionsOutput),
+    "list_user_options": (ListUserOptionsInput, ListUserOptionsOutput),
+    "list_channel_options": (ListChannelOptionsInput, ListChannelOptionsOutput),
     "execute_api_request": (ExecuteApiRequestInput, ExecuteApiRequestOutput),
 }

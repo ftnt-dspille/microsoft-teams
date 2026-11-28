@@ -3,7 +3,7 @@
   "category": "Communication and Coordination",
   "name": "microsoft-teams-v2",
   "label": "Microsoft Teams v2",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "publisher": "Fortinet",
   "cs_approved": true,
   "cs_compatible": true,
@@ -759,12 +759,13 @@
         {
           "title": "Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the group whose details you want to retrieve from Microsoft Teams. NOTE: If you do not specify this parameter, then details of all the groups are returned.",
+          "type": "select",
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
           "tooltip": "Specify the ID of the group whose details you want to retrieve from Microsoft Teams. NOTE: If you do not specify this parameter, then details of all the groups are returned.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_group_options"
         },
         {
           "title": "Custom Properties",
@@ -872,12 +873,13 @@
         {
           "title": "Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the group that you want to delete from Microsoft Teams. NOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
           "tooltip": "Specify the ID of the group that you want to delete from Microsoft Teams. NOTE: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_group_options"
         }
       ],
       "output_schema": {
@@ -935,10 +937,11 @@
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "group_id",
-          "description": "Specify the ID of the group whose group owner details you want to retrieve from Microsoft Teams.",
-          "tooltip": "Specify the ID of the group whose group owner details you want to retrieve from Microsoft Teams."
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
+          "tooltip": "Specify the ID of the group whose group owner details you want to retrieve from Microsoft Teams.",
+          "apiOperation": "list_group_options"
         },
         {
           "title": "Custom Properties",
@@ -984,12 +987,13 @@
         {
           "title": "Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the group in Microsoft Teams from which you want to remove the specific user as a group owner.",
+          "type": "select",
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
           "tooltip": "Specify the ID of the group in Microsoft Teams from which you want to remove the specific user as a group owner.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_group_options"
         },
         {
           "title": "Owner ID",
@@ -1022,22 +1026,24 @@
         {
           "title": "Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the group in Microsoft Teams to which you want to add the specific user as a member.",
+          "type": "select",
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
           "tooltip": "Specify the ID of the group in Microsoft Teams to which you want to add the specific user as a member.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_group_options"
         },
         {
           "title": "User ID",
           "name": "user_id",
-          "type": "text",
-          "description": "Specify the ID of the user who you want to add as a member of the specified group in Microsoft Teams.",
+          "type": "select",
+          "description": "Specify the user from the list (display name and UPN). The bare user ID is also accepted. ",
           "tooltip": "Specify the ID of the user who you want to add as a member of the specified group in Microsoft Teams.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_user_options"
         }
       ],
       "output_schema": {
@@ -1060,22 +1066,24 @@
         {
           "title": "Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the group whose direct members you want to retrieve from Microsoft Teams.",
+          "type": "select",
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
           "tooltip": "Specify the ID of the group whose direct members you want to retrieve from Microsoft Teams.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_group_options"
         },
         {
           "title": "User ID",
           "name": "user_id",
-          "type": "text",
-          "description": "Specify the ID of the member belonging to the specified group whose details you want to retrieve from Microsoft Teams.",
+          "type": "select",
+          "description": "Specify the user from the list (display name and UPN). The bare user ID is also accepted. ",
           "tooltip": "Specify the ID of the member belonging to the specified group whose details you want to retrieve from Microsoft Teams.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_user_options"
         },
         {
           "title": "Custom Properties",
@@ -1143,23 +1151,25 @@
       "parameters": [
         {
           "title": "Group ID",
-          "type": "text",
+          "type": "select",
           "name": "group_id",
-          "description": "Specify the ID of the group which you want to remove from the specified member of that group.",
+          "description": "Specify the Microsoft 365 group from the list. The bare group ID is also accepted.",
           "tooltip": "Specify the ID of the group which you want to remove from the specified member of that group.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_group_options"
         },
         {
           "title": "User ID",
           "name": "user_id",
-          "type": "text",
-          "description": "Specify the ID of the user who you want to remove as the group member of the specified group in Microsoft Teams.",
+          "type": "select",
+          "description": "Specify the user from the list (display name and UPN). The bare user ID is also accepted. ",
           "tooltip": "Specify the ID of the user who you want to remove as the group member of the specified group in Microsoft Teams.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_user_options"
         }
       ],
       "output_schema": {
@@ -1182,12 +1192,13 @@
         {
           "title": "Team/Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the team or group in which you want to create a new channel in Microsoft Teams. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the team from the list. The list shows Microsoft Teams teams (not all groups); the bare team ID is also accepted.",
           "tooltip": "Specify the ID of team or group in that you want to create a new channel in Microsoft Teams. Note: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_team_options"
         },
         {
           "title": "Channel Name",
@@ -1257,22 +1268,25 @@
         {
           "title": "Team/Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the team or group that contains the channel whose information you want to retrieve from Microsoft Teams. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the team from the list. The list shows Microsoft Teams teams (not all groups); the bare team ID is also accepted.",
           "tooltip": "Specify the ID of the team or group that contains the channel whose information you want to retrieve from Microsoft Teams. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_team_options"
         },
         {
           "title": "Channel ID",
           "name": "channel_id",
-          "type": "text",
-          "description": "Specify the ID of the channel whose information you want to retrieve from Microsoft Teams.",
+          "type": "select",
+          "description": "Specify the channel of the selected team from the list. The list refreshes when the Team/Group ID changes. The bare channel ID is also accepted.",
           "tooltip": "Specify the ID of the channel whose information you want to retrieve from Microsoft Teams.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
         },
         {
           "title": "Custom Properties",
@@ -1338,22 +1352,25 @@
         {
           "title": "Team/Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the team or group in Microsoft Teams from which you want to retrieve messages from the specified channel. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the team from the list. The list shows Microsoft Teams teams (not all groups); the bare team ID is also accepted.",
           "tooltip": "Specify the ID of the team or group in Microsoft Teams from which you want to retrieve messages from the specified channel. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_team_options"
         },
         {
           "title": "Channel ID",
           "name": "channel_id",
-          "type": "text",
-          "description": "Specify the ID of the channel in Microsoft Teams from which you retrieve messages.",
+          "type": "select",
+          "description": "Specify the channel of the selected team from the list. The list refreshes when the Team/Group ID changes. The bare channel ID is also accepted.",
           "tooltip": "Specify the ID of the channel in Microsoft Teams from which you retrieve messages.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
         },
         {
           "title": "Message ID",
@@ -1538,22 +1555,25 @@
         {
           "title": "Team/Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the team or group in Microsoft Teams for which you want to retrieve a list of replies to channel messages. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the team from the list. The list shows Microsoft Teams teams (not all groups); the bare team ID is also accepted.",
           "tooltip": "Specify the ID of the team or group in Microsoft Teams for which you want to retrieve a list of replies to channel messages. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_team_options"
         },
         {
           "title": "Channel ID",
           "name": "channel_id",
-          "type": "text",
-          "description": "Specify the ID of the Microsoft Teams channel for which you want to retrieve a list of replies to messages.",
+          "type": "select",
+          "description": "Specify the channel of the selected team from the list. The list refreshes when the Team/Group ID changes. The bare channel ID is also accepted.",
           "tooltip": "Specify the ID of the Microsoft Teams channel for which you want to retrieve a list of replies to messages.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
         },
         {
           "title": "Message ID",
@@ -1753,22 +1773,25 @@
         {
           "title": "Team/Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the team or group in Microsoft Teams to whom you want to send the group message. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the team from the list. The list shows Microsoft Teams teams (not all groups); the bare team ID is also accepted.",
           "tooltip": "Specify the ID of the team or group in Microsoft Teams to whom you want to send the group message. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_team_options"
         },
         {
           "title": "Channel ID",
           "name": "channel_id",
-          "type": "text",
-          "description": "Specify the ID of the channel in Microsoft Teams on which you want to send the message.",
+          "type": "select",
+          "description": "Specify the channel of the selected team from the list. The list refreshes when the Team/Group ID changes. The bare channel ID is also accepted.",
           "tooltip": "Specify the ID of the channel in Microsoft Teams on which you want to send the message.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
         },
         {
           "title": "Message Type",
@@ -2140,12 +2163,13 @@
         {
           "title": "User ID",
           "name": "user_id",
-          "type": "text",
-          "description": "Specify the ID of the user whose teams' membership information you want to retrieve from Microsoft Teams. \nNOTE: If the connector is configured using authentication tokens retrieved using the \"Without a User – Application Permission\" option, then is action works for all users by specifying the specific user ID. If the connector is configured using authentication tokens retrieved using the \"On behalf of User – Delegate Permission\" option, then only the current user is considered, and there is no need to specify the user ID. For more information, see the Getting Access Tokens section.",
+          "type": "select",
+          "description": "Specify the user from the list (display name and UPN). The bare user ID is also accepted. ",
           "tooltip": "Specify the ID of the user whose teams' membership information you want to retrieve from Microsoft Teams. Note: For application permissions, it works for all users by specifying the specific user ID and with delegate permissions, only current user is considered, no need to specify user ID for delegate permissions.",
           "required": false,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_user_options"
         }
       ],
       "output_schema": {
@@ -2186,12 +2210,13 @@
         {
           "title": "Team/Group ID",
           "name": "group_id",
-          "type": "text",
-          "description": "Specify the ID of the team or group whose detailed information you want to retrieve from Microsoft Teams. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
+          "type": "select",
+          "description": "Specify the team from the list. The list shows Microsoft Teams teams (not all groups); the bare team ID is also accepted.",
           "tooltip": "Specify the ID of the team or group whose detailed information you want to retrieve from Microsoft Teams. \nNOTE: Every team is associated with a group and the group has the same ID as the team.",
           "required": true,
           "editable": true,
-          "visible": true
+          "visible": true,
+          "apiOperation": "list_team_options"
         },
         {
           "title": "Custom Properties",
@@ -3176,6 +3201,60 @@
         }
       ],
       "output": "Raw Graph JSON response."
+    },
+    {
+      "title": "Get Team Options (dropdown)",
+      "operation": "list_team_options",
+      "description": "Lists Microsoft Teams teams for the Team/Group dropdown.",
+      "category": "investigation",
+      "annotation": "list_team_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {}
+    },
+    {
+      "title": "Get Group Options (dropdown)",
+      "operation": "list_group_options",
+      "description": "Lists Microsoft 365 groups for the Group dropdown.",
+      "category": "investigation",
+      "annotation": "list_group_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {}
+    },
+    {
+      "title": "Get User Options (dropdown)",
+      "operation": "list_user_options",
+      "description": "Lists users for the User dropdown.",
+      "category": "investigation",
+      "annotation": "list_user_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {}
+    },
+    {
+      "title": "Get Channel Options (dropdown)",
+      "operation": "list_channel_options",
+      "description": "Lists the channels of the Team/Group ID sibling for the Channel dropdown.",
+      "category": "investigation",
+      "annotation": "list_channel_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [
+        {
+          "title": "Team/Group ID",
+          "name": "group_id",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "description": "Sibling value supplied by the UI (apiOnchange)."
+        }
+      ],
+      "output_schema": {}
     }
   ]
 }

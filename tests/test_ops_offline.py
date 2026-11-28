@@ -120,6 +120,9 @@ def test_success_mock_round_trips_through_op(op, fake_http):
     fake_http["response"] = _Resp(status, None if status == 204 else body)
     if op == "execute_api_request":
         params = {"method": "GET", "endpoint": "/users"}
+    elif op == "list_channel_options":
+        # The channel list is cascading: it needs its sibling Team/Group ID.
+        params = {"group_id": "00000000-0000-0000-0000-000000000001"}
     else:
         params = _minimal_params(op)
     if op == "login":

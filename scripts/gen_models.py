@@ -32,6 +32,8 @@ EMPTY_OPS = {
 }
 # Ops implemented by hand in typed/handwritten.py (not generated).
 HANDWRITTEN_OPS = {"execute_api_request"}
+# Dropdown option providers: they return a plain list of "Name [id]" strings to the UI.
+PICKER_OPS = {"list_team_options", "list_group_options", "list_user_options", "list_channel_options"}
 
 TYPE_MAP = {
     "text": "str",
@@ -88,6 +90,7 @@ def build() -> str:
         "from typing import Any, ClassVar, Literal, Optional",
         "",
         "from pydantic import BaseModel, ConfigDict, Field, model_validator",
+        "from .handwritten import ExecuteApiRequestInput, ExecuteApiRequestOutput, PickerOut  # noqa: E402",
         "",
         "",
         "class _In(BaseModel):",
@@ -158,7 +161,9 @@ def build() -> str:
             lines.append("    CONDITIONAL: ClassVar[dict] = " + repr(conditional))
         lines.append("")
         lines.append("")
-        if op in COLLECTION_OPS:
+        if op in PICKER_OPS:
+            base = "PickerOut"
+        elif op in COLLECTION_OPS:
             base = "CollectionOut"
         elif op in EMPTY_OPS:
             base = "EmptyOut"
@@ -168,7 +173,6 @@ def build() -> str:
         lines.append(f'    """Output of {op}."""')
         lines.append("")
     lines.append("")
-    lines.append("from .handwritten import ExecuteApiRequestInput, ExecuteApiRequestOutput  # noqa: E402")
     lines.append("")
     lines.append("")
     lines.append("OPERATION_MODELS = {")

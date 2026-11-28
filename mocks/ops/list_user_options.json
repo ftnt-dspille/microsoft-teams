@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "op": "list_user_options",
+    "provenance": "synthetic-shape",
+    "basis": "Graph collection shape for a dropdown option provider; values are synthetic"
+  },
+  "value": [
+    {
+      "id": "00000000-0000-0000-0000-000000000003",
+      "displayName": "Synthetic User C",
+      "userPrincipalName": "user.c@example.com"
+    }
+  ]
+}

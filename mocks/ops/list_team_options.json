@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "op": "list_team_options",
+    "provenance": "synthetic-shape",
+    "basis": "Graph collection shape for a dropdown option provider; values are synthetic"
+  },
+  "value": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "displayName": "Synthetic Team A"
+    }
+  ]
+}
