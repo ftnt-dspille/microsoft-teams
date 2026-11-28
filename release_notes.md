@@ -1,3 +1,6 @@
+#### Version 4.0.3
+- The bot listener is optional. listener/auth_util is a compiled module; the connector imports it lazily, so the connector loads and every non-bot operation runs without it. The bot relay operation returns a clear error when the listener is not installed.
+
 #### Version 4.0.2
 - Dropdowns for Team/Group, Channel and User in the operations that take them. The lists come from Graph (Team/Group, Channel for the Team/Group ID picked, User), shown as "Name [id]". A bare ID still works.
 - Four hidden populating operations back the dropdowns: list_team_options, list_group_options, list_user_options, list_channel_options.
