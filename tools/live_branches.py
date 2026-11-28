@@ -5,7 +5,10 @@ pyfsr run_and_wait, auto-answering each manual input by its prompt title (or the
 child's question title). The scratch team used by Team Lookup and Notify Team is
 created in the run and deleted at the end.
 
-    envrun <env-file> -- python tools/live_branches.py --scratch DIR
+    envrun <env-file> -- python tools/live_branches.py --scratch DIR [--only BRANCH,...]
+
+--only runs the named branches only (names as in the record) and merges their rows
+into docs/live-record.json "branches" without touching the others.
 
 Writes the run pk and visited steps per branch to DIR/branches-<tag>.json and the
 pk/status per branch into docs/live-record.json under "branches" (no identifiers).
@@ -22,7 +25,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 CONNECTOR = "microsoft-teams-v2"
-VERSION = "4.0.2"
+VERSION = "4.0.3"
 CONFIG = "M365 Lab"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASK = "Teams Ask One Question"
@@ -129,7 +132,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch", required=True)
     ap.add_argument("--instance", default="159")
+    ap.add_argument("--only", default="")
     args = ap.parse_args()
+    only = {b.strip() for b in args.only.split(",") if b.strip()}
     scratch = pathlib.Path(args.scratch)
     scratch.mkdir(parents=True, exist_ok=True)
     tag = secrets.token_hex(3)
@@ -147,7 +152,7 @@ def main() -> None:
     alicia = next(u for u in users if u["userPrincipalName"].lower().startswith("alicia"))
     domain = alicia["userPrincipalName"].split("@", 1)[1]
 
-    team_name = f"SOC Scratch Branch {tag}"
+    team_name = f"SOC Scratch Branch {tag}"  # the display name the Forms branches ask for
     _call(client, "create_team", {"displayName": team_name, "description": "scratch",
                                   "user_id": alicia["id"], "visibility": "Private"})
     tid = None
@@ -162,6 +167,8 @@ def main() -> None:
     out: list[dict] = []
     # Standalone child (Teams Ask One Question): one run per answer kind.
     for kind, value in ASK_ANSWERS.items():
+        if only:
+            break
         title = f"Branch {kind} question"
         _run(client, f"ask-{kind}", uuids[ASK],
              {"question_kind": kind, "question_title": title,
@@ -169,7 +176,7 @@ def main() -> None:
               "question_required": "true"},
              {title: value}, out)
 
-    soc_env = {"incident_ref": f"SCRATCH-{tag}", "team_id": tid}
+    soc_env = {"incident_ref": f"SCRATCH-{tag}"}
     assignee = alicia["userPrincipalName"]
     soc_cases = {
         "soc-reject": {"Approve containment of the incident?":
@@ -183,6 +190,8 @@ def main() -> None:
                                        "Severity and assignee":
                                        {"option": "Save", "inputs": {"severity": "High",
                                                                      "assignee": assignee}},
+                                       "Escalation team": {"option": "Save",
+                                                           "inputs": {"team_name": team_name}},
                                        "Shift handoff note": "scratch handoff",
                                        "Escalate to the next shift?": True},
         "soc-benign-low": {"Approve containment of the incident?":
@@ -202,9 +211,11 @@ def main() -> None:
                                 "Escalate to the next shift?": False},
     }
     for branch, answers in soc_cases.items():
+        if only and branch not in only:
+            continue
         _run(client, branch, uuids[SOC], soc_env, answers, out)
 
-    noc_env = {"change_ref": f"CHG-{tag}", "team_id": tid}
+    noc_env = {"change_ref": f"CHG-{tag}"}
     window = "2031-01-01T10:00:00Z"
     noc_cases = {
         "noc-reject": {"Maintenance window start": window,
@@ -216,6 +227,7 @@ def main() -> None:
                               "Acknowledge the outage": "Acknowledge",
                               "ETA for restoration": window,
                               "Customer-facing impact?": True,
+                              "Team to notify": {"option": "Save", "inputs": {"team_name": team_name}},
                               "On-call escalation": "Accept",
                               "Minutes to acknowledge": 15},
         "noc-no-impact-decline": {"Maintenance window start": window,
@@ -228,6 +240,8 @@ def main() -> None:
                                   "Why are you declining?": "scratch decline"},
     }
     for branch, answers in noc_cases.items():
+        if only and branch not in only:
+            continue
         _run(client, branch, uuids[NOC], noc_env, answers, out)
 
     _call(client, "delete_group", {"group_id": tid})
@@ -235,8 +249,12 @@ def main() -> None:
 
     rec_path = ROOT / "docs" / "live-record.json"
     record = json.loads(rec_path.read_text(encoding="utf-8"))
-    record["branches"] = [{"branch": r["branch"], "version": VERSION, "status": r["status"],
-                           "ref": r["pk"]} for r in out]
+    rows = [{"branch": r["branch"], "version": VERSION, "status": r["status"],
+             "ref": r["pk"]} for r in out]
+    if only:
+        kept = [b for b in record.get("branches", []) if b.get("branch") not in only]
+        rows = kept + rows
+    record["branches"] = rows
     rec_path.write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps({"total": len(out), "pass": sum(r["status"] == "pass" for r in out)}))
 

@@ -31,7 +31,7 @@
             "question_required"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795901339,
+          "lastModifyDate": 1795905134,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/997d28d7-4cc9-5143-8f5a-ead9956a0a25",
@@ -901,7 +901,7 @@
             "incident_ref"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795901339,
+          "lastModifyDate": 1795905134,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4aa444f9-ff30-5c71-96ad-a6f0ea7dcf80",
@@ -1330,7 +1330,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.0.2",
+                "version": "4.0.3",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Groups",
                 "step_variables": [],
@@ -1395,7 +1395,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
                 },
-                "version": "4.0.2",
+                "version": "4.0.3",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Team Details",
                 "step_variables": [],
@@ -1758,11 +1758,10 @@
           "singleRecordExecution": false,
           "remoteExecutableFlag": 0,
           "parameters": [
-            "change_ref",
-            "team_id"
+            "change_ref"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795901339,
+          "lastModifyDate": 1795905134,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/3c5f98c3-4f4d-53e3-9a3c-c3099c077c82",
@@ -1775,9 +1774,6 @@
                 "inputVariables": [
                   {
                     "name": "change_ref"
-                  },
-                  {
-                    "name": "team_id"
                   }
                 ],
                 "title": "NOC: Change and Outage",
@@ -1788,8 +1784,7 @@
                 "step_variables": {
                   "input": {
                     "params": {
-                      "change_ref": "{{vars.request.data[\"change_ref\"]}}",
-                      "team_id": "{{vars.request.data[\"team_id\"]}}"
+                      "change_ref": "{{vars.request.data[\"change_ref\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -2030,8 +2025,8 @@
                   {
                     "option": "Customer impact",
                     "condition": "{{ vars.steps.Customer_Impact.answer in [true, 'true', 'True'] }}",
-                    "step_iri": "/api/3/workflow_steps/ba1878b3-302f-5c35-804d-94ab47163b7b",
-                    "step_name": "Notify Team"
+                    "step_iri": "/api/3/workflow_steps/ebba904d-e4eb-538f-8145-66b241339311",
+                    "step_name": "Notify Team Name"
                   },
                   {
                     "option": "Else",
@@ -2050,6 +2045,143 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Notify Team Name",
+              "description": "Name the Teams team that takes this customer-facing outage. Use the team's display name.",
+              "arguments": {
+                "external_channel_list": [
+                  "CHANNEL_IRI"
+                ],
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "Team to notify",
+                    "description": "Name the Teams team that takes this customer-facing outage. Use the team's display name.",
+                    "inputVariables": [
+                      {
+                        "name": "team_name",
+                        "type": "string",
+                        "label": "Team name",
+                        "title": "Text",
+                        "usable": true,
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "text",
+                        "required": true,
+                        "_expanded": true,
+                        "templateUrl": "app/components/form/fields/input.html",
+                        "defaultValue": null,
+                        "_previousName": "",
+                        "playbookField": true,
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false,
+                        "requiredCondition": "required",
+                        "_addRequiredConditions": true
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "is_approval": false,
+                "isRecordLinked": false,
+                "owner_detail": {
+                  "isAssigned": false
+                },
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Save",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/7200a545-9bfd-5f2d-aaac-429b66228b16"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "unauthenticated_input": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
+              "group": null,
+              "uuid": "ebba904d-e4eb-538f-8145-66b241339311"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Notify Team",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-teams-v2",
+                "operation": "get_groups",
+                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
+                "params": {
+                  "custom_attributes": {
+                    "$select": "id,displayName",
+                    "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Notify_Team_Name.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
+                  }
+                },
+                "version": "4.0.3",
+                "name": "Microsoft Teams v2",
+                "operationTitle": "Get Groups",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1160",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7200a545-9bfd-5f2d-aaac-429b66228b16"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Notify Team Found",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Team found",
+                    "condition": "{{ (vars.steps.Find_Notify_Team.data.value | default([], true) | length) > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/ba1878b3-302f-5c35-804d-94ab47163b7b",
+                    "step_name": "Notify Team"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/19acb805-9eda-508b-9d21-819a22cb9cec",
+                    "step_name": "Notify Team Not Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1290",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "5c7c1e23-5a7e-54dc-b66f-90d5b2e57090"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Notify Team Not Found",
+              "description": null,
+              "arguments": {
+                "notify_outcome": "notify team not found"
+              },
+              "status": null,
+              "top": "1420",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "19acb805-9eda-508b-9d21-819a22cb9cec"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Notify Team",
               "description": null,
               "arguments": {
@@ -2057,16 +2189,16 @@
                 "operation": "get_team",
                 "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
                 "params": {
-                  "group_id": "{{ vars.input.params.team_id }}"
+                  "group_id": "{{ vars.steps.Find_Notify_Team.data.value[0].id }}"
                 },
-                "version": "4.0.2",
+                "version": "4.0.3",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Team Details",
                 "step_variables": [],
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "1030",
+              "top": "1420",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2118,7 +2250,7 @@
                 "unauthenticated_input": false
               },
               "status": null,
-              "top": "1160",
+              "top": "1550",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
               "group": null,
@@ -2140,7 +2272,7 @@
                 "workflowReference": "/api/3/workflows/ed2f545b-dfe1-5e77-99ce-7650a068f008"
               },
               "status": null,
-              "top": "1290",
+              "top": "1680",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
               "group": null,
@@ -2162,7 +2294,7 @@
                 "workflowReference": "/api/3/workflows/ed2f545b-dfe1-5e77-99ce-7650a068f008"
               },
               "status": null,
-              "top": "1290",
+              "top": "1680",
               "left": "880",
               "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
               "group": null,
@@ -2176,7 +2308,7 @@
                 "outcome": "noc complete"
               },
               "status": null,
-              "top": "1420",
+              "top": "1810",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -2198,7 +2330,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "1550",
+              "top": "1940",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2288,13 +2420,13 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Impact Decision -> Notify Team",
-              "targetStep": "/api/3/workflow_steps/ba1878b3-302f-5c35-804d-94ab47163b7b",
+              "name": "Impact Decision -> Notify Team Name",
+              "targetStep": "/api/3/workflow_steps/ebba904d-e4eb-538f-8145-66b241339311",
               "sourceStep": "/api/3/workflow_steps/fa246a80-c837-5737-85c3-6473fa91d9df",
               "label": "Customer impact",
               "isExecuted": false,
               "group": null,
-              "uuid": "7fa92cfd-ff7e-5552-b5d4-d0e1bb6d7a05"
+              "uuid": "950a6b66-5947-5f3b-a1fb-26e2370cd9f4"
             },
             {
               "@type": "WorkflowRoute",
@@ -2305,6 +2437,56 @@
               "isExecuted": false,
               "group": null,
               "uuid": "7c043b3e-1e44-5932-b68a-84a47354f75a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Team Name -> Find Notify Team",
+              "targetStep": "/api/3/workflow_steps/7200a545-9bfd-5f2d-aaac-429b66228b16",
+              "sourceStep": "/api/3/workflow_steps/ebba904d-e4eb-538f-8145-66b241339311",
+              "label": "Save",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4b67b339-0126-57cf-a959-bcea169c8089"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Notify Team -> Notify Team Found",
+              "targetStep": "/api/3/workflow_steps/5c7c1e23-5a7e-54dc-b66f-90d5b2e57090",
+              "sourceStep": "/api/3/workflow_steps/7200a545-9bfd-5f2d-aaac-429b66228b16",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9aa5cea2-7637-524b-a517-5fab46284741"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Team Found -> Notify Team",
+              "targetStep": "/api/3/workflow_steps/ba1878b3-302f-5c35-804d-94ab47163b7b",
+              "sourceStep": "/api/3/workflow_steps/5c7c1e23-5a7e-54dc-b66f-90d5b2e57090",
+              "label": "Team found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "71d6b1cc-dc38-558f-b13c-05a8efc20fe0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Team Found -> Notify Team Not Found",
+              "targetStep": "/api/3/workflow_steps/19acb805-9eda-508b-9d21-819a22cb9cec",
+              "sourceStep": "/api/3/workflow_steps/5c7c1e23-5a7e-54dc-b66f-90d5b2e57090",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "19b2fd07-cd60-50d4-8811-181eb5d8a74a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Notify Team Not Found -> Escalation",
+              "targetStep": "/api/3/workflow_steps/048887c1-e0e1-561b-a2f1-f13a1ee109e0",
+              "sourceStep": "/api/3/workflow_steps/19acb805-9eda-508b-9d21-819a22cb9cec",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b602fe13-4705-564b-bced-a489cd07fe5d"
             },
             {
               "@type": "WorkflowRoute",

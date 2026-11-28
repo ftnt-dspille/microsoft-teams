@@ -356,7 +356,6 @@ playbooks:
   - name: NOC Change and Outage
     parameters:
       change_ref: string
-      team_id: string
     description: NOC flow. Maintenance-window approval with a window start, outage acknowledgement with ETA, customer impact, and on-call escalation accept or decline.
     is_active: true
     steps:
@@ -367,7 +366,6 @@ playbooks:
         button_label: "NOC: Change and Outage"
         inputVariables:
           - name: change_ref
-          - name: team_id
         next: Window Start
       - name: Window Start
         type: workflow_reference
@@ -437,15 +435,53 @@ playbooks:
         conditions:
           - display: "Customer impact"
             when: "{{ vars.steps.Customer_Impact.answer in [true, 'true', 'True'] }}"
-            next: Notify Team
+            next: Notify Team Name
         default: Escalation
+      - name: Notify Team Name
+        type: manual_input
+        title: "Team to notify"
+        description: "Name the Teams team that takes this customer-facing outage. Use the team's display name."
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: team_name
+            kind: text
+            label: "Team name"
+            required: true
+        options:
+          - display: "Save"
+            primary: true
+            next: Find Notify Team
+      - name: Find Notify Team
+        type: connector
+        connector: microsoft-teams-v2
+        operation: get_groups
+        config: "M365 Lab"
+        params:
+          custom_attributes:
+            $select: "id,displayName"
+            $filter: >-
+              {{ "resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '" ~ (vars.steps.Notify_Team_Name.input.team_name | trim | replace("'", "''")) ~ "'" }}
+        next: Notify Team Found
+      - name: Notify Team Found
+        type: decision
+        conditions:
+          - display: "Team found"
+            when: "{{ (vars.steps.Find_Notify_Team.data.value | default([], true) | length) > 0 }}"
+            next: Notify Team
+        default: Notify Team Not Found
+      - name: Notify Team Not Found
+        type: set_variable
+        vars:
+          notify_outcome: "notify team not found"
+        next: Escalation
       - name: Notify Team
         type: connector
         connector: microsoft-teams-v2
         operation: get_team
         config: "M365 Lab"
         params:
-          group_id: "{{ vars.input.params.team_id }}"
+          group_id: "{{ vars.steps.Find_Notify_Team.data.value[0].id }}"
         next: Escalation
       - name: Escalation
         type: manual_input
