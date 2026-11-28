@@ -31,7 +31,7 @@
             "question_required"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887612,
+          "lastModifyDate": 1795901339,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/997d28d7-4cc9-5143-8f5a-ead9956a0a25",
@@ -898,11 +898,10 @@
           "singleRecordExecution": false,
           "remoteExecutableFlag": 0,
           "parameters": [
-            "incident_ref",
-            "team_id"
+            "incident_ref"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887612,
+          "lastModifyDate": 1795901339,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4aa444f9-ff30-5c71-96ad-a6f0ea7dcf80",
@@ -915,9 +914,6 @@
                 "inputVariables": [
                   {
                     "name": "incident_ref"
-                  },
-                  {
-                    "name": "team_id"
                   }
                 ],
                 "title": "SOC: Containment and Handoff",
@@ -928,8 +924,7 @@
                 "step_variables": {
                   "input": {
                     "params": {
-                      "incident_ref": "{{vars.request.data[\"incident_ref\"]}}",
-                      "team_id": "{{vars.request.data[\"team_id\"]}}"
+                      "incident_ref": "{{vars.request.data[\"incident_ref\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -1234,8 +1229,8 @@
                   {
                     "option": "High or critical",
                     "condition": "{{ vars.steps.Severity_and_Assignee.input.severity in ['High', 'Critical'] }}",
-                    "step_iri": "/api/3/workflow_steps/1905680f-c67f-510f-a6f4-dff748d821fb",
-                    "step_name": "Team Lookup"
+                    "step_iri": "/api/3/workflow_steps/fcf7ef36-4c19-5f20-a268-17bbd8fdbfd5",
+                    "step_name": "Escalation Team"
                   },
                   {
                     "option": "Else",
@@ -1254,14 +1249,151 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Escalation Team",
+              "description": "Name the Teams team that takes this High or Critical incident. Use the team's display name.",
+              "arguments": {
+                "external_channel_list": [
+                  "CHANNEL_IRI"
+                ],
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "Escalation team",
+                    "description": "Name the Teams team that takes this High or Critical incident. Use the team's display name.",
+                    "inputVariables": [
+                      {
+                        "name": "team_name",
+                        "type": "string",
+                        "label": "Team name",
+                        "title": "Text",
+                        "usable": true,
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "text",
+                        "required": true,
+                        "_expanded": true,
+                        "templateUrl": "app/components/form/fields/input.html",
+                        "defaultValue": null,
+                        "_previousName": "",
+                        "playbookField": true,
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false,
+                        "requiredCondition": "required",
+                        "_addRequiredConditions": true
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "is_approval": false,
+                "isRecordLinked": false,
+                "owner_detail": {
+                  "isAssigned": false
+                },
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Save",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/7f4cab64-588a-5b60-bc51-c5a71dc43998"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "unauthenticated_input": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
+              "group": null,
+              "uuid": "fcf7ef36-4c19-5f20-a268-17bbd8fdbfd5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Find Escalation Team",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-teams-v2",
+                "operation": "get_groups",
+                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
+                "params": {
+                  "custom_attributes": {
+                    "$select": "id,displayName",
+                    "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
+                  }
+                },
+                "version": "4.0.2",
+                "name": "Microsoft Teams v2",
+                "operationTitle": "Get Groups",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7f4cab64-588a-5b60-bc51-c5a71dc43998"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Team Found",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Team found",
+                    "condition": "{{ (vars.steps.Find_Escalation_Team.data.value | default([], true) | length) > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/1905680f-c67f-510f-a6f4-dff748d821fb",
+                    "step_name": "Team Lookup"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/2c6ff491-de09-53fd-ae97-1c2e5b7c0c9d",
+                    "step_name": "Team Not Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "340f8b6f-dbc4-5d96-92b7-391ef8b905f4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Team Not Found",
+              "description": null,
+              "arguments": {
+                "outcome": "escalation team not found"
+              },
+              "status": null,
+              "top": "1290",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "2c6ff491-de09-53fd-ae97-1c2e5b7c0c9d"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Team Lookup",
               "description": null,
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "get_team",
-                "config": "073c0a77-760d-48d6-9122-26a9c66b2fa7",
+                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
                 "params": {
-                  "group_id": "{{ vars.input.params.team_id }}"
+                  "group_id": "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
                 },
                 "version": "4.0.2",
                 "name": "Microsoft Teams v2",
@@ -1270,7 +1402,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "900",
+              "top": "1290",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -1292,7 +1424,7 @@
                 "workflowReference": "/api/3/workflows/ed2f545b-dfe1-5e77-99ce-7650a068f008"
               },
               "status": null,
-              "top": "1030",
+              "top": "1420",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
               "group": null,
@@ -1314,7 +1446,7 @@
                 "workflowReference": "/api/3/workflows/ed2f545b-dfe1-5e77-99ce-7650a068f008"
               },
               "status": null,
-              "top": "1160",
+              "top": "1550",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
               "group": null,
@@ -1341,7 +1473,7 @@
                 ]
               },
               "status": null,
-              "top": "1290",
+              "top": "1680",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -1355,7 +1487,7 @@
                 "outcome": "handoff recorded"
               },
               "status": null,
-              "top": "1420",
+              "top": "1810",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
@@ -1377,7 +1509,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "1550",
+              "top": "1940",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -1477,13 +1609,13 @@
             },
             {
               "@type": "WorkflowRoute",
-              "name": "Severity Decision -> Team Lookup",
-              "targetStep": "/api/3/workflow_steps/1905680f-c67f-510f-a6f4-dff748d821fb",
+              "name": "Severity Decision -> Escalation Team",
+              "targetStep": "/api/3/workflow_steps/fcf7ef36-4c19-5f20-a268-17bbd8fdbfd5",
               "sourceStep": "/api/3/workflow_steps/238f3ecb-fbe4-538e-8800-f7eb02c073d1",
               "label": "High or critical",
               "isExecuted": false,
               "group": null,
-              "uuid": "3aa716d5-abbb-5b02-afd4-7fa1cd05017a"
+              "uuid": "a225e0b4-19f8-5d31-95a4-043ff824902d"
             },
             {
               "@type": "WorkflowRoute",
@@ -1494,6 +1626,56 @@
               "isExecuted": false,
               "group": null,
               "uuid": "a6f67f38-e1e1-5aa1-a428-81928cbfc4ce"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Escalation Team -> Find Escalation Team",
+              "targetStep": "/api/3/workflow_steps/7f4cab64-588a-5b60-bc51-c5a71dc43998",
+              "sourceStep": "/api/3/workflow_steps/fcf7ef36-4c19-5f20-a268-17bbd8fdbfd5",
+              "label": "Save",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "761775b2-d0cf-589b-98a2-12cb25319733"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Find Escalation Team -> Team Found",
+              "targetStep": "/api/3/workflow_steps/340f8b6f-dbc4-5d96-92b7-391ef8b905f4",
+              "sourceStep": "/api/3/workflow_steps/7f4cab64-588a-5b60-bc51-c5a71dc43998",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1cffcda0-a957-56b0-abd9-fbed7053cdee"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Team Found -> Team Lookup",
+              "targetStep": "/api/3/workflow_steps/1905680f-c67f-510f-a6f4-dff748d821fb",
+              "sourceStep": "/api/3/workflow_steps/340f8b6f-dbc4-5d96-92b7-391ef8b905f4",
+              "label": "Team found",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5f62aa10-1419-576f-a10a-3eeb26388a30"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Team Found -> Team Not Found",
+              "targetStep": "/api/3/workflow_steps/2c6ff491-de09-53fd-ae97-1c2e5b7c0c9d",
+              "sourceStep": "/api/3/workflow_steps/340f8b6f-dbc4-5d96-92b7-391ef8b905f4",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "14bdfe84-798a-5644-b602-43d2ac56de20"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Team Not Found -> Shift Handoff Note",
+              "targetStep": "/api/3/workflow_steps/c571334e-66f4-5390-bb7b-8ddd3979bdf9",
+              "sourceStep": "/api/3/workflow_steps/2c6ff491-de09-53fd-ae97-1c2e5b7c0c9d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7e3c5212-779f-54c6-9f95-ab5f43ce629d"
             },
             {
               "@type": "WorkflowRoute",
@@ -1580,7 +1762,7 @@
             "team_id"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795887612,
+          "lastModifyDate": 1795901339,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/3c5f98c3-4f4d-53e3-9a3c-c3099c077c82",
@@ -1873,7 +2055,7 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "get_team",
-                "config": "073c0a77-760d-48d6-9122-26a9c66b2fa7",
+                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
                 "params": {
                   "group_id": "{{ vars.input.params.team_id }}"
                 },

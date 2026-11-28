@@ -187,7 +187,6 @@ playbooks:
   - name: SOC Containment and Handoff
     parameters:
       incident_ref: string
-      team_id: string
     description: SOC flow. Containment approval with reason, phishing verdict and action, severity and assignee, team lookup for high severity, shift handoff.
     is_active: true
     steps:
@@ -198,7 +197,6 @@ playbooks:
         button_label: "SOC: Containment and Handoff"
         inputVariables:
           - name: incident_ref
-          - name: team_id
         next: Containment Approval
       - name: Containment Approval
         type: manual_input
@@ -272,15 +270,53 @@ playbooks:
         conditions:
           - display: "High or critical"
             when: "{{ vars.steps.Severity_and_Assignee.input.severity in ['High', 'Critical'] }}"
-            next: Team Lookup
+            next: Escalation Team
         default: Shift Handoff Note
+      - name: Escalation Team
+        type: manual_input
+        title: "Escalation team"
+        description: "Name the Teams team that takes this High or Critical incident. Use the team's display name."
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: team_name
+            kind: text
+            label: "Team name"
+            required: true
+        options:
+          - display: "Save"
+            primary: true
+            next: Find Escalation Team
+      - name: Find Escalation Team
+        type: connector
+        connector: microsoft-teams-v2
+        operation: get_groups
+        config: "M365 Lab"
+        params:
+          custom_attributes:
+            $select: "id,displayName"
+            $filter: >-
+              {{ "resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace("'", "''")) ~ "'" }}
+        next: Team Found
+      - name: Team Found
+        type: decision
+        conditions:
+          - display: "Team found"
+            when: "{{ (vars.steps.Find_Escalation_Team.data.value | default([], true) | length) > 0 }}"
+            next: Team Lookup
+        default: Team Not Found
+      - name: Team Not Found
+        type: set_variable
+        vars:
+          outcome: "escalation team not found"
+        next: Shift Handoff Note
       - name: Team Lookup
         type: connector
         connector: microsoft-teams-v2
         operation: get_team
         config: "M365 Lab"
         params:
-          group_id: "{{ vars.input.params.team_id }}"
+          group_id: "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
         next: Shift Handoff Note
       - name: Shift Handoff Note
         type: workflow_reference
