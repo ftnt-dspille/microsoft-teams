@@ -76,6 +76,20 @@ def test_offline_suite_iterates_every_op():
     assert set(test_ops_offline.OPS) == set(OPS), "an op is missing from the offline suite"
 
 
+def test_operation_coverage_gate():
+    """Every op has a model, a success mock, and is in both offline op-level suites."""
+    import test_error_classes
+    import test_ops_offline
+
+    assert set(test_error_classes.OPS) == set(OPS), "an op is missing from the error-class suite"
+    assert set(test_ops_offline.OPS) == set(OPS), "an op is missing from the offline suite"
+    for op in OPS:
+        assert op in OPERATION_MODELS, op
+        assert (ROOT / "mocks" / "ops" / f"{op}.json").exists(), op
+    for status, name in test_error_classes.ERROR_CLASSES.items():
+        assert (ROOT / "mocks" / "errors" / name).exists(), status
+
+
 def test_required_inputs_match_info_json():
     for o in INFO["operations"]:
         inp, _ = OPERATION_MODELS[o["operation"]]
