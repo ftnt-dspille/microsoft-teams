@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "ResourceNotFound",
+    "message": "Resource 'missing' does not exist or one of its queried reference-property objects are not present.",
+    "innerError": {
+      "date": "2026-01-15T10:00:00",
+      "request-id": "00000000-0000-0000-0000-000000000042",
+      "client-request-id": "00000000-0000-0000-0000-000000000042"
+    }
+  },
+  "_meta": {
+    "http_status": 404,
+    "provenance": "synthetic-shape"
+  }
+}

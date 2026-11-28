@@ -1,0 +1,15 @@
+{
+  "error": {
+    "code": "InvalidAuthenticationToken",
+    "message": "Access token is empty or invalid.",
+    "innerError": {
+      "date": "2026-01-15T10:00:00",
+      "request-id": "00000000-0000-0000-0000-000000000042",
+      "client-request-id": "00000000-0000-0000-0000-000000000042"
+    }
+  },
+  "_meta": {
+    "http_status": 401,
+    "provenance": "synthetic-shape"
+  }
+}

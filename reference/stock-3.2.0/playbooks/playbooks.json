@@ -1,0 +1,4119 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Microsoft Teams - 3.2.0",
+      "description": "Sample playbooks for \"Microsoft Teams\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
+      "visible": true,
+      "image": "",
+      "uuid": "aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+      "id": 102,
+      "deletedAt": null,
+      "importedBy": [],
+      "recordTags": [
+        "Microsoft",
+        "microsoft-teams"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Unarchive Team",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Restores an archived team in Microsoft Teams based on the team ID you have specified. Unarchiving a team restores the user's ability to send messages to the team and to edit the properties of the team.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776366,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b603d0e1-2108-4200-94ce-e1abae96f1fc",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "2352ad46-367b-4621-88be-1023b0e0665a",
+                "title": "Microsoft Team: Unarchive Team",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b603d0e1-2108-4200-94ce-e1abae96f1fc"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Unarchive Team",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "id": "dd34d424-a680-4442-aa9f-da58bf0e7511"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "unarchive_team",
+                "operationTitle": "Unarchive Team",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c09bb199-be9b-421c-ac59-f7538cb36a89"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Unarchive Team",
+              "targetStep": "/api/3/workflow_steps/c09bb199-be9b-421c-ac59-f7538cb36a89",
+              "sourceStep": "/api/3/workflow_steps/b603d0e1-2108-4200-94ce-e1abae96f1fc",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0a4fe45f-ddb5-4139-85ef-07e504a5b85e"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "08a7d501-7d46-46fb-a128-bccb810facf1",
+          "id": 1044,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Remove Group's Owner",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Removes the specified owner for the specified group from Microsoft Teams based on the group ID and owner ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692775664,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/991fb475-0aca-4f72-9412-040d8fc573b8",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Remove Group Owner",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "group_id": "00ab7013-8c7a-4691-86ce-4c2c4e9370e9",
+                  "owner_id": "9b5d4dab-e67e-497f-a9dd-805fd52304b8"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "remove_group_owner",
+                "operationTitle": "Remove Group Owner",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "75ee3079-a1c0-4991-8ef7-582f14279b34"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "7ad0f188-4b6d-4a95-8bf3-fefbad2de0b9",
+                "title": "Microsoft Teams: Remove Group Owner",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "991fb475-0aca-4f72-9412-040d8fc573b8"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Remove Group Owner",
+              "targetStep": "/api/3/workflow_steps/75ee3079-a1c0-4991-8ef7-582f14279b34",
+              "sourceStep": "/api/3/workflow_steps/991fb475-0aca-4f72-9412-040d8fc573b8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0b46611e-dd51-40c5-b1cf-5b2342929cc7"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "1bee5079-32cd-4e8d-9ed4-1fbb697c4a02",
+          "id": 1045,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get User's Teams",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves the teams in which the specified user is a direct member from Microsoft Teams based on the user ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776302,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8d0fdd36-cbc7-4c99-80bb-6a6fa1357a26",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get User Teams",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "user_id": "5183e095-186d-452e-a0d2-c5660c9bd3c2"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "list_user_joined_teams",
+                "operationTitle": "Get User Teams",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "93d316cf-dff1-4ed8-82ec-d856f3697077"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "ffd2e036-1e78-401f-9547-2be234127de7",
+                "title": "Microsoft Teams: Get User Teams",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8d0fdd36-cbc7-4c99-80bb-6a6fa1357a26"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> List User Joined Teams",
+              "targetStep": "/api/3/workflow_steps/93d316cf-dff1-4ed8-82ec-d856f3697077",
+              "sourceStep": "/api/3/workflow_steps/8d0fdd36-cbc7-4c99-80bb-6a6fa1357a26",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7200b418-12e1-4ce6-8561-fe3d6231e06a"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "260ff977-9a69-427d-a58f-26b91b3f4249",
+          "id": 1046,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get User's all Chat Messages",
+          "aliasName": null,
+          "tag": null,
+          "description": "Get all messages from all chats that a user is a participant in, including one-on-one chats, group chats, and meeting chats.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1727265047,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/99acc2a0-14fe-4efb-88dc-143f3ff74f5b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Build Query String",
+              "description": null,
+              "arguments": {
+                "query_string": "lastModifiedDateTime gt {{vars.last_pull_time}} and lastModifiedDateTime lt {{vars.current_time}}"
+              },
+              "status": null,
+              "top": "570",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "7c9209f3-c53b-4229-8635-7659909554b8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Build Response",
+              "description": null,
+              "arguments": {
+                "list_messages": "{{vars.steps.Get_Chat_Messages_By_User_ID.data.value | json_query('[].{ID: id ,Message: body.content,From :from.user.displayName, LastModifiedDateTime:lastModifiedDateTime}')}}"
+              },
+              "status": null,
+              "top": "975",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "49652edb-94c1-4b53-af16-4dbfa8d18c38"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Configurations",
+              "description": null,
+              "arguments": {
+                "limit": "100",
+                "query": "lastModifiedDateTime gt 2023-10-10T00:03:11.591Z and lastModifiedDateTime lt 2023-10-12T20:00:09.413Z",
+                "based_on": "{{vars.input.params.getMessageBy}}",
+                "action_input": "{{vars.input.params.userID or vars.input.params.userPrincipalName}}",
+                "last_x_minute": "30",
+                "MSTeamsPullTimeMacro": "MicrosoftTeamsPullTimeMacro_{{vars['audit_info']['cyops_playbook_iri'].split('/')[-1].replace('-','_')}}"
+              },
+              "status": null,
+              "top": "165",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "9c89e247-2093-4cc3-bef1-583b36378e63"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create HTML Table",
+              "description": null,
+              "arguments": {
+                "when": "{{vars.list_messages}}",
+                "params": {
+                  "data": "{{vars.list_messages}}",
+                  "display": "Horizontal",
+                  "styling": true,
+                  "row_fields": "",
+                  "table_style": "{'table': 'border: 1px solid white;', 'td': 'border: 1px solid black', 'th': 'border: 1px solid black'}"
+                },
+                "version": "3.2.5",
+                "connector": "cyops_utilities",
+                "operation": "json_to_html",
+                "operationTitle": "Utils: Convert JSON into a HTML Table",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1110",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "a7876c68-cbdf-485a-9887-bedea893ba50"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Chat Messages By User ID",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "de95a667-582b-4b5f-aa8d-638d533fce78",
+                "params": {
+                  "limit": 50,
+                  "user_id": "{{vars.action_input}}",
+                  "based_on": "User ID",
+                  "query_string": "lastModifiedDateTime gt {{vars.last_pull_time}} and lastModifiedDateTime lt {{vars.current_time}}"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_users_all_messages",
+                "operationTitle": "Get User's all Chat Messages",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "840",
+              "left": "480",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "aa83e38b-47ce-49e4-a6cd-76bc12c68c51"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Chat Messages By User Principal Name",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "de95a667-582b-4b5f-aa8d-638d533fce78",
+                "params": {
+                  "limit": 50,
+                  "user_id": "{{vars.action_input}}",
+                  "based_on": "User Principal Name",
+                  "query_string": "{{vars.query_string}}"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_users_all_messages",
+                "operationTitle": "Get User's all Chat Messages",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "840",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a93edca9-0558-4b83-bcbd-8af4044fc7f5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Macro Value",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/?name={{vars.MSTeamsPullTimeMacro}}",
+                  "body": "",
+                  "method": "GET"
+                },
+                "version": "3.2.5",
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "300",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "bb0dd28c-dacd-4c07-af00-d9d3deb66dbb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Message By",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "User ID",
+                    "step_iri": "/api/3/workflow_steps/aa83e38b-47ce-49e4-a6cd-76bc12c68c51",
+                    "condition": "{{ vars.based_on == 'User ID' }}",
+                    "step_name": "Get Chat Messages By User ID"
+                  },
+                  {
+                    "option": "User Principle Name",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/a93edca9-0558-4b83-bcbd-8af4044fc7f5",
+                    "step_name": "Get Chat Messages By User Principal Name"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "700",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "cd919134-ed49-4804-bb65-63ce21f7005a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Send Email",
+              "description": null,
+              "arguments": {
+                "name": "Exchange",
+                "when": "{{vars.steps.Create_HTML_Table.data}}",
+                "config": "af6e0fcd-ee81-4f99-a1f0-7104170ec791",
+                "params": {
+                  "body": "<p>New messages received from {{vars.last_pull_time}} date to {{vars.current_time}} till date {{vars.steps.Create_HTML_Table.data}}</p>",
+                  "subject": "Microsoft Teams Chat Messages",
+                  "iri_list": "",
+                  "cc_recipients": "",
+                  "to_recipients": "socuser@domain.com@outlook.com",
+                  "bcc_recipients": "",
+                  "inline_iri_list": ""
+                },
+                "version": "4.2.2",
+                "connector": "exchange",
+                "operation": "send_email",
+                "operationTitle": "Send Email",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1245",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "78c1516c-dc0d-4c83-879b-104cd3eaa8a5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Time Configuration",
+              "description": null,
+              "arguments": {
+                "current_time": "{{arrow.get( arrow.utcnow().timestamp).strftime('%Y-%m-%dT%H:%M:%SZ')}}",
+                "last_pull_time": "{% if (vars.steps.Get_Macro_Value.data[\"hydra:member\"] | length) > 0 %}{{vars.steps.Get_Macro_Value.data['hydra:member'][0].value}}{% else %}{{arrow.get(arrow.utcnow().shift(minutes=-vars.last_x_minute).timestamp).strftime('%Y-%m-%dT%H:%M:%SZ')}}{% endif %}"
+              },
+              "status": null,
+              "top": "435",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "81bd97a0-1be0-4204-a802-2ab05f53151b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "4580f446-2aea-4208-8c0d-fa880ed90f07",
+                "title": "Microsoft Teams: Get User's all Chat Messages",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [
+                  {
+                    "name": "getMessageBy",
+                    "type": "array",
+                    "label": "Get Message by",
+                    "title": "Dynamic List",
+                    "usable": true,
+                    "options": [
+                      "User Principal Name",
+                      "User ID"
+                    ],
+                    "tooltip": "",
+                    "dataType": "dynamicList",
+                    "formType": "dynamicList",
+                    "required": true,
+                    "_expanded": true,
+                    "mmdUpdate": true,
+                    "collection": false,
+                    "searchable": false,
+                    "templateUrl": "app/components/form/fields/dynamicList.html",
+                    "defaultValue": "User ID",
+                    "_previousName": "getMessageBy",
+                    "playbookField": true,
+                    "visibilityQuery": {
+                      "sort": [],
+                      "limit": 30,
+                      "logic": "AND",
+                      "filters": []
+                    },
+                    "lengthConstraint": true,
+                    "allowedGridColumn": false,
+                    "jinjaExpressionView": true,
+                    "useRecordFieldDefault": false,
+                    "_addVisibilityConditions": true
+                  },
+                  {
+                    "name": "userID",
+                    "type": "string",
+                    "label": "User ID",
+                    "tooltip": "Specify the ID of the User for which you want to retrieve all chat messages",
+                    "dataType": "text",
+                    "formType": "text",
+                    "required": true,
+                    "_expanded": true,
+                    "defaultValue": null,
+                    "_previousName": "",
+                    "visibilityQuery": {
+                      "sort": [],
+                      "limit": 30,
+                      "logic": "AND",
+                      "filters": [
+                        {
+                          "type": "array",
+                          "field": "getMessageBy",
+                          "value": [
+                            "User ID"
+                          ],
+                          "module": "getMessageBy",
+                          "display": "",
+                          "operator": "in",
+                          "template": "tags",
+                          "OPERATOR_KEY": "$",
+                          "useInOperator": true,
+                          "previousOperator": "in",
+                          "previousTemplate": "tags"
+                        }
+                      ]
+                    },
+                    "jinjaExpressionView": true,
+                    "useRecordFieldDefault": false,
+                    "_addVisibilityConditions": true
+                  },
+                  {
+                    "name": "userPrincipalName",
+                    "type": "string",
+                    "label": "User Principal Name",
+                    "tooltip": "Specify the User Principal Name of the user whose details you want to retrieve from Microsoft Teams",
+                    "dataType": "text",
+                    "formType": "text",
+                    "required": true,
+                    "_expanded": true,
+                    "defaultValue": null,
+                    "_previousName": "user",
+                    "visibilityQuery": {
+                      "sort": [],
+                      "limit": 30,
+                      "logic": "AND",
+                      "filters": [
+                        {
+                          "type": "array",
+                          "field": "getMessageBy",
+                          "value": [
+                            "User Principal Name"
+                          ],
+                          "module": "getMessageBy",
+                          "display": "",
+                          "operator": "in",
+                          "template": "tags",
+                          "OPERATOR_KEY": "$",
+                          "useInOperator": true,
+                          "previousOperator": "in",
+                          "previousTemplate": "tags"
+                        }
+                      ]
+                    },
+                    "jinjaExpressionView": true,
+                    "useRecordFieldDefault": false,
+                    "_addVisibilityConditions": true
+                  }
+                ],
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "userID": "{{vars.request.data[\"userID\"]}}",
+                      "getMessageBy": "{{vars.request.data[\"getMessageBy\"]}}",
+                      "userPrincipalName": "{{vars.request.data[\"userPrincipalName\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "_promptexpanded": true,
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "99acc2a0-14fe-4efb-88dc-143f3ff74f5b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Last Pull Time",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "macro": "{{vars.MSTeamsPullTimeMacro}}",
+                  "value": "{{vars.current_time}}"
+                },
+                "version": "3.2.5",
+                "connector": "cyops_utilities",
+                "operation": "updatemacro",
+                "operationTitle": "CyOPs: Update Macro",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1380",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "6c16aa80-7362-4fa6-8899-efa2fda0937a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Build Query String -> Get Message By",
+              "targetStep": "/api/3/workflow_steps/cd919134-ed49-4804-bb65-63ce21f7005a",
+              "sourceStep": "/api/3/workflow_steps/7c9209f3-c53b-4229-8635-7659909554b8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "33fa1ea2-e04d-4a84-b670-eb3dcb6687dc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Build Response -> Create HTML Table",
+              "targetStep": "/api/3/workflow_steps/a7876c68-cbdf-485a-9887-bedea893ba50",
+              "sourceStep": "/api/3/workflow_steps/49652edb-94c1-4b53-af16-4dbfa8d18c38",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6d2d8c8d-2b06-48d2-9b0b-de92e4c928b2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configurations -> Get Macro Value",
+              "targetStep": "/api/3/workflow_steps/bb0dd28c-dacd-4c07-af00-d9d3deb66dbb",
+              "sourceStep": "/api/3/workflow_steps/9c89e247-2093-4cc3-bef1-583b36378e63",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cf675507-4c0b-4a7e-bfbb-bfd96fc6c790"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create HTML Table -> Send Email",
+              "targetStep": "/api/3/workflow_steps/78c1516c-dc0d-4c83-879b-104cd3eaa8a5",
+              "sourceStep": "/api/3/workflow_steps/a7876c68-cbdf-485a-9887-bedea893ba50",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8fe10bf4-87c2-4ee5-b659-b5ead5e86f65"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Chat Messages By User ID -> Build Response",
+              "targetStep": "/api/3/workflow_steps/49652edb-94c1-4b53-af16-4dbfa8d18c38",
+              "sourceStep": "/api/3/workflow_steps/aa83e38b-47ce-49e4-a6cd-76bc12c68c51",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "763c80ea-f180-42fd-b1cc-4a4fd315db5b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Chat Messages By User Principal Name -> Build Response",
+              "targetStep": "/api/3/workflow_steps/49652edb-94c1-4b53-af16-4dbfa8d18c38",
+              "sourceStep": "/api/3/workflow_steps/a93edca9-0558-4b83-bcbd-8af4044fc7f5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bb387797-03e5-4371-bc61-3a18e6b3d59a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Macro Value -> Set Time Configuration",
+              "targetStep": "/api/3/workflow_steps/81bd97a0-1be0-4204-a802-2ab05f53151b",
+              "sourceStep": "/api/3/workflow_steps/bb0dd28c-dacd-4c07-af00-d9d3deb66dbb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "660a008b-9b92-41e5-a3d8-5a7c2960de8d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Message By -> Get Chat Messages By User Principal Name",
+              "targetStep": "/api/3/workflow_steps/a93edca9-0558-4b83-bcbd-8af4044fc7f5",
+              "sourceStep": "/api/3/workflow_steps/cd919134-ed49-4804-bb65-63ce21f7005a",
+              "label": "User Principle Name",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c241bdda-f901-443e-9acc-c5c9e9cc2482"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Message By -> Get Users all Chat Messages",
+              "targetStep": "/api/3/workflow_steps/aa83e38b-47ce-49e4-a6cd-76bc12c68c51",
+              "sourceStep": "/api/3/workflow_steps/cd919134-ed49-4804-bb65-63ce21f7005a",
+              "label": "User ID",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a86bc2a7-4495-42b1-833a-7d37b67bd25d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Send Email Exchange -> Update Last Pull Time",
+              "targetStep": "/api/3/workflow_steps/6c16aa80-7362-4fa6-8899-efa2fda0937a",
+              "sourceStep": "/api/3/workflow_steps/78c1516c-dc0d-4c83-879b-104cd3eaa8a5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5ad33503-28a2-4125-a5c7-8e954b462496"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Time Configuration -> Build Query String",
+              "targetStep": "/api/3/workflow_steps/7c9209f3-c53b-4229-8635-7659909554b8",
+              "sourceStep": "/api/3/workflow_steps/81bd97a0-1be0-4204-a802-2ab05f53151b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "16cb40d8-4b70-46e2-96d5-cc91d98d2c9f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configurations",
+              "targetStep": "/api/3/workflow_steps/9c89e247-2093-4cc3-bef1-583b36378e63",
+              "sourceStep": "/api/3/workflow_steps/99acc2a0-14fe-4efb-88dc-143f3ff74f5b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bc7c8ba8-af5a-4de6-9a40-6d03a4b29eb7"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "26ddacd4-6f2f-42a2-878e-6b15f81fd24b",
+          "id": 1060,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Team Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves detailed information about a team from Microsoft Teams based on the team or group ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776271,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/093452fb-9af7-4963-8fef-1e3fc6dfecbf",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Team Details",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "group_id": "dd34d424-a680-4442-aa9f-da58bf0e7511",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_team",
+                "operationTitle": "Get Team Details",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d20fd476-e340-45bb-8d7a-d0ab8a669455"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "35554a1a-a397-4674-a0ac-905ec9c0364e",
+                "title": "Microsoft Teams: Get Team Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "093452fb-9af7-4963-8fef-1e3fc6dfecbf"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get Team",
+              "targetStep": "/api/3/workflow_steps/d20fd476-e340-45bb-8d7a-d0ab8a669455",
+              "sourceStep": "/api/3/workflow_steps/093452fb-9af7-4963-8fef-1e3fc6dfecbf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7ab168ad-7b20-44dd-9f59-91dfe2d43073"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "396e5ec3-349b-4e05-84b0-be20332516bf",
+          "id": 1047,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Create User",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Creates a new user in Microsoft Teams based on the display name, mail nickname, password, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1674038233,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/a821bd54-2380-4e8a-8d88-bed05f3edf75",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create User",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft-Teams",
+                "config": "",
+                "params": {
+                  "password": "Shubham@143",
+                  "displayName": "FSR Demo",
+                  "mailNickname": "fsrdemo",
+                  "accountEnabled": true,
+                  "custom_attributes": "{}",
+                  "userPrincipalName": "demo123@fortisoar1.onmicrosoft.com",
+                  "forceChangePasswordNextSignIn": false
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "create_user",
+                "operationTitle": "Create User",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "054be711-96f2-4a7a-8a1a-590ef435a98e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "d29ad7cc-ed60-4bce-a2e9-80b3feb92982",
+                "title": "Microsoft Teams: Create User",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "a821bd54-2380-4e8a-8d88-bed05f3edf75"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Create a User",
+              "targetStep": "/api/3/workflow_steps/054be711-96f2-4a7a-8a1a-590ef435a98e",
+              "sourceStep": "/api/3/workflow_steps/a821bd54-2380-4e8a-8d88-bed05f3edf75",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b9798eec-268c-4a7d-9ff6-6d9e1e6ea1ec"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "398d09b5-57d9-4dcd-9727-3fb3bd3c1e20",
+          "id": 1048,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Archive Team",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Archives the specified team in Microsoft Teams based on the team ID you have specified.\nNote: When a team is archived, users can no longer send or like messages on any channel that is part of the archived team.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776246,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f2a1ad32-b959-4f65-807f-1597f3cf960b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Archive Team",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "id": "dd34d424-a680-4442-aa9f-da58bf0e7511"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "archive_team",
+                "operationTitle": "Archive Team",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "a2a75d95-e9a5-4d1d-997e-6a85d7ca28f4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "74d7f526-8702-406e-a164-813854a6b87c",
+                "title": "Microsoft Teams: Archive Team",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "f2a1ad32-b959-4f65-807f-1597f3cf960b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Archive Team",
+              "targetStep": "/api/3/workflow_steps/a2a75d95-e9a5-4d1d-997e-6a85d7ca28f4",
+              "sourceStep": "/api/3/workflow_steps/f2a1ad32-b959-4f65-807f-1597f3cf960b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "eb678184-8b5e-4f35-a74a-c3e5c0e0f0b0"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "3a3512ef-22dc-4512-b847-8f41b3f3a58a",
+          "id": 1049,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Meeting Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves details for meeting from Microsoft Teams based on the user ID, meeting ID, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776228,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8f7b433a-5c02-4b03-af51-01a138d610be",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Meeting Details",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "user_id": "",
+                  "meeting_id": "MSpmZmNmYzcyZC0xNWEyLTRkOTUtOWViMS0wYjE4NzFiZDQ0MjUqMCoqMTk6bWVldGluZ19aVFZpWmpCaVpHVXRZamhrTkMwME1tVTJMVGxtWWpFdE9HUTNZbVF6TXpSaVlXRTVAdGhyZWFkLnYy",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_meeting",
+                "operationTitle": "Get Meeting Details",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "84c43d6f-0538-4367-83ad-88ea343b2f17"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "ae99c3c8-8531-40b5-b163-3fa45678d03a",
+                "title": "Microsoft Teams: Get Meeting Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8f7b433a-5c02-4b03-af51-01a138d610be"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Meeting",
+              "targetStep": "/api/3/workflow_steps/84c43d6f-0538-4367-83ad-88ea343b2f17",
+              "sourceStep": "/api/3/workflow_steps/8f7b433a-5c02-4b03-af51-01a138d610be",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "596be833-abe0-4f5f-ab6b-f69a28e5e251"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "3c1c6d4b-cd6a-429d-a113-98266035f30b",
+          "id": 1050,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Clone Team",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Creates a copy of a specified team in Microsoft Teams based on the team ID, display name, mail nick name, and other input parameters you have specified. This operation also creates a copy of the team's corresponding group.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776192,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b4591413-cade-4326-a86a-5961d718422c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Clone Team",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "id": "1de69cb5-b5f3-4de4-8223-389ae63b31ee",
+                  "visibility": "Private",
+                  "displayName": "Clone new Team",
+                  "mailNickname": "Demo Team",
+                  "partsToClone": "apps, tabs, settings, channels, members"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "clone_team",
+                "operationTitle": "Clone Team",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "438b1a2e-27cc-4421-a876-b33bc43d84f8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "b3d1f894-01c2-45b8-bddf-87936fd0751c",
+                "title": "Microsoft Team: Clone Team",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "_promptexpanded": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b4591413-cade-4326-a86a-5961d718422c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Clone Team",
+              "targetStep": "/api/3/workflow_steps/438b1a2e-27cc-4421-a876-b33bc43d84f8",
+              "sourceStep": "/api/3/workflow_steps/b4591413-cade-4326-a86a-5961d718422c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c5d33b20-505e-47f0-b186-36a9f89f94a5"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "4a4ac37d-6c62-49c4-80b4-7f991b1a7050",
+          "id": 1051,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Send Message to Channel",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Sends chat messages to a specified channel in the specified group in Microsoft Teams based on the team or group ID, channel ID, and message you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776161,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/efe6740d-22b0-4e0b-8cd0-71205aaee506",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Send Message to Channel",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "message": "Hello",
+                  "group_id": "292ca89e-0ef6-44b6-b213-f22aa4235b4f",
+                  "channel_id": "19:1e887f7584994b7f855fbac015d81b7f@thread.tacv2",
+                  "message_type": "Text"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "send_message",
+                "operationTitle": "Send Message to Channel",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "75fc54ea-2f20-4753-9a0b-53340f76126f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "80d133e6-d930-4a8d-a774-e07fb996efae",
+                "title": "Microsoft Teams: Send Message to Channel",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "efe6740d-22b0-4e0b-8cd0-71205aaee506"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Send Channel Message",
+              "targetStep": "/api/3/workflow_steps/75fc54ea-2f20-4753-9a0b-53340f76126f",
+              "sourceStep": "/api/3/workflow_steps/efe6740d-22b0-4e0b-8cd0-71205aaee506",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7657c9e0-9f09-4140-aca2-659631cc81ce"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "555f4777-e9af-40b2-903f-026d9199a617",
+          "id": 1052,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Update User Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Updates the details of an existing Microsoft Teams user based on the user ID or the user principal name, display name, and other input parameters you have specified",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692775378,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/730a7c15-0d44-44e6-ae30-90e437497299",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "8346e23f-0b14-44a0-a156-4dee33640257",
+                "title": "Microsoft Teams: Update User Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "730a7c15-0d44-44e6-ae30-90e437497299"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update User",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "id": "5738cc41-5cc1-4363-91ae-acc08c6ad9d4",
+                  "surname": "M",
+                  "based_on": "User ID",
+                  "jobTitle": "Developer",
+                  "givenName": "SM",
+                  "displayName": "Sample User",
+                  "officeLocation": "Pune",
+                  "custom_attributes": "{}"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "update_user",
+                "operationTitle": "Update User Details",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ec42e8d5-1130-4cd0-bcd3-16dbfdd763f4"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Update User",
+              "targetStep": "/api/3/workflow_steps/ec42e8d5-1130-4cd0-bcd3-16dbfdd763f4",
+              "sourceStep": "/api/3/workflow_steps/730a7c15-0d44-44e6-ae30-90e437497299",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7b30a684-f10a-4baa-94c8-4944d34b0007"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "5f1187c1-1b44-4703-9a2c-ceaf4199aa0c",
+          "id": 1053,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Replies to Channel Message",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves a list of replies to a specific message within a channel of a Microsoft Teams team.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1727253904,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6c9b6957-5cb4-46d1-a5cc-75d49592814e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Replies to Channel Message",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "de95a667-582b-4b5f-aa8d-638d533fce78",
+                "params": {
+                  "limit": 2,
+                  "group_id": "0e87e817-28b1-4310-aa83-ca39d28bf617",
+                  "channel_id": "19:29vqpD6Zo5ir-OW_bnZcxmJZJdDp8WM8ky09L4Kkzhs1@thread.tacv2",
+                  "message_id": "1727250536982"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_replies_to_channel_message",
+                "operationTitle": "Get Replies to Channel Message",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "160",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "00b1eb44-a710-45d0-ba5d-f64962e0fca8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "e2bf476b-78ef-4699-b5e3-db688bf086b7",
+                "title": "Microsoft Teams: Get Replies to Channel Message",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6c9b6957-5cb4-46d1-a5cc-75d49592814e"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> List Channel Messages",
+              "targetStep": "/api/3/workflow_steps/00b1eb44-a710-45d0-ba5d-f64962e0fca8",
+              "sourceStep": "/api/3/workflow_steps/6c9b6957-5cb4-46d1-a5cc-75d49592814e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "00e2fbdf-ed21-4c9f-bc18-2b5e6bd9ba74"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "6ee5942a-bca3-4c1e-a1d2-5004b48d8cc0",
+          "id": 1079,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Create Channel",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Creates a new channel in Microsoft Teams based on the team or group name, channel name, membership type, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1674038233,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/da79bc0c-babe-431b-8226-d376ce42740a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Channel",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "group_id": "dd34d424-a680-4442-aa9f-da58bf0e7511",
+                  "description": "Create channel for connectors",
+                  "displayName": "FortiSOAR Team",
+                  "membershipType": "Standard",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "create_channel",
+                "operationTitle": "Create Channel",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ae0f7de2-f85a-4107-9b46-d0abcc7d0e4a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "14c361f6-edc9-4f0a-b60d-ce27e5ece65f",
+                "title": "Microsoft Teams: Create Channel",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "da79bc0c-babe-431b-8226-d376ce42740a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Create Channel",
+              "targetStep": "/api/3/workflow_steps/ae0f7de2-f85a-4107-9b46-d0abcc7d0e4a",
+              "sourceStep": "/api/3/workflow_steps/da79bc0c-babe-431b-8226-d376ce42740a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c653439b-4692-4fe7-9ae3-af91f157108e"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "7942c9ef-7b7a-4885-8c5b-9bac61294d99",
+          "id": 1054,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Delete Group",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Deletes an existing Microsoft Teams group based on the group ID you have specified",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692768246,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ed8c938a-b2e0-4900-b228-aad328575747",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete Group",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "group_id": "dd34d424-a680-4442-aa9f-da58bf0e7511"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "delete_group",
+                "operationTitle": "Delete Group",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5fe587c8-4bcf-45c7-b8ee-f41301bab3d5"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "4e55da33-80ef-44b4-abcc-29d19835ada9",
+                "title": "Microsoft Teams: Delete Group",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ed8c938a-b2e0-4900-b228-aad328575747"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Delete Group",
+              "targetStep": "/api/3/workflow_steps/5fe587c8-4bcf-45c7-b8ee-f41301bab3d5",
+              "sourceStep": "/api/3/workflow_steps/ed8c938a-b2e0-4900-b228-aad328575747",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a539d514-e9bc-4bab-8706-1a86f2c0cf54"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "7ed724b0-08bf-4417-925f-8a2ed39f59d3",
+          "id": 1055,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Tag User in Message",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Adds a mention of a specific user to a specific message and channel in Microsoft Teams based on the team or group ID, channel ID, user ID, user display name, and message you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776095,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f6a6574c-2a19-4b0c-9ed5-a4efa9cabbb6",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "6462686b-0ea3-415a-a8f9-55c572624da6",
+                "title": "Microsoft Teams: Tag User in Message",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "f6a6574c-2a19-4b0c-9ed5-a4efa9cabbb6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Tag User in Message",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "message": "Hello send message from Forti SOAR",
+                  "user_id": "fd5533e3-e598-4cd2-b962-07bd5f3c6b63",
+                  "group_id": "7cb93385-3002-4659-9273-ba6d7d156e61",
+                  "channel_id": "19:07c4082fb91a43c68e11c78860c58b93@thread.tacv2",
+                  "displayName": "Test User"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "messages_mention",
+                "operationTitle": "Tag User in Message",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ca21132f-e831-4331-b81d-39e20cb431d5"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Create Message in Channel for mention user",
+              "targetStep": "/api/3/workflow_steps/ca21132f-e831-4331-b81d-39e20cb431d5",
+              "sourceStep": "/api/3/workflow_steps/f6a6574c-2a19-4b0c-9ed5-a4efa9cabbb6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bc5e073d-203f-4416-9a9f-b7dda3f50519"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "84060af9-d4e9-414d-a909-57200e5d0dea",
+          "id": 1056,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Channel Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves a list of messages (without the replies) from a specific channel of a specific group in Microsoft Teams based on the team or group ID, channel ID, and optionally the message ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692785903,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3c050667-dfff-4b2e-ad61-478d8f18abeb",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Channel Details",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "59cbfd5d-13a0-4301-8fb6-de7bcbbce51f",
+                "params": {
+                  "group_id": "dd34d424-a680-4442-aa9f-da58bf0e7511",
+                  "channel_id": "",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_channel",
+                "operationTitle": "Get Channel Details",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "160",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d4353b24-1f6b-46ff-b5f7-9b010b0cd1f8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "f8e8981a-975d-4f3a-8cef-3186796b3400",
+                "title": "Microsoft Teams: Get Channel Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3c050667-dfff-4b2e-ad61-478d8f18abeb"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get Channel",
+              "targetStep": "/api/3/workflow_steps/d4353b24-1f6b-46ff-b5f7-9b010b0cd1f8",
+              "sourceStep": "/api/3/workflow_steps/3c050667-dfff-4b2e-ad61-478d8f18abeb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "4fcaf7a1-ce3d-4046-9650-5aec34513a30"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "91e0b8d6-3924-4dea-b1ed-03854980674b",
+          "id": 1057,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Reply Message",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Replies to a specified chat message of a specified channel in the specified group in Microsoft Teams based on the group ID, channel ID, message ID, and message you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1674038233,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/ebf39489-43e1-4ef8-8bf7-4bb737a20154",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Reply Message",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "message": "Reply message from connector",
+                  "group_id": "7cb93385-3002-4659-9273-ba6d7d156e61",
+                  "channel_id": "19:07c4082fb91a43c68e11c78860c58b93@thread.tacv2",
+                  "message_id": "1591168596091"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "reply_messages",
+                "operationTitle": "Reply Message",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "dbf83353-d948-4abf-a021-997ca1bbb712"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "23dc11f1-e615-4256-af98-fdbfd0663d81",
+                "title": "Microsoft Teams: Reply Message",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "ebf39489-43e1-4ef8-8bf7-4bb737a20154"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Reply to a Message in Channel",
+              "targetStep": "/api/3/workflow_steps/dbf83353-d948-4abf-a021-997ca1bbb712",
+              "sourceStep": "/api/3/workflow_steps/ebf39489-43e1-4ef8-8bf7-4bb737a20154",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "436a344c-842a-401c-a5d5-cfe369402dca"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "9323cab6-f7e0-484f-a9ba-93ac60802cd3",
+          "id": 1058,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Create Meeting",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Creates a new meeting in Microsoft Teams based on the user ID, subject, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1674038233,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d1234eee-c6ee-4376-9c5a-4bf6ebeaa6f6",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Meeting",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "subject": "StandUp",
+                  "user_id": "",
+                  "endDateTime": "",
+                  "startDateTime": "",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "create_meeting",
+                "operationTitle": "Create Meeting",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "bdc25b4e-38e7-478f-8f54-e9fc0f77ecfb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "92b66049-bb2e-43e1-ad1f-735e7998ce82",
+                "title": "Microsoft Teams: Create Meeting",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d1234eee-c6ee-4376-9c5a-4bf6ebeaa6f6"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Create Meeting",
+              "targetStep": "/api/3/workflow_steps/bdc25b4e-38e7-478f-8f54-e9fc0f77ecfb",
+              "sourceStep": "/api/3/workflow_steps/d1234eee-c6ee-4376-9c5a-4bf6ebeaa6f6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "efe5712b-14ff-4a23-9df0-7b462d2bddf2"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "9542b81d-e332-4b06-8fab-55b32b8ed1a3",
+          "id": 1059,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Chat Messages",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of messages in a chat based on the specified chat ID.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1698323234,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/30036337-4c01-4f7c-bc0f-7cd09fcd8edd",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Chat Messages",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "c9f8592e-c65c-497e-a052-3d2080419b9e",
+                "params": {
+                  "chat_id": "19:4bd974c5-984d-4340-9622-bac25c85d781_d6322b0c-decc-4a71-8a1c-500cc06ed296@unq.gbl.spaces"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_chat_messages",
+                "operationTitle": "Get Chat Messages",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5a072ebd-1701-4fec-aa52-3b44f9f5ba54"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "bcff4ad3-f3d4-4674-bf99-84a7276e55c7",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "30036337-4c01-4f7c-bc0f-7cd09fcd8edd"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Chat messages",
+              "targetStep": "/api/3/workflow_steps/5a072ebd-1701-4fec-aa52-3b44f9f5ba54",
+              "sourceStep": "/api/3/workflow_steps/30036337-4c01-4f7c-bc0f-7cd09fcd8edd",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cb2bc3ec-23da-435c-b756-78ac38f42bec"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "9df5ab07-3d88-4c09-91a0-de6968bb9083",
+          "id": 1075,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Send Bot Message/Input Form",
+          "aliasName": null,
+          "tag": null,
+          "description": "Send a manual input/approval request to Microsoft Teams. This action only works if the user has enabled and configured the Bot Communication Enabled service in the configuration and requires the FortiSOAR for Microsoft Teams solution pack to be installed",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692785822,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/75e3f893-08ad-4630-8407-cc210577e792",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Approved",
+              "description": null,
+              "arguments": {
+                "bot_response": "{{vars.steps.Send_Manual_Input_Form_to_Microsoft_Teams.input}}"
+              },
+              "status": null,
+              "top": "440",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "aa746c7d-6111-42eb-b389-5c0f85259c27"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "conversation_id": "user1@domain.com"
+              },
+              "status": null,
+              "top": "165",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e8eb8c49-e08a-4515-a4c2-fb6e54b147d1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Rejected",
+              "description": null,
+              "arguments": {
+                "bot_response": "{{vars.steps.Send_Manual_Input_Form_to_Microsoft_Teams.input}}"
+              },
+              "status": null,
+              "top": "440",
+              "left": "480",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "f714c53d-42c0-4461-8d04-ea5b3c03b5a4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Send Manual Input Form to Microsoft Teams",
+              "description": null,
+              "arguments": {
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "Do you Approve this request?",
+                    "description": "Please provide approval for this request.",
+                    "inputVariables": [
+                      {
+                        "name": "comment",
+                        "type": "string",
+                        "label": "Comment",
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "text",
+                        "required": false,
+                        "_expanded": true,
+                        "defaultValue": null,
+                        "_previousName": "comm",
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "agent_id": null,
+                "resources": "alerts",
+                "owner_detail": {
+                  "isAssigned": false,
+                  "emailRecipients": "",
+                  "externalRecipients": "{{vars.conversation_id}}"
+                },
+                "isRecordLinked": false,
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Approve",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/aa746c7d-6111-42eb-b389-5c0f85259c27"
+                    },
+                    {
+                      "option": "Reject",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/f714c53d-42c0-4461-8d04-ea5b3c03b5a4"
+                    }
+                  ],
+                  "duplicateOption": false
+                },
+                "inputExternalUser": false,
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inputInternalUsers": true,
+                "inline_channel_list": [
+                  "/api/3/picklists/c7c35e25-9c26-4a43-a984-4f57d2027111"
+                ],
+                "external_channel_list": [],
+                "unauthenticated_input": true
+              },
+              "status": null,
+              "top": "300",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/fc04082a-d7dc-4299-96fb-6837b1baa0fe",
+              "group": null,
+              "uuid": "7e2d3ee2-b12d-455e-8aad-4039372543fb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "f8a6b7cf-29c8-4f48-bd61-5b392bf0ce64",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "75e3f893-08ad-4630-8407-cc210577e792"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Teams Manual Input",
+              "targetStep": "/api/3/workflow_steps/7e2d3ee2-b12d-455e-8aad-4039372543fb",
+              "sourceStep": "/api/3/workflow_steps/e8eb8c49-e08a-4515-a4c2-fb6e54b147d1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ec26ee69-22a0-4481-9d80-d9c74e8d67e1"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Send Manual Input Form to Microsoft Teams -> Reject",
+              "targetStep": "/api/3/workflow_steps/f714c53d-42c0-4461-8d04-ea5b3c03b5a4",
+              "sourceStep": "/api/3/workflow_steps/7e2d3ee2-b12d-455e-8aad-4039372543fb",
+              "label": "Reject",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "737d0ffc-7def-4618-be40-2dfb5fc2d9d3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configuration",
+              "targetStep": "/api/3/workflow_steps/e8eb8c49-e08a-4515-a4c2-fb6e54b147d1",
+              "sourceStep": "/api/3/workflow_steps/75e3f893-08ad-4630-8407-cc210577e792",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "80b52777-905e-46e5-aead-640512f3f169"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Teams Manual Input -> Save Data",
+              "targetStep": "/api/3/workflow_steps/aa746c7d-6111-42eb-b389-5c0f85259c27",
+              "sourceStep": "/api/3/workflow_steps/7e2d3ee2-b12d-455e-8aad-4039372543fb",
+              "label": "Approve",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ddf25302-a027-4ebb-b4f7-642316c98813"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "a523f31c-4743-47d7-b30a-3091d4f8c92c",
+          "id": 1061,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "bot_enabled"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Add Group's Member",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Adds a user as a member of a specific Office 365 or Security Group in Microsoft Teams based on the group ID and user ID you have specified",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692774777,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/422f6744-add9-4c2b-9001-958726e863bf",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Group Member",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "user_id": "5738cc41-5cc1-4363-91ae-acc08c6ad9d4",
+                  "group_id": "d0124dba-47f8-4950-a037-95416e9506de"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "add_member",
+                "operationTitle": "Add Group Member",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7ad5e5f9-e775-423f-baf4-89bb00db2d04"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "bac68765-9a53-4517-866e-bb71a794db35",
+                "title": "Microsoft Teams: Add Group Member",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "422f6744-add9-4c2b-9001-958726e863bf"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Add Group Member1",
+              "targetStep": "/api/3/workflow_steps/7ad5e5f9-e775-423f-baf4-89bb00db2d04",
+              "sourceStep": "/api/3/workflow_steps/422f6744-add9-4c2b-9001-958726e863bf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0ceec4b9-9585-4e76-98ea-e8e32cef5503"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "ab18e416-5b09-4f84-9e12-105cc1c2fab9",
+          "id": 1062,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Update Team Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Updates the properties for an existing team in Microsoft Teams based on the team ID and properties you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776033,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/5ef529d2-1d69-4e2b-9369-5e10fa401e46",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "ed989a20-71a8-435f-a4e6-b90ddd970fbd",
+                "title": "Microsoft Teams: Update Team Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "5ef529d2-1d69-4e2b-9369-5e10fa401e46"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Team Details",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "id": "0879336b-2834-4e09-853a-d16d75a16c5c",
+                  "custom_attributes": "{  \n  \"memberSettings\": {\n    \"allowCreateUpdateChannels\": true\n  },\n  \"messagingSettings\": {\n    \"allowUserEditMessages\": true,\n    \"allowUserDeleteMessages\": true\n  },\n  \"funSettings\": {\n    \"allowGiphy\": true,\n    \"giphyContentRating\": \"strict\"\n  },\n  \"discoverySettings\": {\n    \"showInTeamsSearchAndSuggestions\": true\n  }\n}"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "update_team",
+                "operationTitle": "Update Team Details",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "160",
+              "left": "120",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "508d2961-096c-4d8d-8caf-b00ae0172377"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Update Team",
+              "targetStep": "/api/3/workflow_steps/508d2961-096c-4d8d-8caf-b00ae0172377",
+              "sourceStep": "/api/3/workflow_steps/5ef529d2-1d69-4e2b-9369-5e10fa401e46",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "dc11125e-f31b-4a1a-906c-b02c2b0efc23"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "abcf6cd9-30bd-4350-901d-aa21310725e8",
+          "id": 1063,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Group's Member",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves a list of the direct members of a group from Microsoft Teams based on the group ID and user ID you have specified. A group can have users, contacts, devices, service principals, and other groups as its members.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776609,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f1fdf4ae-5387-4ccc-90b1-a18acf980b21",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Group Member",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "user_id": "",
+                  "group_id": "d0124dba-47f8-4950-a037-95416e9506de",
+                  "member_id": "",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_group_member",
+                "operationTitle": "Get Group Member",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "419ecd14-57ec-441f-aa89-919e923293c8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "7d48b094-a128-46e5-b10c-3b69d0d8f4e4",
+                "title": "Microsoft Teams: Get Group's Members",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "f1fdf4ae-5387-4ccc-90b1-a18acf980b21"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get Group Member",
+              "targetStep": "/api/3/workflow_steps/419ecd14-57ec-441f-aa89-919e923293c8",
+              "sourceStep": "/api/3/workflow_steps/f1fdf4ae-5387-4ccc-90b1-a18acf980b21",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f1688cf4-2efd-4f87-877f-58d7be31c08f"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "abe1be7a-f1de-4e70-bd60-90148986f820",
+          "id": 1064,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Delete Meeting",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Delete the existing meeting in Microsoft Teams based on the user ID and meeting ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1674038233,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/acc104d4-f015-4fb1-ac1e-2753322a7bfb",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete Meeting",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "user_id": "",
+                  "meeting_id": "MSpmZmNmYzcyZC0xNWEyLTRkOTUtOWViMS0wYjE4NzFiZDQ0MjUqMCoqMTk6bWVldGluZ19aVFZpWmpCaVpHVXRZamhrTkMwME1tVTJMVGxtWWpFdE9HUTNZbVF6TXpSaVlXRTVAdGhyZWFkLnYy"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "delete_meeting",
+                "operationTitle": "Delete Meeting",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "17168a7b-8dfa-4b22-8c53-ce47da346e08"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "bafed3f5-431a-452c-8def-c21fb5804f68",
+                "title": "Microsoft Teams: Delete Meeting",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "acc104d4-f015-4fb1-ac1e-2753322a7bfb"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Delete Meeting",
+              "targetStep": "/api/3/workflow_steps/17168a7b-8dfa-4b22-8c53-ce47da346e08",
+              "sourceStep": "/api/3/workflow_steps/acc104d4-f015-4fb1-ac1e-2753322a7bfb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "77cfecf3-f868-4587-b420-474e82902c88"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "b5fb8911-baf6-4a1d-a643-3a9f3d48f59d",
+          "id": 1065,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Groups",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves details for groups from Microsoft Teams based on the group ID you have specified. \nNOTE: If no parameter is specified, then this operation returns details of all the groups.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776858,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/40fb3e38-d8a4-4f44-9343-49b5a20a7ba0",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Groups",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "59cbfd5d-13a0-4301-8fb6-de7bcbbce51f",
+                "params": {
+                  "group_id": "4b762f6a-e087-4419-a2cb-35be474a8419",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_groups",
+                "operationTitle": "Get Groups",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "15b05ed5-6416-4746-b7de-b788bcf5e010"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "db3541fb-c3bf-43f3-bb46-61db3c8f97b6",
+                "title": "Microsoft Teams: Get Groups",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "40fb3e38-d8a4-4f44-9343-49b5a20a7ba0"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get Groups",
+              "targetStep": "/api/3/workflow_steps/15b05ed5-6416-4746-b7de-b788bcf5e010",
+              "sourceStep": "/api/3/workflow_steps/40fb3e38-d8a4-4f44-9343-49b5a20a7ba0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a15a053d-392a-4e96-9227-ec62a6ad1d27"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "c1070d3d-0d42-489c-bee1-a47e864403a1",
+          "id": 1066,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Update Meeting Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Updates the properties for an existing meeting in Microsoft Teams based on the user ID, meeting ID and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776002,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/07e57e5e-f08c-4132-8ae9-45c9652a1ac8",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "7b6ef43c-5ef5-4c5b-98b9-88eb014c7eb1",
+                "title": "Microsoft Teams: Update Meeting Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "07e57e5e-f08c-4132-8ae9-45c9652a1ac8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Meeting Details",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "subject": "",
+                  "user_id": "",
+                  "meeting_id": "MSpmZmNmYzcyZC0xNWEyLTRkOTUtOWViMS0wYjE4NzFiZDQ0MjUqMCoqMTk6bWVldGluZ19aVFZpWmpCaVpHVXRZamhrTkMwME1tVTJMVGxtWWpFdE9HUTNZbVF6TXpSaVlXRTVAdGhyZWFkLnYy",
+                  "endDateTime": "",
+                  "startDateTime": "",
+                  "custom_attributes": "",
+                  "allowAttendeeToEnableMic": "",
+                  "allowAttendeeToEnableCamera": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "update_meeting",
+                "operationTitle": "Update Meeting Details",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7413af52-c8e6-4c1a-8bfb-1dce81354814"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Update Meeting",
+              "targetStep": "/api/3/workflow_steps/7413af52-c8e6-4c1a-8bfb-1dce81354814",
+              "sourceStep": "/api/3/workflow_steps/07e57e5e-f08c-4132-8ae9-45c9652a1ac8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2e8b80cd-1abb-4bf1-8555-10be00dbd7cf"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "ca054bfa-ff21-458b-a931-e1c4c6f23b2c",
+          "id": 1067,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Remove Group's Member",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Removes the specified user from the specified group in Microsoft Teams based on the group ID and user ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692775983,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/2c74743e-7494-42e5-928e-c6f2748cfc2d",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Remove Group Member",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "user_id": "5738cc41-5cc1-4363-91ae-acc08c6ad9d4",
+                  "group_id": "d0124dba-47f8-4950-a037-95416e9506de"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "remove_group_member",
+                "operationTitle": "Remove Group Member",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "616dfceb-1f51-4e1f-ba82-cbc96ff496e1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "6cced7e9-386a-46d8-8c70-f35798f9e943",
+                "title": "Microsoft Teams: Remove Group Member",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "2c74743e-7494-42e5-928e-c6f2748cfc2d"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Remove Group Member",
+              "targetStep": "/api/3/workflow_steps/616dfceb-1f51-4e1f-ba82-cbc96ff496e1",
+              "sourceStep": "/api/3/workflow_steps/2c74743e-7494-42e5-928e-c6f2748cfc2d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "cf06fc73-e316-4641-9839-f9fe792e7082"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "ce44d3a3-e3f2-4ec8-abee-8c3e23d55264",
+          "id": 1068,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Create Team",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Creates a new team in Microsoft Teams based on the display name, description, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692775952,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/868cd14a-4c5a-4012-b685-f7c3b81b3f0d",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Team",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "user_id": "5183e095-186d-452e-a0d2-c5660c9bd3c2",
+                  "visibility": "Public",
+                  "description": "This is a sample engineering team, used to showcase the range of properties supported by this API",
+                  "displayName": "Sample Team",
+                  "teamsTemplates": "",
+                  "custom_attributes": "{}"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "create_team",
+                "operationTitle": "Create Team",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c3c068e7-6b07-4100-8698-658445bd9e26"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "3cf39850-45ae-467f-b79d-20d4f3c5bd52",
+                "title": "Microsoft Teams: Create Team",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "868cd14a-4c5a-4012-b685-f7c3b81b3f0d"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Create Team",
+              "targetStep": "/api/3/workflow_steps/c3c068e7-6b07-4100-8698-658445bd9e26",
+              "sourceStep": "/api/3/workflow_steps/868cd14a-4c5a-4012-b685-f7c3b81b3f0d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8152ece3-00d0-42c5-881f-ccc27085a2bf"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "cf6b4853-eb6e-48d7-a649-1877bc13407e",
+          "id": 1069,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Create Group",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Creates a new user in Microsoft Teams based on the display name, mail nickname, password, and other input parameters you have specified",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692767865,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/f98a5db9-f70b-433e-b63e-25fc3a75255f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Group",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "visibility": "",
+                  "description": "For Connector action",
+                  "displayName": "New Analysis",
+                  "mailEnabled": true,
+                  "mailNickname": "new_analysis",
+                  "securityEnabled": true,
+                  "custom_attributes": "{}"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "create_group",
+                "operationTitle": "Create Group",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ccffb01f-7fcf-4c38-a4ae-ce3585de164e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "7bbf061d-a1ac-4e12-a2a2-d11ed5e156e7",
+                "title": "Microsoft Teams: Create Group",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "f98a5db9-f70b-433e-b63e-25fc3a75255f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Create Group",
+              "targetStep": "/api/3/workflow_steps/ccffb01f-7fcf-4c38-a4ae-ce3585de164e",
+              "sourceStep": "/api/3/workflow_steps/f98a5db9-f70b-433e-b63e-25fc3a75255f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c175019b-cd54-46b2-9f3e-1079d82c45a7"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "d02790c1-9a55-49c6-bee9-52b80406487c",
+          "id": 1070,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get User Details",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves details for users from Microsoft Teams based on the user ID or the user principal name you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776845,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c98ed89e-8f80-4a1e-a57a-e2b39c6f0663",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get User Details",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "a1df0707-1c6b-4e00-a667-b1f4ea5bc701",
+                "params": {
+                  "id": "abhinav@fsrintegoutlook.onmicrosoft.com",
+                  "based_on": "User ID"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_users",
+                "operationTitle": "Get User Details",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8601d964-c85a-458a-9d67-270018ad1006"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "d0a3a538-a42c-4109-b9d2-962d5c93c28a",
+                "title": "Microsoft Teams: Get User Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c98ed89e-8f80-4a1e-a57a-e2b39c6f0663"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get a Users",
+              "targetStep": "/api/3/workflow_steps/8601d964-c85a-458a-9d67-270018ad1006",
+              "sourceStep": "/api/3/workflow_steps/c98ed89e-8f80-4a1e-a57a-e2b39c6f0663",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "41f539a7-02a6-40a0-af21-74bf7be02121"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "db9dee7b-e3f7-42c6-bf32-483d785a71c7",
+          "id": 1071,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Send Direct Message",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Send a new chatMessage in the specified chat.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1698322212,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d79d2a0e-eb1c-40ea-9d71-f20a8b812425",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Send Direct Message",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "message_type": "Custom Card",
+                  "card_definition": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Provide IP to Block\",\n      \"wrap\": true\n    },\n    {\n      \"type\": \"Input.Text\",\n      \"placeholder\": \"Provide IP Address\"\n    },\n    {\n      \"type\": \"ActionSet\",\n      \"actions\": [\n        {\n          \"type\": \"Action.Submit\",\n          \"title\": \"Block\"\n        },\n        {\n          \"type\": \"Action.Submit\",\n          \"title\": \"Unblock\"\n        }\n      ]\n    }\n  ],\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\n  \"version\": \"1.5\"\n}",
+                  "sender_user_email": "user1@domain.com",
+                  "receiver_user_email": "socuser@domain.com"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "send_chat",
+                "operationTitle": "Send Direct Message",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3ee3312a-502d-4898-8583-ca95e8e699e8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "84c4966d-7155-49f1-b817-33007d45494f",
+                "title": "Microsoft Teams: Send Direct Message",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d79d2a0e-eb1c-40ea-9d71-f20a8b812425"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Send Direct Message",
+              "targetStep": "/api/3/workflow_steps/3ee3312a-502d-4898-8583-ca95e8e699e8",
+              "sourceStep": "/api/3/workflow_steps/d79d2a0e-eb1c-40ea-9d71-f20a8b812425",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a3f4aaf9-8f8a-4b37-b5db-867442a5bbe2"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "e4bbf28f-cb00-4655-aca9-c02ca4fc5f2b",
+          "id": 1072,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Delete User",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "When deleted, user resources are moved to a temporary container and can be restored within 30 days. After that time, they are permanently deleted.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1674038233,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/84329146-0d20-495d-9740-87eac1639d57",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete User",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "id": "demo123@fortisoar1.onmicrosoft.com",
+                  "based_on": "User Principal Name"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "delete_user",
+                "operationTitle": "Delete User",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "277f6812-9813-42c4-834e-2cb7358e7969"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "32bf7624-36eb-40e8-ae66-3a9bd3aeac1a",
+                "title": "Microsoft Teams: Delete User",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "84329146-0d20-495d-9740-87eac1639d57"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Delete User",
+              "targetStep": "/api/3/workflow_steps/277f6812-9813-42c4-834e-2cb7358e7969",
+              "sourceStep": "/api/3/workflow_steps/84329146-0d20-495d-9740-87eac1639d57",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "05cc66dd-174a-4eb8-9029-aaed7d3f86ea"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "eed8f67b-5111-4177-8f6f-8fc4e69454c0",
+          "id": 1073,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Channel's Messages",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieve the list of messages (without the replies) in a channel of a team",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692776510,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/894f8f53-c31f-4970-830a-e42266c9b3e1",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Channel Messages",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft- Teams",
+                "config": "",
+                "params": {
+                  "group_id": "7cb93385-3002-4659-9273-ba6d7d156e61",
+                  "channel_id": "19:07c4082fb91a43c68e11c78860c58b93@thread.tacv2",
+                  "message_id": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_channel_messages",
+                "operationTitle": "Get Channel Messages",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "8fe29232-f387-47a1-8d4f-f9556c169ac2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "64d880f1-df44-477f-a371-b07fa58efe52",
+                "title": "Microsoft Teams: Get Channel Messages",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "894f8f53-c31f-4970-830a-e42266c9b3e1"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> List Channel Messages",
+              "targetStep": "/api/3/workflow_steps/8fe29232-f387-47a1-8d4f-f9556c169ac2",
+              "sourceStep": "/api/3/workflow_steps/894f8f53-c31f-4970-830a-e42266c9b3e1",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b4942077-49e4-4d01-acd8-6a4008dd8ac5"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "f4b8ebbc-539c-461d-bbbd-541cd03a6269",
+          "id": 1074,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get All Users",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves a list of users from Microsoft Teams based on the query for filtering users that you have specified",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1727254299,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/45a4d470-dd91-471b-a6a9-9c9806ef7200",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get All Users",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "de95a667-582b-4b5f-aa8d-638d533fce78",
+                "params": [],
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "list_users",
+                "operationTitle": "Get All Users",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "18e6c024-5e69-4fcd-be98-3ad63c4de585"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "a6cd674b-4c21-4eed-af73-5071dc9c15f2",
+                "title": "MicroSoft Teams: Get All Users",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "45a4d470-dd91-471b-a6a9-9c9806ef7200"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get All Users",
+              "targetStep": "/api/3/workflow_steps/18e6c024-5e69-4fcd-be98-3ad63c4de585",
+              "sourceStep": "/api/3/workflow_steps/45a4d470-dd91-471b-a6a9-9c9806ef7200",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1cea278d-4bee-455a-925d-f71eab9ea011"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "uuid": "f7b43c3e-dd36-4877-8e6a-fb6ebe504d46",
+          "id": 1076,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Group's Owner",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Retrieves a list of owners of a specified group from Microsoft Teams based on the group ID you have specified",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692775228,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/c8f1df47-495a-4057-9ff1-53a06045fa47",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Group Owner",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "group_id": "26dda74b-86ab-4161-bbc4-208c44cf3b41",
+                  "custom_attributes": ""
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "get_group_owner",
+                "operationTitle": "Get Group Owner",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "3c97cf2f-80da-4508-9f4d-5e9756d9c034"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "6f391650-a660-4744-acf0-f2225c75d3c8",
+                "title": "Microsoft Teams: Get Group Owner",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "c8f1df47-495a-4057-9ff1-53a06045fa47"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Get Group Owner",
+              "targetStep": "/api/3/workflow_steps/3c97cf2f-80da-4508-9f4d-5e9756d9c034",
+              "sourceStep": "/api/3/workflow_steps/c8f1df47-495a-4057-9ff1-53a06045fa47",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "306f6a72-3548-42a0-91d9-fb7af7d6f3a6"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "f95cf525-ed82-4b9d-9ccc-98d658fc6f67",
+          "id": 1077,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Add Group's Owner",
+          "aliasName": null,
+          "tag": "#Microsoft-Teams",
+          "description": "Adds a user as an owner of a specific Office 365 or Security Group in Microsoft Teams based on the group ID and user ID you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1692775254,
+          "collection": "/api/3/workflow_collections/aa8ccf40-4bc4-4b52-9070-2a1a4ad25b6d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/20407e72-503c-4439-91cd-4682a1ba7dea",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Group Owner",
+              "description": null,
+              "arguments": {
+                "name": "Microsoft Teams",
+                "config": "",
+                "params": {
+                  "user_id": "5738cc41-5cc1-4363-91ae-acc08c6ad9d4",
+                  "group_id": "26dda74b-86ab-4161-bbc4-208c44cf3b41"
+                },
+                "version": "3.2.0",
+                "connector": "microsoft-teams",
+                "operation": "add_owner",
+                "operationTitle": "Add Group Owner",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "eed6da96-49a5-4be3-a824-3b0102bd2763"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "3cb3a4f6-f804-4160-9d90-23d990795571",
+                "title": "Microsoft Teams: Add Group Owner",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "20407e72-503c-4439-91cd-4682a1ba7dea"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Alerts -> Add Group Owner",
+              "targetStep": "/api/3/workflow_steps/eed6da96-49a5-4be3-a824-3b0102bd2763",
+              "sourceStep": "/api/3/workflow_steps/20407e72-503c-4439-91cd-4682a1ba7dea",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6145e318-a662-4c3a-b117-94da5e975f4f"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "uuid": "fcc990f9-2081-4283-97a0-5e31c3e822d0",
+          "id": 1078,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Microsoft",
+            "microsoft-teams"
+          ]
+        }
+      ]
+    }
+  ],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-teams",
+    "bot_enabled"
+  ]
+}

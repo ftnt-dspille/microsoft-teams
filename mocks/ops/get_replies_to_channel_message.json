@@ -1,0 +1,13 @@
+{
+  "value": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "displayName": "Synthetic"
+    }
+  ],
+  "_meta": {
+    "op": "get_replies_to_channel_message",
+    "provenance": "synthetic-shape",
+    "note": "placeholder until live capture on 159"
+  }
+}

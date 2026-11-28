@@ -1,0 +1,13 @@
+{
+  "value": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "displayName": "Synthetic"
+    }
+  ],
+  "_meta": {
+    "op": "get_chat_messages",
+    "provenance": "synthetic-shape",
+    "note": "placeholder until live capture on 159"
+  }
+}

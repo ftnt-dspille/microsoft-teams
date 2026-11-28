@@ -1,0 +1,890 @@
+""" Copyright start
+  Copyright (C) 2008 - 2026 Fortinet Inc.
+  All rights reserved.
+  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
+  Copyright end """
+
+import json
+import random
+import string
+
+from connectors.core.connector import get_logger, ConnectorError
+from requests import exceptions as req_exceptions
+from urllib.parse import unquote
+from .bot_handler import get_botframework_token
+from .bot_rest_api import make_rest_call
+from .bot_utils.fsr_msteams_schema_converter import convert_manual_input_schema_to_adaptive_card
+from .constant import *
+from .microsoft_api_auth import *
+
+logger = get_logger('microsoft-teams')
+
+
+def api_request(method, endpoint, connector_info, config, params=None, data=None, headers={}, flag=None, is_bot_api=False):
+    try:
+        if is_bot_api:
+            endpoint = config.get("app_service_url") + endpoint
+            token = get_botframework_token(config, connector_info, config.get('config_id'))
+            headers['Authorization'] = token
+            headers['Content-Type'] = 'application/json'
+            verify_ssl = config.get("verify_ssl")
+        else:
+            ms = MicrosoftAuth(config)
+            endpoint = ms.host + "/" + API_VERSION + endpoint
+            token = ms.validate_token(config, connector_info)
+            headers['Authorization'] = token
+            headers['Content-Type'] = 'application/json'
+            headers['consistencylevel'] = 'eventual'
+            verify_ssl = ms.verify_ssl
+        try:
+            response = request(method, endpoint, headers=headers, params=params, data=data, verify=verify_ssl)
+            logger.debug("API Status Code: {}".format(response.status_code))
+            if response.status_code in [200, 201, 202, 204]:
+                if response.text != "":
+                    return response.json()
+                else:
+                    return dict()
+            elif flag:
+                flag = None
+                raise ConnectorError("{0}".format(response.content))
+            elif response.status_code == 404:
+                return {'message': 'Not Found'}
+            else:
+                if response.text != "":
+                    err_resp = response.json()
+                    failure_msg = err_resp['error']['message']
+                    error_msg = 'Response [{0}:{1} Details: {2}]'.format(response.status_code, response.reason,
+                                                                         failure_msg if failure_msg else '')
+                else:
+                    error_msg = 'Response [{0}:{1}]'.format(response.status_code, response.reason)
+                logger.error(error_msg)
+                raise ConnectorError(error_msg)
+        except req_exceptions.SSLError:
+            logger.error('An SSL error occurred')
+            raise ConnectorError('An SSL error occurred')
+        except req_exceptions.ConnectionError:
+            logger.error('A connection error occurred')
+            raise ConnectorError('A connection error occurred')
+        except req_exceptions.Timeout:
+            logger.error('The request timed out')
+            raise ConnectorError('The request timed out')
+        except req_exceptions.RequestException:
+            logger.error('There was an error while handling the request')
+            raise ConnectorError('There was an error while handling the request')
+        except Exception as err:
+            raise ConnectorError(str(err))
+    except Exception as err:
+        raise ConnectorError(str(err))
+
+
+def check_payload(payload):
+    updated_payload = {}
+    for key, value in payload.items():
+        if isinstance(value, dict):
+            nested = check_payload(value)
+            if len(nested.keys()) > 0:
+                updated_payload[key] = nested
+        elif value != '' and value is not None:
+            updated_payload[key] = value
+    return updated_payload
+
+
+def create_user(config, params, connector_info):
+    payload = {
+        'accountEnabled': params.get('accountEnabled'),
+        'displayName': params.get('displayName'),
+        'mailNickname': params.get('mailNickname'),
+        'userPrincipalName': params.get('userPrincipalName'),
+        'passwordProfile': {
+            'forceChangePasswordNextSignIn': params.get('forceChangePasswordNextSignIn'),
+            'password': params.get('password')
+        }
+    }
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    response = api_request("POST", "/users", connector_info, config, data=json.dumps(payload))
+    return response
+
+
+def list_users(config, params, connector_info):
+    search = params.get('$search')
+    if search:
+        search = '\"{0}\"'.format(search)
+    payload = {
+        '$filter': params.get('$filter'),
+        '$search': search,
+        '$select': params.get('$select'),
+        '$orderBy': params.get('$orderBy'),
+        '$top': params.get('$top'),
+        '$count': 'true'
+    }
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    response = api_request("GET", "/users", connector_info, config, params=payload)
+    return response
+
+
+def get_user_details(config, params, connector_info):
+    endpoint = "/users/{0}".format(params.get('id'))
+    response = api_request("GET", endpoint, connector_info, config)
+    return response
+
+
+def update_user(config, params, connector_info):
+    id = params.pop('id')
+    based_on = params.pop('based_on')
+    endpoint = "/users/{0}".format(id)
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    payload = check_payload(params)
+    response = api_request("PATCH", endpoint, connector_info, config, data=json.dumps(payload))
+    if response.get('message'):
+        return response
+    else:
+        return {"message": "Successfully updated user {0}".format(id)}
+
+
+def delete_user(config, params, connector_info):
+    endpoint = "/users/{0}".format(params.get('id'))
+    response = api_request("DELETE", endpoint, connector_info, config)
+    if response.get('message'):
+        return response
+    else:
+        return {"message": "Successfully deleted user {0}".format(params.get('id'))}
+
+
+def create_group(config, params, connector_info):
+    group_type = params.get('groupTypes')
+    payload = {
+        'mailEnabled': params.get('mailEnabled'),
+        'displayName': params.get('displayName'),
+        'securityEnabled': params.get('securityEnabled'),
+        'mailNickname': params.get('mailNickname'),
+        'description': params.get('description'),
+        'visibility': params.get('visibility'),
+        'groupTypes': group_type.split(",") if group_type else []
+    }
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    response = api_request("POST", "/groups", connector_info, config, data=json.dumps(payload))
+    return response
+
+
+def get_groups(config, params, connector_info):
+    group_id = params.pop('group_id', '')
+    if group_id:
+        endpoint = '/groups/{0}'.format(group_id)
+    else:
+        endpoint = '/groups'
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    payload = check_payload(params)
+    response = api_request("GET", endpoint, connector_info, config, params=payload)
+    return response
+
+
+def delete_group(config, params, connector_info):
+    endpoint = "/groups/{0}".format(params.get('group_id'))
+    response = api_request("DELETE", endpoint, connector_info, config)
+    if response.get('message'):
+        return response
+    else:
+        return {"message": "Successfully deleted group {0}".format(params.get('group_id'))}
+
+
+def add_owner(config, params, connector_info):
+    group_id = params.get('group_id')
+    user_id = params.get('user_id')
+    odata_id = 'https://graph.microsoft.com/v1.0/users/{0}'.format(user_id)
+    data = {'@odata.id': odata_id}
+    endpoint = '/groups/{0}/owners/$ref'.format(group_id)
+    resp = api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Owner successfully added',
+                'result': {'group_id': group_id, 'user_id': user_id}}
+
+
+def get_group_owner(config, params, connector_info):
+    payload = {}
+    group_id = params.get('group_id')
+    endpoint = '/groups/{0}/owners'.format(group_id)
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    return api_request("GET", endpoint, connector_info, config, params=payload)
+
+
+def remove_group_owner(config, params, connector_info):
+    group_id = params.get('group_id')
+    user_id = params.get('owner_id')
+    endpoint = '/groups/{0}/owners/{1}/$ref'.format(group_id, user_id)
+    resp = api_request("DELETE", endpoint, connector_info, config)
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Owner successfully removed',
+                'result': {'group_id': group_id, 'owner_id': user_id}}
+
+
+def add_member(config, params, connector_info):
+    group_id = params.get('group_id')
+    user_id = params.get('user_id')
+    odata_id = 'https://graph.microsoft.com/v1.0/users/{0}'.format(user_id)
+    data = {'@odata.id': odata_id}
+    endpoint = '/groups/{0}/members/$ref'.format(group_id)
+    resp = api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Member successfully added',
+                'result': {'group_id': group_id, 'user_id': user_id}}
+
+
+def get_group_member(config, params, connector_info):
+    payload = {}
+    group_id = params.get('group_id')
+    member_id = params.get('user_id')
+    if member_id:
+        endpoint = '/groups/{0}/members/{1}'.format(group_id, member_id)
+    else:
+        endpoint = '/groups/{0}/members'.format(group_id)
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    response = api_request("GET", endpoint, connector_info, config, params=payload)
+    return response
+
+
+def remove_group_member(config, params, connector_info):
+    group_id = params.get('group_id')
+    user_id = params.get('user_id')
+    endpoint = '/groups/{0}/members/{1}/$ref'.format(group_id, user_id)
+    resp = api_request("DELETE", endpoint, connector_info, config)
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Member successfully removed',
+                'result': {'group_id': group_id, 'user_id': user_id}}
+
+
+def create_channel(config, params, connector_info):
+    group_id = params.pop('group_id')
+    membership_type = params.get('membershipType')
+    params.update({'membershipType': membership_type.lower()})
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    payload = check_payload(params)
+    endpoint = '/teams/{0}/channels'.format(group_id)
+    return api_request("POST", endpoint, connector_info, config, data=json.dumps(payload))
+
+
+def get_channel(config, params, connector_info):
+    payload = {}
+    group_id = params.get('group_id')
+    channel_id = params.get('channel_id')
+    if channel_id:
+        endpoint = '/teams/{0}/channels/{1}'.format(group_id, channel_id)
+    else:
+        endpoint = '/teams/{0}/channels'.format(group_id)
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    resp = api_request("GET", endpoint, connector_info, config, params=payload)
+    return {'value': [resp]} if isinstance(resp, dict) and 'value' not in resp else resp
+
+
+def get_channel_messages(config, params, connector_info):
+    group_id = params.get('group_id')
+    channel_id = params.get('channel_id')
+    message_id = params.get('message_id')
+    if message_id:
+        endpoint = '/teams/{0}/channels/{1}/messages/{2}'.format(group_id, channel_id, message_id)
+    else:
+        endpoint = '/teams/{0}/channels/{1}/messages'.format(group_id, channel_id)
+    return api_request("GET", endpoint, connector_info, config)
+
+
+def send_message(config, params, connector_info):
+    group_id = params.get('group_id')
+    channel_id = params.get('channel_id')
+    message = params.get('message')
+    message_type = params.get('message_type', '')
+    if message_type.lower() == 'text':
+        payload = {'body': {'content': message}}
+    else:
+        attachment_id = ''.join(random.choices(string.ascii_lowercase +
+                                               string.digits, k=32))
+        adaptive_card_schema = params.get('adaptive_card_schema')
+        payload = {'body': {
+            'content': "<attachment id=\"" + attachment_id + "\"></attachment>",
+            'contentType': 'html'
+        },
+            "attachments": [
+                {
+                    "id": attachment_id,
+                    "contentType": "application/vnd.microsoft.card.adaptive",
+                    "content": json.dumps(adaptive_card_schema)
+                }
+            ]
+
+        }
+    endpoint = '/teams/{0}/channels/{1}/messages'.format(group_id, channel_id)
+    return api_request("POST", endpoint, connector_info, config, data=json.dumps(payload))
+
+
+def reply_messages(config, params, connector_info):
+    group_id = params.get('group_id')
+    channel_id = params.get('channel_id')
+    message_id = params.get('message_id')
+    message = params.get('message')
+    data = {'body': {'content': message}}
+    endpoint = '/teams/{0}/channels/{1}/messages/{2}/replies'.format(group_id,
+                                                                     channel_id, message_id)
+    return api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+
+
+def messages_mention(config, params, connector_info):
+    group_id = params.get('group_id')
+    channel_id = params.get('channel_id')
+    message = params.get('message')
+    user_id = params.get('user_id')
+    displayName = params.get('displayName')
+    data = {
+        'body': {
+            'contentType': 'html',
+            'content': str(message) + ' ' + '<at id=\"0\">' + displayName + '</at>'
+        },
+        'mentions': [
+            {
+                'id': 0,
+                'mentionText': displayName,
+                'mentioned': {
+                    'user': {
+                        'id': user_id,
+                        'displayName': displayName,
+                        'userIdentityType': 'aadUser'
+                    }
+                }
+            }
+        ]
+    }
+    endpoint = '/teams/{0}/channels/{1}/messages'.format(group_id, channel_id)
+    return api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+
+
+def create_team(config, params, connector_info):
+    user_id = params.pop('user_id', '')
+    if config.get('auth_type') == 'Without a User - Application Permission':
+        member_data = {
+            "members": [
+                {
+                    "@odata.type": "#microsoft.graph.aadUserConversationMember",
+                    "roles": [
+                        "owner"
+                    ],
+                    "user@odata.bind": "https://graph.microsoft.com/v1.0/users('{0}')".format(user_id)
+                }
+            ]
+        }
+        params.update(member_data)
+    template = params.get('teamsTemplates') if params.get('teamsTemplates') else 'standard'
+    if template:
+        template = "https://graph.microsoft.com/v1.0/teamsTemplates('{0}')".format(template)
+        params.update({'template@odata.bind': template})
+        params.pop('teamsTemplates', '')
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    data = check_payload(params)
+    endpoint = '/teams'
+    resp = api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Team successfully created', 'displayName': params.get('displayName')}
+
+
+def list_user_joined_teams(config, params, connector_info):
+    user_id = params.get('user_id')
+    if config.get('auth_type') == 'Without a User - Application Permission':
+        endpoint = '/users/{0}/joinedTeams'.format(user_id)
+    else:
+        endpoint = '/me/joinedTeams'
+    return api_request("GET", endpoint, connector_info, config)
+
+
+def get_team(config, params, connector_info):
+    group_id = params.pop('group_id')
+    endpoint = '/teams/{0}'.format(group_id)
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    data = check_payload(params)
+    return api_request("GET", endpoint, connector_info, config, params=data)
+
+
+def update_team(config, params, connector_info):
+    team_id = params.pop('id')
+    custom_attributes = params.pop('custom_attributes')
+    if custom_attributes:
+        params.update(custom_attributes)
+    data = check_payload(params)
+    endpoint = '/teams/{0}'.format(team_id)
+    resp = api_request("PATCH", endpoint, connector_info, config, data=json.dumps(data))
+    if resp == {}:
+        endpoint = '/teams/{0}'.format(team_id)
+        resp = api_request("GET", endpoint, connector_info, config)
+        if resp.get('message'):
+            return resp
+        else:
+            return {'status': 'success', 'message': 'User properties successfully updated', 'result': resp}
+    elif resp.get('message'):
+        return resp
+
+
+def archive_team(config, params, connector_info):
+    team_id = params.get('id')
+    endpoint = '/teams/{0}/archive'.format(team_id)
+    resp = api_request("POST", endpoint, connector_info, config)
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Team successfully archived'}
+
+
+def unarchive_team(config, params, connector_info):
+    team_id = params.get('id')
+    endpoint = '/teams/{0}/unarchive'.format(team_id)
+    resp = api_request("POST", endpoint, connector_info, config)
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Team successfully restore an archived'}
+
+
+def clone_team(config, params, connector_info):
+    team_id = params.pop('id')
+    visibility = params.get('visibility')
+    if visibility:
+        params.update({'visibility': visibility.lower()})
+    endpoint = '/teams/{0}/clone'.format(team_id)
+    resp = api_request("POST", endpoint, connector_info, config, data=json.dumps(params))
+    if resp.get('message'):
+        return resp
+    else:
+        return {'status': 'success', 'message': 'Team successfully cloned'}
+
+
+def create_meeting(config, params, connector_info):
+    user_id = params.pop('user_id', '')
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    data = check_payload(params)
+    if config.get('auth_type') == 'Without a User - Application Permission':
+        endpoint = '/users/{0}/onlineMeetings'.format(user_id)
+    else:
+        endpoint = '/me/onlineMeetings'
+    resp = api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+    return resp
+
+
+def get_meeting(config, params, connector_info):
+    payload = {}
+    if config.get('auth_type') == 'Without a User - Application Permission':
+        endpoint = '/users/{0}/onlineMeetings/{1}'.format(params.get('user_id'), params.get('meeting_id'))
+    else:
+        endpoint = '/me/onlineMeetings/{0}'.format(params.get('meeting_id'))
+    custom_attributes = params.get('custom_attributes')
+    if custom_attributes:
+        payload.update(custom_attributes)
+    payload = check_payload(payload)
+    resp = api_request("GET", endpoint, connector_info, config, params=payload)
+    return resp
+
+
+def update_meeting(config, params, connector_info):
+    user_id = params.pop('user_id', '')
+    meeting_id = params.pop('meeting_id')
+    custom_attributes = params.pop('custom_attributes', '')
+    if custom_attributes:
+        params.update(custom_attributes)
+    data = check_payload(params)
+    if config.get('auth_type') == 'Without a User - Application Permission':
+        endpoint = '/users/{0}/onlineMeetings/{1}'.format(user_id, meeting_id)
+    else:
+        endpoint = '/me/onlineMeetings/{0}'.format(meeting_id)
+    resp = api_request("PATCH", endpoint, connector_info, config, data=json.dumps(data))
+    return resp
+
+
+def delete_meeting(config, params, connector_info):
+    if config.get('auth_type') == 'Without a User - Application Permission':
+        endpoint = '/users/{0}/onlineMeetings/{1}'.format(params.get('user_id'), params.get('meeting_id'))
+    else:
+        endpoint = '/me/onlineMeetings/{0}'.format(params.get('meeting_id'))
+    resp = api_request("DELETE", endpoint, connector_info, config)
+    if resp.get('message'):
+        return resp
+    else:
+        return {'message': 'Successfully deleted meeting: {0}'.format(params.get('meeting_id'))}
+
+
+def get_user(config, params, connector_info):
+    user_email = params.get('email')
+    payload = {
+        "$filter": "mail eq '{0}'".format(user_email)
+    }
+    response = api_request("GET", "/users", connector_info, config, params=payload)
+    return {'value': [response]} if isinstance(response, dict) and 'value' not in response else response
+
+
+def send_chat(config, params, connector_info):
+    user_email = params.get('receiver_user_email')
+    source_user_email = params.get('sender_user_email')
+    try:
+        userPrincipalName = get_user(config, {"email": user_email}, connector_info).get('value')[0].get(
+            "userPrincipalName")
+        userPrincipalNameSource = get_user(config, {"email": source_user_email}, connector_info).get('value')[0].get(
+            "userPrincipalName")
+    except:
+        raise ConnectorError('No user found with the specified email address')
+    endpoint = '/chats'
+    data = {
+        "chatType": "oneOnOne",
+        "members": [
+            {
+                "@odata.type": "#microsoft.graph.aadUserConversationMember",
+                "roles": ["owner"],
+                "user@odata.bind": "https://graph.microsoft.com/v1.0/users('{0}')".format(userPrincipalNameSource)
+            },
+            {
+                "@odata.type": "#microsoft.graph.aadUserConversationMember",
+                "roles": ["owner"],
+                "user@odata.bind": "https://graph.microsoft.com/v1.0/users('{0}')".format(userPrincipalName)
+            }
+        ]
+    }
+    try:
+        chat_id = api_request("POST", endpoint, connector_info, config, data=json.dumps(data))["id"]
+    except:
+        raise ConnectorError('Failed to initiate a chat with a user')
+    message_type = params.get('message_type')
+    message = params.get('message')
+    if message_type.lower() == "text":
+        data = {
+            'body':
+                {
+                    'content': message
+                }
+        }
+    else:
+        attachment_id = ''.join(random.choices(string.ascii_lowercase +
+                                               string.digits, k=32))
+        if message_type.lower() == "custom card":
+            data = {
+                "body": {
+                    "contentType": "html",
+                    "content": f"<attachment id=\"{attachment_id}\"></attachment>"
+                },
+
+                "attachments": [
+                    {
+                        "id": attachment_id,
+                        "contentType": "application/vnd.microsoft.card.adaptive",
+                        "content": json.dumps(params.get("card_definition", {}))
+                    }
+                ]
+            }
+
+        else:
+            subject = params.get("subject")
+            title = params.get("title")
+            subtitle = params.get("subtitle")
+            body = params.get("body")
+            buttons = params.get("buttons")
+            attachment = {
+                "id": attachment_id,
+                "contentType": "application/vnd.microsoft.card.thumbnail",
+                "content": json.dumps({"title": title, "subtitle": subtitle, "text": body, "buttons": buttons})
+            }
+            data = {
+                "subject": subject,
+                "body": {"content": "<attachment id=\"" + attachment_id + "\"></attachment>", "contentType": "html"},
+                "attachments": [attachment]
+            }
+    endpoint = '/chats/{0}/messages'.format(chat_id)
+    return api_request("POST", endpoint, connector_info, config, data=json.dumps(data))
+
+
+def get_chat_messages(config, params, connector_info):
+    endpoint = '/chats/{0}/messages'.format(params.get('chat_id'))
+    return api_request("GET", endpoint, connector_info, config)
+
+
+def get_bot_message_payload(params):
+    input_data = params.get('input', {})
+    message = params.get('message')
+    response_mapping = input_data.get('response_mapping', {}).get('options')
+    payload = {}
+    if message:
+        payload.update({'message': message})
+    else:
+        input_id = input_data.get('id')
+        step_id = input_data.get('step_id')
+        workflow_id = input_data.get('workflow')
+        manual_input_context = f"{workflow_id}_{input_id}_{step_id}"
+        schema = input_data.get('input', {}).get('schema')
+        adaptive_card_schema = convert_manual_input_schema_to_adaptive_card(schema, response_mapping,
+                                                                            manual_input_context)
+        payload.update({'adaptive_card_schema': adaptive_card_schema})
+    return payload
+
+
+def get_conversation_id(config, params, connector_info):
+    try:
+        input_data = params.get('input', {})
+        conversation_id = params.get('conversation_id', None)
+        bot_context = input_data.get('input', {}).get('bot_context', {})
+        if bot_context.get('conversation_id'):
+            conversation_id = bot_context.get('conversation_id')
+        external_conversation_id = input_data.get('owner_details', {}).get('externalRecipients', '') or input_data.get(
+            'owner_details', {}).get('emailRecipients', '')
+        if external_conversation_id:
+            conversation_id = external_conversation_id
+        if not conversation_id:
+            raise ConnectorError("Provided conversation details empty or missing")
+        return extract_conversation_id(config, params, connector_info, conversation_id)
+    except Exception as err:
+        logger.error("An Exception occurred for {0}".format(str(err)))
+        raise ConnectorError(str(err))
+
+
+def send_message_or_approval_form_to_bot(config, params, connector_info):
+    try:
+        conversation_id = get_conversation_id(config, params, connector_info)
+        logger.info(f"Conversation id: {conversation_id}")
+        payload = get_bot_message_payload(params)
+        input_data = params.get('input', {})
+        bot_context = input_data.get('input', {}).get('bot_context', {})
+        service_url = bot_context.get('service_url') or config.get('app_service_url')
+        params = {
+            'conversation_id': conversation_id,
+            'app_id': config.get('app_id'),
+            'app_pass': config.get('app_pass'),
+            'service_url': service_url
+        }
+        endpoint = BOT_HOST + BOT_SEND_MESSAGE_API
+        return make_rest_call(endpoint, method='POST', params=params, data=json.dumps(payload))
+    except Exception as err:
+        raise ConnectorError(str(err))
+
+
+def extract_conversation_id(config, params, connector_info, conversation_id):
+    c_id = get_conversation_id_from_link(conversation_id)
+    logger.debug(f"Conversation id return by functon get_conversation_id_from_link: {c_id}")
+    if c_id:
+        return c_id
+    c_id = get_conversation_id_from_mail_id(config, params, connector_info, conversation_id)
+    logger.debug(f"Conversation id return by functon get_conversation_id_from_mail_id: {c_id}")
+    if c_id:
+        return c_id
+    c_id = get_conversation_id_from_channel(config, params, connector_info, conversation_id)
+    logger.debug(f"Conversation id return by functon get_conversation_id_from_channel: {c_id}")
+    if c_id:
+        return c_id
+    return conversation_id
+
+
+def get_conversation_id_from_link(conversation_id):
+    try:
+        pos = 0
+        find_str = ["/channel/", "/conversations/", "/message/", "/team/"]
+        for s in find_str:
+            if s in conversation_id:
+                pos = conversation_id.find(s)
+                pos += len(s)
+                break
+        if pos == 0:
+            return
+        elif s == "/conversations/":
+            return conversation_id[pos:].split("/")[0].split("?")[0]
+        elif s == "/message/":
+            return conversation_id[pos:].split("?")[0].replace("/", ";messageid=")
+        else:
+            return conversation_id[pos:].split("/")[0]
+    except Exception as err:
+        logger.debug(f"Channel details not found: {conversation_id}")
+        return
+
+
+def get_conversation_id_from_mail_id(config, params, connector_info, conversation_id):
+    try:
+        params.update({"id": conversation_id})
+        user_details = get_user_details(config, params, connector_info)
+        if user_details.get("message") != "Not Found":
+            data = {
+                "bot": {
+                    "id": config.get("app_id")
+                },
+                "members": [
+                    {
+                        "id": user_details.get("id")
+                    }
+                ],
+                "channelData": {
+                    "tenant": {"id": config.get("tenant_id")}
+                }
+            }
+            c_id = api_request("POST", GET_CONVERSATIONS, connector_info, config, data=json.dumps(data),
+                               is_bot_api=True)
+            if c_id.get("id"):
+                return unquote(c_id.get("id"))
+        logger.info(f"Mail id not found: {conversation_id}")
+        return
+    except Exception as err:
+        logger.debug(f"Mail id not found: {conversation_id}")
+        return
+
+
+def get_conversation_id_from_channel(config, params, connector_info, conversation_id):
+    try:
+        conversation = []
+        if "/" in conversation_id:
+            conversation = conversation_id.split("/")
+        if len(conversation) == 2:
+            group_name = conversation[0]
+            channel_name = conversation[1]
+        else:
+            group_name = conversation_id
+            channel_name = "General"
+        group_details = get_groups(config, {}, connector_info)
+        group_id = ""
+        for group in group_details.get("value"):
+            if group.get("displayName") == group_name:
+                group_id = group.get("id")
+                break
+        logger.debug(f"Group id: {group_id}")
+        if group_id != "":
+            params.update({"group_id": group_id})
+            channel_details = get_channel(config, params, connector_info)
+        else:
+            logger.debug(f"Channel details not found: {conversation_id}")
+            return
+        logger.debug(f"Channel details: {channel_details}")
+        for channel in channel_details.get("value"):
+            if channel.get("displayName") == channel_name:
+                c_id = channel.get("id")
+                return c_id
+        return
+    except Exception as err:
+        logger.debug(f"Channel details not found: {conversation_id}")
+        return
+
+
+def get_users_all_messages(config, params, connector_info):
+    user_id = params.get('user_id')
+    query_string = params.get('query_string')
+    limit = params.get('limit')
+    query_payload = {}
+    endpoint = f'/users/{user_id}/chats/getAllMessages'
+    if query_string:
+        query_payload.update({'$filter': query_string})
+    if limit:
+        query_payload.update({'$top': limit})
+    return api_request("GET", endpoint, connector_info, config, params=query_payload)
+
+
+def get_replies_to_channel_message(config, params, connector_info):
+    group_id = params.get('group_id')
+    channel_id = params.get('channel_id')
+    message_id = params.get('message_id')
+    limit = params.get('limit')
+    query_payload = {}
+    endpoint = f'/teams/{group_id}/channels/{channel_id}/messages/{message_id}/replies'
+    if limit:
+        query_payload.update({'$top': limit})
+    return api_request("GET", endpoint, connector_info, config, params=query_payload)
+
+
+def execute_api_request(config, params, connector_info):
+    from .typed.handwritten import ExecuteApiRequestInput
+    validated = ExecuteApiRequestInput.model_validate(params or {})
+    method = validated.method
+    data = None
+    if validated.body is not None and method in ("POST", "PATCH", "PUT"):
+        data = json.dumps(validated.body)
+    return api_request(method, validated.endpoint, connector_info, config,
+                       params=validated.query or None, data=data)
+
+
+def login(config, params, connector_info):
+    response = api_request("GET", '/users', connector_info, config, params={}, flag=1)
+    return response
+
+
+def _check_health(config, connector_info={}, config_id=None):
+    try:
+        if not config_id:
+            config_id = config.get("config_id")
+        if check(config, connector_info, config_id) and login(config, params={}, connector_info=connector_info):
+            if config.get('enable_teams_bot'):
+                botframework_token = get_botframework_token(config, connector_info, config_id)
+            return True
+    except Exception as err:
+        raise ConnectorError(str(err))
+
+
+operations = {
+    'create_user': create_user,
+    'list_users': list_users,
+    'get_users': get_user_details,
+    'update_user': update_user,
+    'delete_user': delete_user,
+    'create_group': create_group,
+    'get_groups': get_groups,
+    'delete_group': delete_group,
+    'add_owner': add_owner,
+    'get_group_owner': get_group_owner,
+    'remove_group_owner': remove_group_owner,
+    'add_member': add_member,
+    'get_group_member': get_group_member,
+    'remove_group_member': remove_group_member,
+    'create_channel': create_channel,
+    'get_channel': get_channel,
+    'get_channel_messages': get_channel_messages,
+    'send_message': send_message,
+    'messages_mention': messages_mention,
+    'reply_messages': reply_messages,
+    'create_team': create_team,
+    'list_user_joined_teams': list_user_joined_teams,
+    'get_team': get_team,
+    'update_team': update_team,
+    'archive_team': archive_team,
+    'unarchive_team': unarchive_team,
+    'clone_team': clone_team,
+    'create_meeting': create_meeting,
+    'get_meeting': get_meeting,
+    'update_meeting': update_meeting,
+    'delete_meeting': delete_meeting,
+    'send_chat': send_chat,
+    'get_chat_messages': get_chat_messages,
+    'send_message_or_approval_form_to_bot': send_message_or_approval_form_to_bot,
+    'get_users_all_messages': get_users_all_messages,
+    'get_replies_to_channel_message': get_replies_to_channel_message,
+    'execute_api_request': execute_api_request,
+}
