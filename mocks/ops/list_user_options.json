@@ -1,14 +1,19 @@
 {
+  "value": [
+    "Synthetic user 1 [00000000-0000-0000-0000-000000000001]",
+    "Synthetic user 2 [00000000-0000-0000-0000-000000000002]",
+    "Synthetic user 3 [00000000-0000-0000-0000-000000000003]",
+    "Synthetic user 4 [00000000-0000-0000-0000-000000000004]",
+    "Synthetic user 5 [00000000-0000-0000-0000-000000000005]",
+    "Synthetic user 6 [00000000-0000-0000-0000-000000000006]",
+    "Synthetic user 7 [00000000-0000-0000-0000-000000000007]",
+    "Synthetic user 8 [00000000-0000-0000-0000-000000000008]",
+    "Synthetic user 9 [00000000-0000-0000-0000-000000000009]",
+    "Synthetic user 10 [00000000-0000-0000-0000-000000000010]"
+  ],
   "_meta": {
     "op": "list_user_options",
-    "provenance": "synthetic-shape",
-    "basis": "Graph collection shape for a dropdown option provider; values are synthetic"
-  },
-  "value": [
-    {
-      "id": "00000000-0000-0000-0000-000000000003",
-      "displayName": "Synthetic User C",
-      "userPrincipalName": "user.c@example.com"
-    }
-  ]
+    "provenance": "live-captured",
+    "sanitised": true
+  }
 }

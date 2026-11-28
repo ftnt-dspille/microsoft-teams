@@ -301,7 +301,7 @@
           "visible": true,
           "type": "text",
           "name": "$filter",
-          "placeholder": "userPrincipalName eq 'username@fortisoar1.onmicrosoft.com'",
+          "placeholder": "userPrincipalName eq 'username@example.onmicrosoft.com'",
           "tooltip": "Specify the filter query based on which you want to retrieve groups. Refer to Azure Filter Query Parameters for information on the filter query syntax."
         },
         {

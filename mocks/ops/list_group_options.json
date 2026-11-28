@@ -1,13 +1,29 @@
 {
+  "value": [
+    "Synthetic group 1 [00000000-0000-0000-0000-000000000001]",
+    "Synthetic group 2 [00000000-0000-0000-0000-000000000002]",
+    "Synthetic group 3 [00000000-0000-0000-0000-000000000003]",
+    "Synthetic group 4 [00000000-0000-0000-0000-000000000004]",
+    "Synthetic group 5 [00000000-0000-0000-0000-000000000005]",
+    "Synthetic group 6 [00000000-0000-0000-0000-000000000006]",
+    "Synthetic group 7 [00000000-0000-0000-0000-000000000007]",
+    "Synthetic group 8 [00000000-0000-0000-0000-000000000008]",
+    "Synthetic group 9 [00000000-0000-0000-0000-000000000009]",
+    "Synthetic group 10 [00000000-0000-0000-0000-000000000010]",
+    "Synthetic group 11 [00000000-0000-0000-0000-000000000011]",
+    "Synthetic group 12 [00000000-0000-0000-0000-000000000012]",
+    "Synthetic group 13 [00000000-0000-0000-0000-000000000013]",
+    "Synthetic group 14 [00000000-0000-0000-0000-000000000014]",
+    "Synthetic group 15 [00000000-0000-0000-0000-000000000015]",
+    "Synthetic group 16 [00000000-0000-0000-0000-000000000016]",
+    "Synthetic group 17 [00000000-0000-0000-0000-000000000017]",
+    "Synthetic group 18 [00000000-0000-0000-0000-000000000018]",
+    "Synthetic group 19 [00000000-0000-0000-0000-000000000019]",
+    "Synthetic group 20 [00000000-0000-0000-0000-000000000020]"
+  ],
   "_meta": {
     "op": "list_group_options",
-    "provenance": "synthetic-shape",
-    "basis": "Graph collection shape for a dropdown option provider; values are synthetic"
-  },
-  "value": [
-    {
-      "id": "00000000-0000-0000-0000-000000000002",
-      "displayName": "Synthetic Group B"
-    }
-  ]
+    "provenance": "live-captured",
+    "sanitised": true
+  }
 }

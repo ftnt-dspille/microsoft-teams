@@ -978,7 +978,7 @@
                   "mailNickname": "fsrdemo",
                   "accountEnabled": true,
                   "custom_attributes": "{}",
-                  "userPrincipalName": "demo123@fortisoar1.onmicrosoft.com",
+                  "userPrincipalName": "demo123@example.onmicrosoft.com",
                   "forceChangePasswordNextSignIn": false
                 },
                 "version": "3.2.0",
@@ -3460,7 +3460,7 @@
                 "name": "Microsoft- Teams",
                 "config": "a1df0707-1c6b-4e00-a667-b1f4ea5bc701",
                 "params": {
-                  "id": "abhinav@fsrintegoutlook.onmicrosoft.com",
+                  "id": "abhinav@example.onmicrosoft.com",
                   "based_on": "User ID"
                 },
                 "version": "3.2.0",
@@ -3655,7 +3655,7 @@
                 "name": "Microsoft- Teams",
                 "config": "",
                 "params": {
-                  "id": "demo123@fortisoar1.onmicrosoft.com",
+                  "id": "demo123@example.onmicrosoft.com",
                   "based_on": "User Principal Name"
                 },
                 "version": "3.2.0",

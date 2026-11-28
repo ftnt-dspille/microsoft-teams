@@ -1,13 +1,16 @@
 {
+  "value": [
+    "Synthetic team 1 [00000000-0000-0000-0000-000000000001]",
+    "Synthetic team 2 [00000000-0000-0000-0000-000000000002]",
+    "Synthetic team 3 [00000000-0000-0000-0000-000000000003]",
+    "Synthetic team 4 [00000000-0000-0000-0000-000000000004]",
+    "Synthetic team 5 [00000000-0000-0000-0000-000000000005]",
+    "Synthetic team 6 [00000000-0000-0000-0000-000000000006]",
+    "Synthetic team 7 [00000000-0000-0000-0000-000000000007]"
+  ],
   "_meta": {
     "op": "list_team_options",
-    "provenance": "synthetic-shape",
-    "basis": "Graph collection shape for a dropdown option provider; values are synthetic"
-  },
-  "value": [
-    {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic Team A"
-    }
-  ]
+    "provenance": "live-captured",
+    "sanitised": true
+  }
 }
