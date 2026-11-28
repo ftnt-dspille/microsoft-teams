@@ -1,9 +1,29 @@
 {
-  "id": "00000000-0000-0000-0000-000000000001",
-  "displayName": "Synthetic",
+  "value": [
+    {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('00000000-0000-0000-0000-000000000007')/channels/$entity",
+      "id": "19:user11@example.com2",
+      "createdDateTime": "2026-11-24T15:35:02.446Z",
+      "displayName": "Synthetic displayName 23",
+      "description": null,
+      "isFavoriteByDefault": null,
+      "email": "user7@example.com",
+      "tenantId": "00000000-0000-0000-0000-000000000011",
+      "webUrl": "https://teams.cloud.microsoft/l/channel/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/General?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&allowXTenantAccess=False",
+      "membershipType": "standard",
+      "layoutType": "post",
+      "isArchived": false,
+      "summary": {
+        "ownersCount": 1,
+        "membersCount": 6,
+        "guestsCount": 0,
+        "hasMembersFromOtherTenants": false
+      }
+    }
+  ],
   "_meta": {
     "op": "get_channel",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

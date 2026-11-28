@@ -1,15 +1,11 @@
 {
   "error": {
-    "code": "Authorization_RequestDenied",
-    "message": "Insufficient privileges to complete the operation.",
-    "innerError": {
-      "date": "2026-01-15T10:00:00",
-      "request-id": "00000000-0000-0000-0000-000000000042",
-      "client-request-id": "00000000-0000-0000-0000-000000000042"
-    }
+    "code": "live",
+    "message": "Response [403:Forbidden Details: Missing role permissions on the request. API requires one of 'Chat.Read.All, Chat.ReadWrite.All'. Roles on the request 'SecurityAlert.ReadWrite.All, eDiscovery.Read.All, DeviceManagementManagedDevices.Read.All, Policy.ReadWrite.ConditionalAccess, Mail.ReadWrite, User.RevokeSessions.All, SharePointTenantSettings.ReadWrite.All, User.ReadWrite.All, AppCatalog.ReadWrite.All, IdentityRiskyUser.ReadWrite.All, Sites.ReadWrite.All, Team.Create, Group.ReadWrite.All, Sites.Manage.All, Files.ReadWrite.All, Directory.Read.All, SecurityIncident.ReadWrite.All, Team.ReadBasic.All, AppRoleAssignment.ReadWrite.All, DeviceManagementManagedDevices.ReadWrite.All, ChannelMessage.Read.All, eDiscovery.ReadWrite.All, IdentityRiskyUser.Read.All, Mail.Send, MailboxSettings.ReadWrite, IdentityRiskEvent.Read.All, AuditLog.Read.All, Policy.Read.All, DeviceManagementManagedDevices.PrivilegedOperations.All, ThreatSubmission.ReadWrite.All, ThreatHunting.Read.All'.]  Connector :: microsoft-teams-v2V4.0.0"
   },
   "_meta": {
-    "http_status": 403,
-    "provenance": "synthetic-shape"
+    "op": "get_users_all_messages",
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

@@ -1,13 +1,53 @@
 {
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams",
+  "@odata.count": 2,
   "value": [
     {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
+      "id": "00000000-0000-0000-0000-000000000007",
+      "createdDateTime": null,
+      "displayName": "Synthetic displayName 14",
+      "description": null,
+      "internalId": null,
+      "classification": null,
+      "specialization": null,
+      "visibility": null,
+      "webUrl": null,
+      "isArchived": false,
+      "tenantId": "00000000-0000-0000-0000-000000000011",
+      "isMembershipLimitedToOwners": null,
+      "memberSettings": null,
+      "guestSettings": null,
+      "messagingSettings": null,
+      "funSettings": null,
+      "discoverySettings": null,
+      "tagSettings": null,
+      "summary": null
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000009",
+      "createdDateTime": null,
+      "displayName": "Synthetic displayName 19",
+      "description": "Synthetic description 18",
+      "internalId": null,
+      "classification": null,
+      "specialization": null,
+      "visibility": null,
+      "webUrl": null,
+      "isArchived": false,
+      "tenantId": "00000000-0000-0000-0000-000000000011",
+      "isMembershipLimitedToOwners": null,
+      "memberSettings": null,
+      "guestSettings": null,
+      "messagingSettings": null,
+      "funSettings": null,
+      "discoverySettings": null,
+      "tagSettings": null,
+      "summary": null
     }
   ],
   "_meta": {
     "op": "list_user_joined_teams",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

@@ -1,13 +1,620 @@
 {
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('00000000-0000-0000-0000-000000000007')/channels('19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2')/messages",
+  "@odata.count": 12,
   "value": [
     {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
+      "id": "1795884997039",
+      "replyToId": null,
+      "etag": "1795884997039",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T16:56:37.039Z",
+      "lastModifiedDateTime": "2026-11-28T16:56:37.039Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795884997039?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795884997039&parentMessageId=1795884997039",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795884976913",
+      "replyToId": null,
+      "etag": "1795884976913",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T16:56:16.913Z",
+      "lastModifiedDateTime": "2026-11-28T16:56:16.913Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795884976913?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795884976913&parentMessageId=1795884976913",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795884876851",
+      "replyToId": null,
+      "etag": "1795884876851",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T16:54:36.851Z",
+      "lastModifiedDateTime": "2026-11-28T16:54:36.851Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795884876851?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795884876851&parentMessageId=1795884876851",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersDeletedEventMessageDetail",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795884829820",
+      "replyToId": null,
+      "etag": "1795884829820",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T16:53:49.82Z",
+      "lastModifiedDateTime": "2026-11-28T16:53:49.82Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795884829820?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795884829820&parentMessageId=1795884829820",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795884809514",
+      "replyToId": null,
+      "etag": "1795884809514",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T16:53:29.514Z",
+      "lastModifiedDateTime": "2026-11-28T16:53:29.514Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795884809514?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795884809514&parentMessageId=1795884809514",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795884707017",
+      "replyToId": null,
+      "etag": "1795884707017",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T16:51:47.017Z",
+      "lastModifiedDateTime": "2026-11-28T16:51:47.017Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795884707017?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795884707017&parentMessageId=1795884707017",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersDeletedEventMessageDetail",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795831804069",
+      "replyToId": null,
+      "etag": "1795831804069",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-28T02:10:04.069Z",
+      "lastModifiedDateTime": "2026-11-28T02:10:04.069Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795831804069?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795831804069&parentMessageId=1795831804069",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000003",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000014",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795799768186",
+      "replyToId": null,
+      "etag": "1795799768186",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-27T17:16:08.186Z",
+      "lastModifiedDateTime": "2026-11-27T17:16:08.186Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795799768186?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795799768186&parentMessageId=1795799768186",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795799747937",
+      "replyToId": null,
+      "etag": "1795799747937",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-27T17:15:47.937Z",
+      "lastModifiedDateTime": "2026-11-27T17:15:47.937Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795799747937?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795799747937&parentMessageId=1795799747937",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795799691968",
+      "replyToId": null,
+      "etag": "1795799691968",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-27T17:14:51.968Z",
+      "lastModifiedDateTime": "2026-11-27T17:14:51.968Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795799691968?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795799691968&parentMessageId=1795799691968",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersDeletedEventMessageDetail",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795538990663",
+      "replyToId": null,
+      "etag": "1795538990663",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-24T16:49:50.663Z",
+      "lastModifiedDateTime": "2026-11-24T16:49:50.663Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795538990663?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795538990663&parentMessageId=1795538990663",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000012",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
+    },
+    {
+      "id": "1795538673038",
+      "replyToId": null,
+      "etag": "1795538673038",
+      "messageType": "unknownFutureValue",
+      "createdDateTime": "2026-11-24T16:44:33.038Z",
+      "lastModifiedDateTime": "2026-11-24T16:44:33.038Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/1795538673038?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011&createdTime=1795538673038&parentMessageId=1795538673038",
+      "from": null,
+      "policyViolation": null,
+      "body": {
+        "contentType": "html",
+        "content": "<systemEventMessage/>"
+      },
+      "channelIdentity": {
+        "teamId": "00000000-0000-0000-0000-000000000007",
+        "channelId": "19:user11@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": [],
+      "eventDetail": {
+        "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+        "visibleHistoryStartDateTime": "0001-01-01T00:00:00Z",
+        "members": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "displayName": null,
+            "userIdentityType": "aadUser",
+            "tenantId": "00000000-0000-0000-0000-000000000011"
+          }
+        ],
+        "initiator": {
+          "device": null,
+          "user": null,
+          "application": {
+            "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+            "id": "00000000-0000-0000-0000-000000000013",
+            "displayName": null,
+            "applicationIdentityType": "aadApplication"
+          }
+        }
+      }
     }
   ],
   "_meta": {
     "op": "get_channel_messages",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

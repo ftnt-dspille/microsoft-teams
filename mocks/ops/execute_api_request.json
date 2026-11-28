@@ -1,13 +1,24 @@
 {
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=1&$skiptoken=RFNwdAIAAQAAACc6YWxpY2lhQENTRUZvcnRpU09BUjE4Ny5vbm1pY3Jvc29mdC5jb20pVXNlcl9kM2NkODA1NS1jMTU3LTQ3YzYtYTY2ZS0yNTQ0MGQ4ZWJhNDi5AAAAAAAAAAAAAA",
   "value": [
     {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
+      "businessPhones": [],
+      "displayName": "Synthetic displayName 5",
+      "givenName": null,
+      "jobTitle": null,
+      "mail": "user3@example.com",
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": null,
+      "surname": null,
+      "userPrincipalName": "user3@example.com",
+      "id": "00000000-0000-0000-0000-000000000003"
     }
   ],
   "_meta": {
     "op": "execute_api_request",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

@@ -1,13 +1,321 @@
 {
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups",
   "value": [
     {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
+      "id": "00000000-0000-0000-0000-000000000004",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-24T15:34:01Z",
+      "creationOptions": [
+        "YammerProvisioning"
+      ],
+      "description": "Synthetic description 6",
+      "displayName": "Synthetic displayName 7",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user4@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 8",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "SMTP:user4@example.com"
+      ],
+      "renewedDateTime": "2026-11-24T15:34:01Z",
+      "resourceBehaviorOptions": [
+        "CalendarMemberReadOnly"
+      ],
+      "resourceProvisioningOptions": [],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-1559346861-1079331931-2418737847-2049303788",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Public",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000005",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-24T15:38:31Z",
+      "creationOptions": [
+        "YammerProvisioning"
+      ],
+      "description": "Synthetic description 9",
+      "displayName": "Synthetic displayName 10",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user5@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 11",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "SPO:SPO_b3174135-9575-4bb6-b538-4d9d007ef581@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SMTP:user5@example.com"
+      ],
+      "renewedDateTime": "2026-11-24T15:38:31Z",
+      "resourceBehaviorOptions": [
+        "CalendarMemberReadOnly"
+      ],
+      "resourceProvisioningOptions": [],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-1658175904-1082459011-3245317793-371867405",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Public",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000006",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-28T13:49:49Z",
+      "creationOptions": [],
+      "description": "Synthetic description 12",
+      "displayName": "Synthetic description 12",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user6@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 13",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "SMTP:user6@example.com"
+      ],
+      "renewedDateTime": "2026-11-28T13:49:49Z",
+      "resourceBehaviorOptions": [],
+      "resourceProvisioningOptions": [],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-1944448331-1221066299-952332726-1291915433",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Private",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000007",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-24T15:34:58Z",
+      "creationOptions": [
+        "Team",
+        "ExchangeProvisioningFlags:3552"
+      ],
+      "description": null,
+      "displayName": "Synthetic displayName 14",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user7@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 15",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "SMTP:user7@example.com"
+      ],
+      "renewedDateTime": "2026-11-24T15:34:58Z",
+      "resourceBehaviorOptions": [
+        "HideGroupInOutlook",
+        "SubscribeMembersToCalendarEventsDisabled",
+        "WelcomeEmailDisabled"
+      ],
+      "resourceProvisioningOptions": [
+        "Team"
+      ],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-3406253900-1322357252-2141147019-1358202028",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Public",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000008",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-28T13:49:50Z",
+      "creationOptions": [],
+      "description": "Synthetic description 16",
+      "displayName": "Synthetic description 16",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user8@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 17",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "SPO:SPO_28c197f3-2ab1-40e5-9834-d96c3c32bcb2@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SMTP:user8@example.com"
+      ],
+      "renewedDateTime": "2026-11-28T13:49:50Z",
+      "resourceBehaviorOptions": [],
+      "resourceProvisioningOptions": [],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-3607480530-1279517290-268464272-1009394740",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Public",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000009",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-24T18:32:03Z",
+      "creationOptions": [],
+      "description": "Synthetic description 18",
+      "displayName": "Synthetic displayName 19",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user9@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 20",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "spo:SPO_2fdbf5d3-5653-9b71-f9ee-f803df59cfb3@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SPO:SPO_3a07c0e4-a579-4049-a3c3-b960d3da3ce4@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SMTP:user9@example.com"
+      ],
+      "renewedDateTime": "2026-11-24T18:32:03Z",
+      "resourceBehaviorOptions": [],
+      "resourceProvisioningOptions": [
+        "Team"
+      ],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-3772674887-1303464371-1243704254-3236512861",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Private",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000010",
+      "deletedDateTime": null,
+      "classification": null,
+      "createdDateTime": "2026-11-28T13:46:58Z",
+      "creationOptions": [],
+      "description": "Synthetic description 21",
+      "displayName": "Synthetic description 21",
+      "expirationDateTime": null,
+      "groupTypes": [
+        "Unified"
+      ],
+      "infoCatalogs": [],
+      "isAssignableToRole": null,
+      "mail": "user10@example.com",
+      "mailEnabled": true,
+      "mailNickname": "Synthetic mailNickname 22",
+      "membershipRule": null,
+      "membershipRuleProcessingState": null,
+      "onPremisesDomainName": null,
+      "onPremisesLastSyncDateTime": null,
+      "onPremisesNetBiosName": null,
+      "onPremisesSamAccountName": null,
+      "onPremisesSecurityIdentifier": null,
+      "onPremisesSyncEnabled": null,
+      "preferredDataLocation": null,
+      "preferredLanguage": null,
+      "proxyAddresses": [
+        "SPO:SPO_cdea9c30-64a3-4c73-b918-da18a0ab88da@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SMTP:user10@example.com"
+      ],
+      "renewedDateTime": "2026-11-28T13:46:58Z",
+      "resourceBehaviorOptions": [],
+      "resourceProvisioningOptions": [],
+      "securityEnabled": false,
+      "securityIdentifier": "S-1-12-1-4080088189-1242215190-996666002-1068698758",
+      "theme": null,
+      "uniqueName": null,
+      "visibility": "Private",
+      "onPremisesProvisioningErrors": [],
+      "serviceProvisioningErrors": []
     }
   ],
   "_meta": {
     "op": "get_groups",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

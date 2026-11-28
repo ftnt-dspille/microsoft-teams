@@ -1,13 +1,10 @@
 {
-  "value": [
-    {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
-    }
-  ],
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('00000000-0000-0000-0000-000000000007')/channels('19%3AAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2')/messages('1700000000000')/replies",
+  "@odata.count": 0,
+  "value": [],
   "_meta": {
     "op": "get_replies_to_channel_message",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

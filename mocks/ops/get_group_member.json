@@ -1,13 +1,68 @@
 {
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#directoryObjects",
   "value": [
     {
+      "@odata.type": "#microsoft.graph.user",
       "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
+      "businessPhones": [
+        "918-240-3353"
+      ],
+      "displayName": "Synthetic displayName 1",
+      "givenName": "Synthetic givenName 2",
+      "jobTitle": null,
+      "mail": "user1@example.com",
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": "en",
+      "surname": "Synthetic surname 3",
+      "userPrincipalName": "user1@example.com"
+    },
+    {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "00000000-0000-0000-0000-000000000003",
+      "businessPhones": [],
+      "displayName": "Synthetic displayName 5",
+      "givenName": null,
+      "jobTitle": null,
+      "mail": "user3@example.com",
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": null,
+      "surname": null,
+      "userPrincipalName": "user3@example.com"
+    },
+    {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "00000000-0000-0000-0000-000000000002",
+      "businessPhones": [],
+      "displayName": "Synthetic displayName 4",
+      "givenName": null,
+      "jobTitle": null,
+      "mail": "user2@example.com",
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": null,
+      "surname": null,
+      "userPrincipalName": "user2@example.com"
+    },
+    {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "00000000-0000-0000-0000-000000000012",
+      "businessPhones": [],
+      "displayName": "Synthetic displayName 24",
+      "givenName": null,
+      "jobTitle": null,
+      "mail": "user12@example.com",
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": null,
+      "surname": null,
+      "userPrincipalName": "user12@example.com"
     }
   ],
   "_meta": {
     "op": "get_group_member",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

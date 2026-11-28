@@ -1,9 +1,53 @@
 {
-  "id": "00000000-0000-0000-0000-000000000001",
-  "displayName": "Synthetic",
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams/$entity",
+  "id": "00000000-0000-0000-0000-000000000007",
+  "createdDateTime": "2026-11-24T15:35:02.446Z",
+  "displayName": "Synthetic displayName 14",
+  "description": null,
+  "internalId": "19:user11@example.com2",
+  "classification": null,
+  "specialization": "none",
+  "visibility": "public",
+  "webUrl": "https://teams.microsoft.com/l/team/19%3aAjklZ_k53qhfRpPIA1wAadH3ff73U1MIIQeRtquVUIo1%40thread.tacv2/conversations?groupId=00000000-0000-0000-0000-000000000007&tenantId=00000000-0000-0000-0000-000000000011",
+  "isArchived": false,
+  "isMembershipLimitedToOwners": false,
+  "discoverySettings": {
+    "showInTeamsSearchAndSuggestions": true
+  },
+  "tagSettings": null,
+  "memberSettings": {
+    "allowCreateUpdateChannels": true,
+    "allowCreatePrivateChannels": true,
+    "allowDeleteChannels": true,
+    "allowAddRemoveApps": true,
+    "allowCreateUpdateRemoveTabs": true,
+    "allowCreateUpdateRemoveConnectors": true
+  },
+  "guestSettings": {
+    "allowCreateUpdateChannels": false,
+    "allowDeleteChannels": false
+  },
+  "messagingSettings": {
+    "allowUserEditMessages": true,
+    "allowUserDeleteMessages": true,
+    "allowOwnerDeleteMessages": true,
+    "allowTeamMentions": true,
+    "allowChannelMentions": true
+  },
+  "funSettings": {
+    "allowGiphy": true,
+    "giphyContentRating": "moderate",
+    "allowStickersAndMemes": true,
+    "allowCustomMemes": true
+  },
+  "summary": {
+    "ownersCount": 1,
+    "membersCount": 5,
+    "guestsCount": 0
+  },
   "_meta": {
     "op": "get_team",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture on 159"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }
