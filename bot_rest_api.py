@@ -6,13 +6,34 @@
 
 import requests
 from connectors.core.connector import  get_logger, ConnectorError
-from .listener.auth_util import SECRET_KEY
 
 logger = get_logger('microsoft-teams')
 
-def make_rest_call(endpoint, method, params=None, data=None, json_data=None, headers=None):
+BOT_LISTENER_MISSING_MSG = (
+    'The Teams bot listener is not installed in this connector package. The bot relay operation '
+    'and the bot listener need listener/auth_util, a compiled module that is not part of this package. '
+    'The other operations work without it.'
+)
+
+
+def bot_listener_secret():
+    """Return the listener's SECRET_KEY, or None when the compiled listener is not installed.
+
+    The import is lazy so the connector loads, and every non-bot operation runs, without auth_util.so.
+    """
     try:
-        headers = headers if headers else {'Content-Type': 'application/json', 'Authorization': f'Bearer {SECRET_KEY}'}
+        from .listener.auth_util import SECRET_KEY
+    except ImportError:
+        return None
+    return SECRET_KEY
+
+
+def make_rest_call(endpoint, method, params=None, data=None, json_data=None, headers=None):
+    secret = bot_listener_secret()
+    if secret is None:
+        raise ConnectorError(BOT_LISTENER_MISSING_MSG)
+    try:
+        headers = headers if headers else {'Content-Type': 'application/json', 'Authorization': f'Bearer {secret}'}
         response = requests.request(method, endpoint, headers=headers, params=params,
                                     data=data, json=json_data, verify=False)
         if response.ok:

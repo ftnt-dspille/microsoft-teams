@@ -14,7 +14,7 @@ from datetime import datetime
 from .constant import (TOKEN_SERVICE_URL, TOKEN_ENDPOINT, BOT_DEFAULT_SCOPE, MAX_RETRIES, SLEEP_TIME, BOT_HOST, BOT_ADD_CONFIG_API)
 from .listener.config import DefaultConfig as CONFIG
 from .listener.constants import MSG_FAILED_TO_AUTHENTICATE
-from .bot_rest_api import make_rest_call
+from .bot_rest_api import make_rest_call, bot_listener_secret, BOT_LISTENER_MISSING_MSG
 from connectors.core.connector import get_logger, ConnectorError
 from connectors.core.utils import update_connnector_config
 
@@ -110,6 +110,8 @@ def is_listener_running():
     return False
 
 def start_listener():
+    if bot_listener_secret() is None:
+        raise ConnectorError(BOT_LISTENER_MISSING_MSG)
     try:
         args = ['/usr/sbin/lsof', '-titcp:' + str(CONFIG.PORT)]
         pid = subprocess.check_output(args=args, shell=False).decode("utf-8")

@@ -56,18 +56,5 @@ def _load_package() -> None:
     sys.modules[name] = pkg
 
 
-def _stub_auth_util() -> None:
-    """listener/auth_util.so is a compiled appliance binary (x86-64 ELF); offline tests
-    never call it, so a placeholder module stands in for it."""
-    name = "microsoft_teams_v2.listener.auth_util"
-    if name in sys.modules:
-        return
-    mod = types.ModuleType(name)
-    mod.SECRET_KEY = "offline-test-placeholder"
-    mod.is_valid_secret = lambda *a, **k: False
-    sys.modules[name] = mod
-
-
 _stub_runtime()
 _load_package()
-_stub_auth_util()
