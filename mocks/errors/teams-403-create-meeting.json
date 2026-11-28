@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "live",
+    "message": "Response [403:Forbidden Details: No application access policy found for this app 00000000-0000-0000-0000-000000000006 on the user]  Connector :: microsoft-teams-v2V4.0.1"
+  },
+  "_meta": {
+    "op": "create_meeting",
+    "provenance": "live-captured",
+    "sanitised": true
+  }
+}

@@ -7,6 +7,7 @@
 import json
 import random
 import string
+from time import sleep as _real_sleep
 
 from connectors.core.connector import get_logger, ConnectorError
 from requests import exceptions as req_exceptions
@@ -18,6 +19,24 @@ from .constant import *
 from .microsoft_api_auth import *
 
 logger = get_logger('microsoft-teams')
+
+
+# Throttling: a 429 is retried after the Retry-After delay (seconds). A missing or
+# unparseable header falls back to RETRY_DEFAULT_SECONDS; any delay is capped at
+# RETRY_CAP_SECONDS. After RETRY_MAX_ATTEMPTS the 429 is raised as a ConnectorError.
+RETRY_MAX_ATTEMPTS = 4
+RETRY_DEFAULT_SECONDS = 5
+RETRY_CAP_SECONDS = 60
+_sleep = _real_sleep
+
+
+def _retry_after_seconds(response):
+    headers = getattr(response, 'headers', None) or {}
+    try:
+        seconds = float(headers.get('Retry-After'))
+    except (TypeError, ValueError):
+        seconds = RETRY_DEFAULT_SECONDS
+    return min(max(seconds, 0.0), RETRY_CAP_SECONDS)
 
 
 def api_request(method, endpoint, connector_info, config, params=None, data=None, headers={}, flag=None, is_bot_api=False):
@@ -37,8 +56,16 @@ def api_request(method, endpoint, connector_info, config, params=None, data=None
             headers['consistencylevel'] = 'eventual'
             verify_ssl = ms.verify_ssl
         try:
-            response = request(method, endpoint, headers=headers, params=params, data=data, verify=verify_ssl)
-            logger.debug("API Status Code: {}".format(response.status_code))
+            attempt = 1
+            while True:
+                response = request(method, endpoint, headers=headers, params=params, data=data, verify=verify_ssl)
+                logger.debug("API Status Code: {}".format(response.status_code))
+                if response.status_code != 429 or attempt >= RETRY_MAX_ATTEMPTS:
+                    break
+                wait = _retry_after_seconds(response)
+                logger.warning("Throttled (429), retry {} of {} in {}s".format(attempt, RETRY_MAX_ATTEMPTS - 1, wait))
+                _sleep(wait)
+                attempt += 1
             if response.status_code in [200, 201, 202, 204]:
                 if response.text != "":
                     return response.json()
@@ -47,8 +74,6 @@ def api_request(method, endpoint, connector_info, config, params=None, data=None
             elif flag:
                 flag = None
                 raise ConnectorError("{0}".format(response.content))
-            elif response.status_code == 404:
-                return {'message': 'Not Found'}
             else:
                 if response.text != "":
                     err_resp = response.json()

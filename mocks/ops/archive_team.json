@@ -1,7 +1,9 @@
 {
+  "status": "success",
+  "message": "Team successfully archived",
   "_meta": {
     "op": "archive_team",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

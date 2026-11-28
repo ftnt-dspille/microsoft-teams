@@ -18,7 +18,7 @@ MicrosoftTeams = importlib.import_module("microsoft_teams_v2.connector").Microso
 @pytest.fixture
 def connector_under_test(monkeypatch):
     c = MicrosoftTeams.__new__(MicrosoftTeams)
-    c._info_json = {"name": "microsoft-teams-v2", "version": "4.0.0"}
+    c._info_json = {"name": "microsoft-teams-v2", "version": "4.0.1"}
     calls = []
 
     def fake_op(config, params, info):

@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "live",
+    "message": "Response [404:Not Found Details: Resource '00000000-0000-0000-0000-000000000005' does not exist or one of its queried reference-property objects are not present.]  Connector :: microsoft-teams-v2V4.0.1"
+  },
+  "_meta": {
+    "op": "delete_group",
+    "provenance": "live-captured",
+    "sanitised": true
+  }
+}

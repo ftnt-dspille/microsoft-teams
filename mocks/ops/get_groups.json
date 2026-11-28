@@ -76,7 +76,7 @@
       "preferredDataLocation": null,
       "preferredLanguage": null,
       "proxyAddresses": [
-        "SPO:SPO_b3174135-9575-4bb6-b538-4d9d007ef581@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SPO:SPO_b3174135-9575-4bb6-b538-4d9d007ef581@SPO_00000000-0000-0000-0000-000000000099",
         "SMTP:user5@example.com"
       ],
       "renewedDateTime": "2026-11-24T15:38:31Z",
@@ -211,7 +211,7 @@
       "preferredDataLocation": null,
       "preferredLanguage": null,
       "proxyAddresses": [
-        "SPO:SPO_28c197f3-2ab1-40e5-9834-d96c3c32bcb2@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SPO:SPO_28c197f3-2ab1-40e5-9834-d96c3c32bcb2@SPO_00000000-0000-0000-0000-000000000099",
         "SMTP:user8@example.com"
       ],
       "renewedDateTime": "2026-11-28T13:49:50Z",
@@ -253,8 +253,8 @@
       "preferredDataLocation": null,
       "preferredLanguage": null,
       "proxyAddresses": [
-        "spo:SPO_2fdbf5d3-5653-9b71-f9ee-f803df59cfb3@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
-        "SPO:SPO_3a07c0e4-a579-4049-a3c3-b960d3da3ce4@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "spo:SPO_2fdbf5d3-5653-9b71-f9ee-f803df59cfb3@SPO_00000000-0000-0000-0000-000000000099",
+        "SPO:SPO_3a07c0e4-a579-4049-a3c3-b960d3da3ce4@SPO_00000000-0000-0000-0000-000000000099",
         "SMTP:user9@example.com"
       ],
       "renewedDateTime": "2026-11-24T18:32:03Z",
@@ -298,7 +298,7 @@
       "preferredDataLocation": null,
       "preferredLanguage": null,
       "proxyAddresses": [
-        "SPO:SPO_cdea9c30-64a3-4c73-b918-da18a0ab88da@SPO_207f1b71-7994-4c7b-8463-8020c54c13d7",
+        "SPO:SPO_cdea9c30-64a3-4c73-b918-da18a0ab88da@SPO_00000000-0000-0000-0000-000000000099",
         "SMTP:user10@example.com"
       ],
       "renewedDateTime": "2026-11-28T13:46:58Z",

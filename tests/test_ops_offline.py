@@ -103,7 +103,7 @@ def fake_http(monkeypatch):
 
 def _run(op: str, params: dict):
     return ops_mod.operations[op]({"resource": "graph.microsoft.com", "config_id": "offline"},
-                                  params, {"connector_name": "microsoft-teams-v2", "connector_version": "4.0.0"})
+                                  params, {"connector_name": "microsoft-teams-v2", "connector_version": "4.0.1"})
 
 
 # Bot ops need a conversation context; their offline behaviour is tested below.
@@ -156,16 +156,63 @@ def test_missing_required_input_is_rejected(op):
     ("teams-403-forbidden.json", 403),
     ("teams-429-throttled.json", 429),
 ])
-def test_error_mocks_raise_connector_error(error_file, status, fake_http):
+def test_error_mocks_raise_connector_error(error_file, status, fake_http, no_sleep):
     fake_http["response"] = _Resp(status, _error(error_file))
     with pytest.raises(ConnectorError):
         _run("get_team", {"group_id": "00000000-0000-0000-0000-000000000001"})
 
 
-def test_404_maps_to_not_found_message(fake_http):
+def test_404_raises_connector_error_not_a_value(fake_http):
     fake_http["response"] = _Resp(404, _error("teams-404-not-found.json"))
+    with pytest.raises(ConnectorError) as err:
+        _run("get_team", {"group_id": "00000000-0000-0000-0000-000000000001"})
+    assert "404" in str(err.value)
+
+
+@pytest.fixture
+def no_sleep(monkeypatch):
+    waits = []
+    monkeypatch.setattr(ops_mod, "_sleep", lambda seconds: waits.append(seconds))
+    return waits
+
+
+def _scripted(monkeypatch, responses):
+    calls = []
+
+    def fake(method, endpoint, **kwargs):
+        calls.append(endpoint)
+        return responses.pop(0) if len(responses) > 1 else responses[0]
+
+    monkeypatch.setattr(ops_mod, "request", fake)
+    monkeypatch.setattr(ops_mod, "MicrosoftAuth", _FakeAuth)
+    return calls
+
+
+def test_429_is_retried_after_retry_after_then_succeeds(monkeypatch, no_sleep):
+    throttled = _Resp(429, _error("teams-429-throttled.json"))
+    throttled.headers = {"Retry-After": "7"}
+    calls = _scripted(monkeypatch, [throttled, throttled, _Resp(200, _mock("get_team"))])
     result = _run("get_team", {"group_id": "00000000-0000-0000-0000-000000000001"})
-    assert result == {"message": "Not Found"}
+    assert no_sleep == [7.0, 7.0]
+    assert len(calls) == 3
+    assert "id" in result or "displayName" in result
+
+
+def test_429_without_retry_after_uses_default_delay(monkeypatch, no_sleep):
+    throttled = _Resp(429, _error("teams-429-throttled.json"))
+    _scripted(monkeypatch, [throttled, _Resp(200, _mock("get_team"))])
+    _run("get_team", {"group_id": "00000000-0000-0000-0000-000000000001"})
+    assert no_sleep == [ops_mod.RETRY_DEFAULT_SECONDS]
+
+
+def test_429_gives_up_after_max_attempts_and_raises(monkeypatch, no_sleep):
+    throttled = _Resp(429, _error("teams-429-throttled.json"))
+    throttled.headers = {"Retry-After": "1000"}
+    calls = _scripted(monkeypatch, [throttled])
+    with pytest.raises(ConnectorError):
+        _run("get_team", {"group_id": "00000000-0000-0000-0000-000000000001"})
+    assert len(calls) == ops_mod.RETRY_MAX_ATTEMPTS
+    assert no_sleep == [ops_mod.RETRY_CAP_SECONDS] * (ops_mod.RETRY_MAX_ATTEMPTS - 1)
 
 
 def test_execute_api_request_forwards_relative_path(fake_http):

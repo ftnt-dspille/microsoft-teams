@@ -1,9 +1,9 @@
 {
-  "id": "00000000-0000-0000-0000-000000000001",
-  "displayName": "Synthetic",
+  "status": "success",
+  "message": "Team successfully cloned",
   "_meta": {
     "op": "clone_team",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

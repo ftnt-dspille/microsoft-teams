@@ -1,3 +1,7 @@
+#### Version 4.0.1
+- A 404 from Microsoft Graph now raises a ConnectorError with the status and the Graph message. It is no longer returned as {"message": "Not Found"}, which playbooks read as a successful result.
+- A 429 (throttled) is retried up to 3 times, waiting for the Retry-After seconds (default 5, capped at 60), before it is raised.
+
 #### Version 4.0.0 (v2 rebuild, microsoft-teams-v2)
 - Installs alongside 3.x (separate connector name microsoft-teams-v2).
 - Every operation has pydantic input and output models (typed/models.py, generated from info.json by scripts/gen_models.py).

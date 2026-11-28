@@ -1,7 +1,8 @@
 {
+  "message": "Successfully deleted user 00000000-0000-0000-0000-000000000001",
   "_meta": {
     "op": "delete_user",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

@@ -1,7 +1,8 @@
 {
+  "message": "Successfully deleted group 00000000-0000-0000-0000-000000000002",
   "_meta": {
     "op": "delete_group",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

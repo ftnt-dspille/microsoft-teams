@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "live",
+    "message": "Response [401:Unauthorized Details: Message POST is allowed in application-only context only for import purposes. Refer to https://docs.microsoft.com/microsoftteams/platform/graph-api/import-messages/import-external-messages-to-teams for more details.]  Connector :: microsoft-teams-v2V4.0.1"
+  },
+  "_meta": {
+    "op": "send_chat",
+    "provenance": "live-captured",
+    "sanitised": true
+  }
+}

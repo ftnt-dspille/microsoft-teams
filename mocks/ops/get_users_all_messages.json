@@ -1,13 +1,10 @@
 {
-  "value": [
-    {
-      "id": "00000000-0000-0000-0000-000000000001",
-      "displayName": "Synthetic"
-    }
-  ],
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('00000000-0000-0000-0000-000000000001')/chats",
+  "@odata.count": 0,
+  "value": [],
   "_meta": {
     "op": "get_users_all_messages",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

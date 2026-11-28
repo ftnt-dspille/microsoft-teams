@@ -1,9 +1,18 @@
 {
-  "id": "00000000-0000-0000-0000-000000000001",
-  "displayName": "Synthetic",
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('00000000-0000-0000-0000-000000000004')/channels/$entity",
+  "id": "19:user1@example.com2",
+  "createdDateTime": "2026-11-28T17:19:15.2893203Z",
+  "displayName": "Synthetic displayName 6",
+  "description": "Synthetic description 7",
+  "isFavoriteByDefault": false,
+  "email": "",
+  "webUrl": "Synthetic webUrl 8",
+  "membershipType": "standard",
+  "layoutType": "post",
+  "isArchived": false,
   "_meta": {
     "op": "create_channel",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

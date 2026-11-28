@@ -1,9 +1,19 @@
 {
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users/$entity",
   "id": "00000000-0000-0000-0000-000000000001",
-  "displayName": "Synthetic",
+  "businessPhones": [],
+  "displayName": "Synthetic displayName 1",
+  "givenName": null,
+  "jobTitle": null,
+  "mail": null,
+  "mobilePhone": null,
+  "officeLocation": null,
+  "preferredLanguage": null,
+  "surname": null,
+  "userPrincipalName": "Synthetic userPrincipalName 2",
   "_meta": {
     "op": "create_user",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

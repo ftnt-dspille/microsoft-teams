@@ -1,0 +1,11 @@
+{
+  "error": {
+    "code": "live",
+    "message": "<html>\r\n<head><title>405 Not Allowed</title></head>\r\n<body>\r\n<center><h1>405 Not Allowed</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n  Connector :: microsoft-teams-v2V4.0.1"
+  },
+  "_meta": {
+    "op": "send_message_or_approval_form_to_bot",
+    "provenance": "live-captured",
+    "sanitised": true
+  }
+}

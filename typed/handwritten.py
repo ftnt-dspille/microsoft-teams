@@ -47,6 +47,6 @@ class ExecuteApiRequestInput(_HwIn):
 
 
 class ExecuteApiRequestOutput(_HwOut):
-    """Raw Graph JSON. Empty on 204. {"message": "Not Found"} on 404."""
+    """Raw Graph JSON. Empty on 204. A 404 raises a ConnectorError (no value is returned)."""
 
     message: Optional[str] = None

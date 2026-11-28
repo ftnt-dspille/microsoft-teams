@@ -1,7 +1,57 @@
 {
+  "status": "success",
+  "message": "User properties successfully updated",
+  "result": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams/$entity",
+    "id": "00000000-0000-0000-0000-000000000004",
+    "createdDateTime": "2026-11-28T17:19:08.901Z",
+    "displayName": "Synthetic displayName 9",
+    "description": "Synthetic description 10",
+    "internalId": "19:user2@example.com2",
+    "classification": null,
+    "specialization": "none",
+    "visibility": "private",
+    "webUrl": "Synthetic webUrl 11",
+    "isArchived": false,
+    "isMembershipLimitedToOwners": false,
+    "discoverySettings": {
+      "showInTeamsSearchAndSuggestions": false
+    },
+    "tagSettings": null,
+    "memberSettings": {
+      "allowCreateUpdateChannels": true,
+      "allowCreatePrivateChannels": true,
+      "allowDeleteChannels": true,
+      "allowAddRemoveApps": true,
+      "allowCreateUpdateRemoveTabs": true,
+      "allowCreateUpdateRemoveConnectors": true
+    },
+    "guestSettings": {
+      "allowCreateUpdateChannels": false,
+      "allowDeleteChannels": false
+    },
+    "messagingSettings": {
+      "allowUserEditMessages": true,
+      "allowUserDeleteMessages": true,
+      "allowOwnerDeleteMessages": true,
+      "allowTeamMentions": true,
+      "allowChannelMentions": true
+    },
+    "funSettings": {
+      "allowGiphy": true,
+      "giphyContentRating": "moderate",
+      "allowStickersAndMemes": true,
+      "allowCustomMemes": true
+    },
+    "summary": {
+      "ownersCount": 1,
+      "membersCount": 1,
+      "guestsCount": 0
+    }
+  },
   "_meta": {
     "op": "update_team",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

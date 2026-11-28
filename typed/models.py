@@ -38,7 +38,7 @@ class CollectionOut(_Out):
 
 
 class EmptyOut(_Out):
-    """204 / no body. A 404 from the connector comes back as {"message": "Not Found"}."""
+    """204 / no body. A 404 raises a ConnectorError; it is never returned as a value."""
 
 
 class ResourceOut(_Out):

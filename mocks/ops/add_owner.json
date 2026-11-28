@@ -1,7 +1,13 @@
 {
+  "status": "success",
+  "message": "Owner successfully added",
+  "result": {
+    "group_id": "00000000-0000-0000-0000-000000000002",
+    "user_id": "00000000-0000-0000-0000-000000000003"
+  },
   "_meta": {
     "op": "add_owner",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }

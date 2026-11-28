@@ -1,7 +1,13 @@
 {
+  "status": "success",
+  "message": "Member successfully added",
+  "result": {
+    "group_id": "00000000-0000-0000-0000-000000000002",
+    "user_id": "00000000-0000-0000-0000-000000000001"
+  },
   "_meta": {
     "op": "add_member",
-    "provenance": "synthetic-shape",
-    "note": "placeholder until live capture"
+    "provenance": "live-captured",
+    "sanitised": true
   }
 }
