@@ -1,9 +1,3 @@
-""" Copyright start
-  Copyright (C) 2008 - 2026 Fortinet Inc.
-  All rights reserved.
-  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-  Copyright end """
-
 import json
 from .operations import _check_health
 from connectors.core.connector import Connector, get_logger, ConnectorError

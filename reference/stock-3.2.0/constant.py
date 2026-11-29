@@ -1,9 +1,3 @@
-""" Copyright start
-  Copyright (C) 2008 - 2026 Fortinet Inc.
-  All rights reserved.
-  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-  Copyright end """
-
 import os
 # authorization types
 AUTH_BEHALF_OF_USER = "On behalf of User - Delegate Permission"

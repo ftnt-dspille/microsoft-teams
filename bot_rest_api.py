@@ -1,9 +1,3 @@
-""" Copyright start
-  Copyright (C) 2008 - 2026 Fortinet Inc.
-  All rights reserved.
-  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-  Copyright end """
-
 import requests
 from connectors.core.connector import  get_logger, ConnectorError
 

@@ -1,10 +1,3 @@
-""" Copyright start
-  Copyright (C) 2008 - 2026 Fortinet Inc.
-  All rights reserved.
-  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-  Copyright end """
-
-
 from requests import request
 from time import time, ctime
 from datetime import datetime

@@ -1,10 +1,4 @@
 #!/bin/sh
-# Copyright start
-# Copyright (C) 2008 - 2026 Fortinet Inc.
-# All rights reserved.
-# FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-# Copyright end
-
 # Get the current working directory
 current_directory=$(pwd)
 user="fsr-integrations"

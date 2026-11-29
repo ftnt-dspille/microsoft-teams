@@ -1,10 +1,3 @@
-""" Copyright start
-  Copyright (C) 2008 - 2026 Fortinet Inc.
-  All rights reserved.
-  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-  Copyright end """
-
-
 from os import path, makedirs
 import logging
 LOG_DIR_PATH = '/var/log/cyops/cyops-integrations/microsoft-teams/'

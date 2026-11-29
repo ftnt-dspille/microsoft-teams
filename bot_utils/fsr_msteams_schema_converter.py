@@ -1,9 +1,3 @@
-""" Copyright start
-  Copyright (C) 2008 - 2026 Fortinet Inc.
-  All rights reserved.
-  FORTINET CONFIDENTIAL & FORTINET PROPRIETARY SOURCE CODE
-  Copyright end """
-
 def convert_action_button_schema(button_text, button_value, manual_input_context):
     return {
         "type": "Action.Submit",
