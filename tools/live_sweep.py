@@ -135,8 +135,8 @@ def run(client, tag: str, scratch: pathlib.Path) -> dict:
         raise SystemExit("no domain found from list_users")
     lab = {}
     for u in listed:
-        for name in ("alicia", "cara"):
-            if u.get("userPrincipalName", "").lower().startswith(name) and name not in lab:
+        for name, prefix in (("owner", OWNER_PREFIX), ("member", MEMBER_PREFIX)):
+            if prefix and u.get("userPrincipalName", "").lower().startswith(prefix.lower()) and name not in lab:
                 lab[name] = u
 
     # 1. Scratch user -----------------------------------------------------
@@ -172,21 +172,21 @@ def run(client, tag: str, scratch: pathlib.Path) -> dict:
         sw.call("list_group_options", {})
         if uid:
             sw.call("add_owner", {"group_id": gid, "user_id": uid})
-        if lab.get("alicia"):
-            sw.call("add_owner", {"group_id": gid, "user_id": lab["alicia"]["id"]})
+        if lab.get("owner"):
+            sw.call("add_owner", {"group_id": gid, "user_id": lab["owner"]["id"]})
             sw.call("get_group_owner", {"group_id": gid})
             # Owner adds are applied asynchronously; wait until the owner is listed before
             # removing it. Graph refuses to remove the last owner, so the scratch owner stays.
-            aid = lab["alicia"]["id"]
+            aid = lab["owner"]["id"]
             sw.poll(lambda: any(r.get("id") == aid for r in Sweep._value(
                 sw.call("get_group_owner", {"group_id": gid}) or {})))
             sw.call("remove_group_owner", {"group_id": gid, "owner_id": aid})
-        if lab.get("cara"):
-            sw.call("add_member", {"group_id": gid, "user_id": lab["cara"]["id"]})
+        if lab.get("member"):
+            sw.call("add_member", {"group_id": gid, "user_id": lab["member"]["id"]})
             sw.poll(lambda: sw.call("get_group_member", {"group_id": gid,
-                                                         "user_id": lab["cara"]["id"]}))
+                                                         "user_id": lab["member"]["id"]}))
             sw.call("get_group_member", {"group_id": gid})
-            sw.call("remove_group_member", {"group_id": gid, "user_id": lab["cara"]["id"]})
+            sw.call("remove_group_member", {"group_id": gid, "user_id": lab["member"]["id"]})
     else:
         for op in ("get_groups", "list_group_options", "add_owner", "get_group_owner",
                    "remove_group_owner", "add_member", "get_group_member", "remove_group_member",
@@ -194,7 +194,7 @@ def run(client, tag: str, scratch: pathlib.Path) -> dict:
             sw.unreachable(op, "scratch group not created in this run")
 
     # 3. Team -------------------------------------------------------------
-    owner = uid or (lab.get("alicia") or {}).get("id")
+    owner = uid or (lab.get("owner") or {}).get("id")
     team_name = f"SOC Scratch Team {rid}"
     team_resp = sw.call("create_team", {"displayName": team_name, "description": "scratch",
                                         "user_id": owner, "visibility": "Private"}) if owner else None
@@ -281,16 +281,16 @@ def run(client, tag: str, scratch: pathlib.Path) -> dict:
             sw.unreachable(op, "scratch team not created in this run")
 
     # 7. Chats between the two scratch users -------------------------------
-    if lab.get("alicia") and lab.get("cara"):
-        msg = sw.call("send_chat", {"sender_user_email": lab["alicia"]["userPrincipalName"],
-                                    "receiver_user_email": lab["cara"]["userPrincipalName"],
+    if lab.get("owner") and lab.get("member"):
+        msg = sw.call("send_chat", {"sender_user_email": lab["owner"]["userPrincipalName"],
+                                    "receiver_user_email": lab["member"]["userPrincipalName"],
                                     "message_type": "Text", "message": f"scratch chat {rid}"})
         chat_id = msg.get("chatId") if isinstance(msg, dict) else None
         if chat_id:
             sw.call("get_chat_messages", {"chat_id": chat_id})
         else:
             sw.unreachable("get_chat_messages", "send_chat returned no chatId")
-        sw.call("get_users_all_messages", {"based_on": "User ID", "user_id": lab["alicia"]["id"],
+        sw.call("get_users_all_messages", {"based_on": "User ID", "user_id": lab["owner"]["id"],
                                            "limit": 5})
     else:
         for op in ("send_chat", "get_chat_messages", "get_users_all_messages"):
@@ -355,17 +355,25 @@ def write_mocks(passed: dict) -> list[str]:
     return written
 
 
+OWNER_PREFIX = None
+MEMBER_PREFIX = None
+
+
 def main() -> None:
     from pyfsr.instances import InstanceRegistry
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch", required=True, help="directory outside the repo for raw output")
-    ap.add_argument("--instance", default="159", help="pyfsr instance alias")
+    ap.add_argument("--instance", required=True, help="pyfsr instance alias")
+    ap.add_argument("--owner-prefix", default=None, help="UPN prefix of the lab user who owns teams and sends chat")
+    ap.add_argument("--member-prefix", default=None, help="UPN prefix of the lab user who is added as member and receives chat")
     ap.add_argument("--tag", default=None, help="run tag (default: random)")
     ap.add_argument("--no-mocks", action="store_true", help="do not write captured mocks")
     ap.add_argument("--from-json", default=None,
                     help="finalise outputs from a saved sweep-<tag>.json without a live run")
     args = ap.parse_args()
+    global OWNER_PREFIX, MEMBER_PREFIX
+    OWNER_PREFIX, MEMBER_PREFIX = args.owner_prefix, args.member_prefix
 
     scratch = pathlib.Path(args.scratch)
     scratch.mkdir(parents=True, exist_ok=True)

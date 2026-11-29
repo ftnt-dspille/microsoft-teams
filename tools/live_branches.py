@@ -131,7 +131,8 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch", required=True)
-    ap.add_argument("--instance", default="159")
+    ap.add_argument("--instance", required=True, help="pyfsr instance alias")
+    ap.add_argument("--owner-prefix", required=True, help="UPN prefix of the lab user who owns the scratch team")
     ap.add_argument("--only", default="")
     args = ap.parse_args()
     only = {b.strip() for b in args.only.split(",") if b.strip()}
@@ -149,12 +150,12 @@ def main() -> None:
 
     # Lab identities from the tenant, without printing them.
     users = _call(client, "list_users", {"$top": 50, "$select": "id,userPrincipalName"}).data["value"]
-    alicia = next(u for u in users if u["userPrincipalName"].lower().startswith("alicia"))
-    domain = alicia["userPrincipalName"].split("@", 1)[1]
+    owner = next(u for u in users if u["userPrincipalName"].lower().startswith(args.owner_prefix.lower()))
+    domain = owner["userPrincipalName"].split("@", 1)[1]
 
     team_name = f"SOC Scratch Branch {tag}"  # the display name the Forms branches ask for
     _call(client, "create_team", {"displayName": team_name, "description": "scratch",
-                                  "user_id": alicia["id"], "visibility": "Private"})
+                                  "user_id": owner["id"], "visibility": "Private"})
     tid = None
     for _ in range(12):
         tid = _group_id(client, team_name)
@@ -177,7 +178,7 @@ def main() -> None:
              {title: value}, out)
 
     soc_env = {"incident_ref": f"SCRATCH-{tag}"}
-    assignee = alicia["userPrincipalName"]
+    assignee = owner["userPrincipalName"]
     soc_cases = {
         "soc-reject": {"Approve containment of the incident?":
                        {"option": "Reject", "inputs": {"reason": "scratch reject"}},

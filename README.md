@@ -64,7 +64,7 @@ package in the catalogue, and a test team. The Graph-only operations need only t
 14. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements.txt pytest pydantic pyyaml`,
     then `.venv/bin/python -m pytest -q tests`. Some tests skip in an offline run (the bot listener tests need bot credentials).
 15. Live runs: `tools/capture_live.py` captures fixtures through the installed connector; `tools/live_branches.py`
-    and `tools/live_sweep.py` run the playbook branches and the operations on the box.
+    and `tools/live_sweep.py` run the playbook branches and the operations on the box. Pass `--instance <pyfsr-alias>`, and `--owner-prefix`/`--member-prefix` with the UPN prefixes of two licensed test users.
 16. Known limits. The card-click round trip (click, receiver, queue, resume with responder identity) was proven
     end to end with the lab's standalone listener, not with the connector's own bot path. The delivery matrix
     (group chat, channel, multi-owner assignment) and the approval timeout path were specified but are not
