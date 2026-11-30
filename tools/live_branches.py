@@ -28,7 +28,7 @@ VERSION = "4.0.4"
 CONFIG = "M365 Lab"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SEED = ROOT / "scratch" / "seed.json"
-COLLECTION = "Teams Forms Lab"
+COLLECTION = "Sample - Microsoft Teams v2 - 4.1.0"
 SOC = "SOC Containment and Handoff"
 NOC = "NOC Change and Outage"
 

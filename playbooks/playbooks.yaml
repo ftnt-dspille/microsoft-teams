@@ -1,4 +1,4 @@
-collection: Teams Forms Lab
+collection: Sample - Microsoft Teams v2 - 4.1.0
 description: |
   Teams SOC and NOC question flows for the standalone listener. Each manual input is
   delivered to Teams as an Adaptive Card by the listener sender and answered by a click
@@ -521,4 +521,287 @@ playbooks:
           outcome: "noc complete"
         next: NOC End
       - name: NOC End
+        type: end
+
+  - name: Open Teams Chat for Alert
+    description: Opens a group chat for an alert with its assigned analyst and the extra emails. Posts a summary with a link back to the alert, records the chat link as an alert comment. A member that cannot be resolved takes the member-not-found branch.
+    is_active: true
+    parameters:
+      extra_emails: string
+      soar_base_url: string
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        requires_record: true
+        button_label: "Teams: Open Chat for Alert"
+        inputVariables:
+          - name: extra_emails
+          - name: soar_base_url
+        next: Build Members
+      - name: Build Members
+        type: set_variable
+        vars:
+          member_list: "{{ (vars.input.records[0].assignedTo.email | default('', true)) ~ ',' ~ (vars.input.params.extra_emails | default('', true)) }}"
+        next: Create Chat
+      - name: Create Chat
+        type: connector
+        connector: microsoft-teams-v2
+        operation: create_chat
+        ignore_errors: true
+        params:
+          chat_type: group
+          topic: "Alert {{ vars.input.records[0].name }} ({{ vars.input.records[0].uuid }})"
+          members: "{{ vars.member_list }}"
+          first_message: "Alert: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/alerts/{{ vars.input.records[0].uuid }}"
+        next: Chat Created?
+      - name: Chat Created?
+        type: decision
+        conditions:
+          - display: "chat created"
+            when: "{{ vars.steps.Create_Chat.data.id is defined }}"
+            next: Record Chat Link
+        default: Member Not Found
+      - name: Record Chat Link
+        type: set_variable
+        vars:
+          chat_link: "{{ vars.steps.Create_Chat.data.webUrl | default('(no link returned)', true) }}"
+        message:
+          content: "Teams chat opened for this alert: {{ vars.chat_link }}"
+        next: Done
+      - name: Member Not Found
+        type: set_variable
+        vars:
+          chat_status: "not opened"
+        message:
+          content: "Teams chat not opened: a member could not be found in Teams. Check the assigned analyst and the extra emails, then run this again."
+        next: Done
+      - name: Done
+        type: end
+
+  - name: Incident War Room
+    description: Creates a private channel in the configured SOC team for an incident, adds the responders, posts the incident card, records the war room and, for P1 (Critical) incidents, creates an online meeting link and posts it in the channel. Graph cannot pin a channel message in v1.0, so the card is posted but not pinned.
+    is_active: true
+    parameters:
+      soc_team_id: string
+      responders: string
+      organizer_upn: string
+      soar_base_url: string
+    steps:
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: true
+        button_label: "Teams: Incident War Room"
+        inputVariables:
+          - name: soc_team_id
+          - name: responders
+          - name: organizer_upn
+          - name: soar_base_url
+        next: Create War Room Channel
+      - name: Create War Room Channel
+        type: connector
+        connector: microsoft-teams-v2
+        operation: create_channel
+        params:
+          group_id: "{{ vars.input.params.soc_team_id }}"
+          displayName: "{{ ('IR ' ~ vars.input.records[0].name) | truncate(50, true, '') }}"
+          description: "War room for incident {{ vars.input.records[0].uuid }}"
+          membershipType: Private
+        next: Add Responders
+      - name: Add Responders
+        type: connector
+        connector: microsoft-teams-v2
+        operation: add_channel_member
+        for_each:
+          item: "{{ (vars.input.params.responders | default('', true)) | split(',') | map('trim') | reject('equalto', '') | list }}"
+        ignore_errors: true
+        params:
+          team_id: "{{ vars.input.params.soc_team_id }}"
+          channel_id: "{{ vars.steps.Create_War_Room_Channel.data.id }}"
+          member: "{{ vars.item }}"
+        next: Post Incident Card
+      - name: Post Incident Card
+        type: connector
+        connector: microsoft-teams-v2
+        operation: send_message
+        params:
+          group_id: "{{ vars.input.params.soc_team_id }}"
+          channel_id: "{{ vars.steps.Create_War_Room_Channel.data.id }}"
+          message_type: Text
+          message: "Incident: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/incidents/{{ vars.input.records[0].uuid }}"
+        next: Record War Room
+      - name: Record War Room
+        type: create_record
+        module: warrooms
+        fields:
+          title: "War room {{ vars.input.records[0].uuid }}"
+          collaboration: "{{ {'team_id': vars.input.params.soc_team_id, 'channel_id': vars.steps.Create_War_Room_Channel.data.id, 'message_id': vars.steps.Post_Incident_Card.data.id | default('', true)} | tojson }}"
+          collaborationIntegration: microsoft-teams-v2
+        next: P1 Severity?
+      - name: P1 Severity?
+        type: decision
+        conditions:
+          - display: "P1 (Critical)"
+            when: "{{ (vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true)) == 'Critical' }}"
+            next: Create Bridge
+        default: Done
+      - name: Create Bridge
+        type: connector
+        connector: microsoft-teams-v2
+        operation: create_meeting
+        params:
+          user_id: "{{ vars.input.params.organizer_upn }}"
+          subject: "P1 bridge: {{ vars.input.records[0].name }}"
+        next: Post Bridge Link
+      - name: Post Bridge Link
+        type: connector
+        connector: microsoft-teams-v2
+        operation: send_message
+        params:
+          group_id: "{{ vars.input.params.soc_team_id }}"
+          channel_id: "{{ vars.steps.Create_War_Room_Channel.data.id }}"
+          message_type: Text
+          message: "P1 bridge: {{ vars.steps.Create_Bridge.data.joinWebUrl | default('(no join link returned)', true) }}"
+        next: Done
+      - name: Done
+        type: end
+
+  - name: Update War Room Card
+    description: When an alert status changes, edits the war room card in place. The card's team, channel and message IDs come from the war room record that Incident War Room creates. Edits need a delegated connection; an application token is refused.
+    is_active: true
+    parameters: {}
+    steps:
+      - name: Start
+        type: start_on_update
+        module: alerts
+        when:
+          logic: AND
+          filters:
+            - field: status
+              op: changed
+        next: Find War Room
+      - name: Find War Room
+        type: find_record
+        module: warrooms
+        filters:
+          - field: title
+            operator: eq
+            value: "War room {{ vars.input.records[0].incidents[0].uuid }}"
+        limit: 1
+        next: War Room Found?
+      - name: War Room Found?
+        type: decision
+        conditions:
+          - display: "war room found"
+            when: "{{ vars.steps.Find_War_Room | length > 0 }}"
+            next: Update Card
+        default: Done
+      - name: Update Card
+        type: connector
+        connector: microsoft-teams-v2
+        operation: update_message
+        params:
+          scope: channel
+          team_id: "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).team_id }}"
+          channel_id: "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).channel_id }}"
+          message_id: "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).message_id }}"
+          message: "Status: {{ vars.input.records[0].status.itemValue | default(vars.input.records[0].status, true) }}"
+        next: Done
+      - name: Done
+        type: end
+
+  - name: Close War Room
+    description: Posts the closing summary in the war room channel and archives the channel. Graph archives asynchronously and needs an active team and a channel owner.
+    is_active: true
+    parameters:
+      war_room_team_id: string
+      war_room_channel_id: string
+      closing_summary: string
+    steps:
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: true
+        button_label: "Teams: Close War Room"
+        inputVariables:
+          - name: war_room_team_id
+          - name: war_room_channel_id
+          - name: closing_summary
+        next: Post Closing Summary
+      - name: Post Closing Summary
+        type: connector
+        connector: microsoft-teams-v2
+        operation: send_message
+        params:
+          group_id: "{{ vars.input.params.war_room_team_id }}"
+          channel_id: "{{ vars.input.params.war_room_channel_id }}"
+          message_type: Text
+          message: "War room closed for {{ vars.input.records[0].name }}. Summary: {{ vars.input.params.closing_summary }}"
+        next: Archive War Room
+      - name: Archive War Room
+        type: connector
+        connector: microsoft-teams-v2
+        operation: archive_channel
+        params:
+          team_id: "{{ vars.input.params.war_room_team_id }}"
+          channel_id: "{{ vars.input.params.war_room_channel_id }}"
+        next: Done
+      - name: Done
+        type: end
+
+  - name: Page On-Call
+    description: Checks the on-call analyst's Teams presence. If the analyst is available or busy, opens a one-on-one chat with them. Otherwise opens one with the backup.
+    is_active: true
+    parameters:
+      pager_upn: string
+      oncall_upn: string
+      backup_upn: string
+      page_text: string
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        requires_record: true
+        button_label: "Teams: Page On-Call"
+        inputVariables:
+          - name: pager_upn
+          - name: oncall_upn
+          - name: backup_upn
+          - name: page_text
+        next: Check On-Call Presence
+      - name: Check On-Call Presence
+        type: connector
+        connector: microsoft-teams-v2
+        operation: get_user_presence
+        ignore_errors: true
+        params:
+          user_id: "{{ vars.input.params.oncall_upn }}"
+        next: Presence Available?
+      - name: Presence Available?
+        type: decision
+        conditions:
+          - display: "available or busy"
+            when: "{{ vars.steps.Check_On_Call_Presence.data.availability | default('', true) in ['Available', 'AvailableIdle', 'Busy', 'BusyIdle'] }}"
+            next: Chat On-Call
+        default: Escalate to Backup
+      - name: Chat On-Call
+        type: connector
+        connector: microsoft-teams-v2
+        operation: create_chat
+        params:
+          chat_type: oneOnOne
+          members: "{{ vars.input.params.pager_upn }},{{ vars.input.params.oncall_upn }}"
+          first_message: "{{ vars.input.params.page_text }}"
+        next: Done
+      - name: Escalate to Backup
+        type: connector
+        connector: microsoft-teams-v2
+        operation: create_chat
+        params:
+          chat_type: oneOnOne
+          members: "{{ vars.input.params.pager_upn }},{{ vars.input.params.backup_upn }}"
+          first_message: "On-call analyst is not available. Escalated to backup: {{ vars.input.params.page_text }}"
+        next: Done
+      - name: Done
         type: end

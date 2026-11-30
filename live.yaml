@@ -160,43 +160,43 @@ branches:
   # Teams Ask One Question: one run per answer kind.
   - name: ask-text
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: text, question_title: "Branch text question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch text question": "scratch text"}
     timeout: 420
   - name: ask-textarea
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: textarea, question_title: "Branch textarea question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch textarea question": "scratch multi-line\nanswer"}
     timeout: 420
   - name: ask-integer
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: integer, question_title: "Branch integer question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch integer question": 7}
     timeout: 420
   - name: ask-email
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: email, question_title: "Branch email question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch email question": "scratch@example.com"}
     timeout: 420
   - name: ask-url
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: url, question_title: "Branch url question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch url question": "https://example.com/scratch"}
     timeout: 420
   - name: ask-checkbox
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: checkbox, question_title: "Branch checkbox question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch checkbox question": true}
     timeout: 420
   - name: ask-datetime
     playbook: "Teams Ask One Question"
-    collection: "Teams Forms Lab"
+    collection: "Sample - Microsoft Teams v2 - 4.1.0"
     env: {question_kind: datetime, question_title: "Branch datetime question", question_detail: scratch, question_label: Answer, question_required: "true"}
     answers: {"Branch datetime question": "2031-01-01T10:00:00Z"}
     timeout: 420
