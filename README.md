@@ -62,7 +62,7 @@ package in the catalogue, and a test team. The Graph-only operations need only t
     input so there is a live card to click. Note the responder keys (`responder_aad_object_id`,
     `responder_display_name`) that come back on resume, because they identify the clicker.
 14. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements.txt pytest pydantic pyyaml`,
-    then `.venv/bin/python -m pytest -q tests`. Some tests skip in an offline run (the bot listener tests need bot credentials).
+    then `.venv/bin/python -m pytest -q tests`. No test needs a tenant, a box or bot credentials.
 15. Live runs: `make seed INSTANCE=<alias> LIVE_ENV=<envrun file> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix> TEAMS_PROTECTED_PREFIXES=<prefixes>`
     writes the scratch team and channel into `scratch/seed.json`; `make live` runs `live.yaml` on the box. See
     "Make targets" below.
@@ -74,8 +74,8 @@ package in the catalogue, and a test team. The Graph-only operations need only t
 
 ## Make targets
 
-- `make test`: offline suite with the coverage gate (`COV_MIN`, default 45). The offline baseline is about 49%: the bot
-  and listener modules run only on the box, and the gate is set to that baseline rather than 80%. No tenant call.
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant or box call: the Graph
+  client, the token endpoint, the Bot Framework adapter, the FortiSOAR REST calls and the card-send path are faked.
 - `make seed INSTANCE=<alias> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix> TEAMS_PROTECTED_PREFIXES=<prefixes>`
   (with `LIVE_ENV=<envrun file>` for the app credentials): ensures one persistent scratch team and channel and
   resolves the two lab users into `scratch/seed.json` (gitignored). It refuses a protected prefix.

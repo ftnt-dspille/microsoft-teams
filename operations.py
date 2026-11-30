@@ -34,7 +34,23 @@ def _retry_after_seconds(response):
     return min(max(seconds, 0.0), RETRY_CAP_SECONDS)
 
 
-def api_request(method, endpoint, connector_info, config, params=None, data=None, headers={}, flag=None, is_bot_api=False):
+def _graph_error_message(response):
+    """'Response [status:reason Details: message]' for a Graph error reply. A body that is not JSON, or
+    JSON without error.message, still names the status instead of failing inside the error path."""
+    if response.text == "":
+        return 'Response [{0}:{1}]'.format(response.status_code, response.reason)
+    try:
+        failure_msg = (response.json().get('error') or {}).get('message')
+    except (ValueError, AttributeError):
+        failure_msg = None
+    if failure_msg:
+        return 'Response [{0}:{1} Details: {2}]'.format(response.status_code, response.reason, failure_msg)
+    return 'Response [{0}:{1}]'.format(response.status_code, response.reason)
+
+
+def api_request(method, endpoint, connector_info, config, params=None, data=None, headers=None, flag=None, is_bot_api=False):
+    # A fresh header dict per call: a shared default would carry one call's Authorization into the next.
+    headers = dict(headers or {})
     try:
         if is_bot_api:
             endpoint = config.get("app_service_url") + endpoint
@@ -70,13 +86,7 @@ def api_request(method, endpoint, connector_info, config, params=None, data=None
                 flag = None
                 raise ConnectorError("{0}".format(response.content))
             else:
-                if response.text != "":
-                    err_resp = response.json()
-                    failure_msg = err_resp['error']['message']
-                    error_msg = 'Response [{0}:{1} Details: {2}]'.format(response.status_code, response.reason,
-                                                                         failure_msg if failure_msg else '')
-                else:
-                    error_msg = 'Response [{0}:{1}]'.format(response.status_code, response.reason)
+                error_msg = _graph_error_message(response)
                 logger.error(error_msg)
                 raise ConnectorError(error_msg)
         except req_exceptions.SSLError:
@@ -459,7 +469,7 @@ def get_team(config, params, connector_info):
 
 def update_team(config, params, connector_info):
     team_id = params.pop('id')
-    custom_attributes = params.pop('custom_attributes')
+    custom_attributes = params.pop('custom_attributes', None)
     if custom_attributes:
         params.update(custom_attributes)
     data = check_payload(params)
@@ -474,6 +484,8 @@ def update_team(config, params, connector_info):
             return {'status': 'success', 'message': 'User properties successfully updated', 'result': resp}
     elif resp.get('message'):
         return resp
+    else:
+        return {'status': 'success', 'message': 'User properties successfully updated', 'result': resp}
 
 
 def archive_team(config, params, connector_info):

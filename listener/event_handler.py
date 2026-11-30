@@ -74,7 +74,7 @@ def trigger_bot_playbook(playbook, metadata=None):
     url = TRIGGER_PLAYBOOK_API.format(playbook['uuid'])
     payload = {
         "_eval_input_params_from_env": True,
-        'env': dict(zip(playbook['parameters'], metadata)),
+        'env': dict(zip(playbook['parameters'], metadata.values())),
         "runtime_tags": BOT_ENABLE_TAG
     }
     payload['env']['bot_context'] = metadata
@@ -90,20 +90,19 @@ def convert_datetime_to_epoch(date_key, value,card_response):
     return  date_value.timestamp()
 
 def extract_datetime_and_convert_into_epoch(card_response):
-    try:
-        date_time_values = {}
-        for key, value in list(card_response.items()):
-            if key.endswith('__fsr_date'):
-                date_key = key.replace('__fsr_date', '')
-                date_time_values[date_key] = convert_datetime_to_epoch(date_key, value,card_response)
-                card_response.pop(key)
-        for key, value in list(card_response.items()):
-            if key.endswith('__fsr_time'):
-                card_response.pop(key)
-        card_response.update(date_time_values)
-        return card_response
-    except Exception as err:
-        logger.warn('failed to converting epoch time: {}'.format(err))
+    # An optional date the reviewer left blank arrives as "" and resumes as None. A value that is
+    # neither blank nor a date raises ValueError, which the command handler reports as a failure.
+    date_time_values = {}
+    for key, value in list(card_response.items()):
+        if key.endswith('__fsr_date'):
+            date_key = key.replace('__fsr_date', '')
+            date_time_values[date_key] = convert_datetime_to_epoch(date_key, value, card_response) if value else None
+            card_response.pop(key)
+    for key, value in list(card_response.items()):
+        if key.endswith('__fsr_time'):
+            card_response.pop(key)
+    card_response.update(date_time_values)
+    return card_response
 
 def resume_playbook(action_payload):
     context = action_payload.get("card_values").get("action_id")
@@ -156,7 +155,7 @@ def process_command(command, metadata=None):
             if not playbook_tag:
                 return "Tag should not be empty or null."
         elif command == "availablecommands":
-            bot_enabled_playbooks = get_bot_enabled_playbooks(playbook_tag)
+            bot_enabled_playbooks = get_bot_enabled_playbooks(playbook_tag) or []
             bot_enabled_playbooks = [ bot_tag_paybook for bot_tag_paybook in bot_enabled_playbooks if not bot_tag_paybook in WELL_KNOWN_TAGS]
             if bot_enabled_playbooks:
                 available_commands = "\n\n".join([f"{STATIC_DOT}InvokePlaybook {tag}" for tag in bot_enabled_playbooks])

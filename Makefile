@@ -11,9 +11,9 @@ VENV ?= .venv
 PY ?= python3
 PYTHON := $(VENV)/bin/python
 PYFSR ?= pyfsr
-# Offline coverage is ~49%: the bot and listener modules (listener/, bot_*.py) run only on the box,
-# so the gate is the offline baseline, not the 80% used by repos whose code is fully unit-tested.
-COV_MIN ?= 45
+# Offline gate: the suite runs the bot listener, the Bot Framework path and the Graph client against
+# fakes (tests/fakes.py, tests/listener_loader.py), so the gate is the full 80% used by the other connectors.
+COV_MIN ?= 80
 INSTANCE ?=
 LIVE_ENV ?=
 TEAMS_OWNER_PREFIX ?=

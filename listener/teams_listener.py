@@ -2,7 +2,7 @@ import json
 import ssl
 import sys
 import traceback
-from datetime import datetime
+from datetime import datetime, timezone
 from http import HTTPStatus
 from typing import Dict
 
@@ -30,8 +30,8 @@ def get_app_id_without_prefix(app_id):
 
 # Catch-all for errors.
 async def on_error(context: TurnContext, error: Exception):
-    logger.error(f"\n [on_turn_error] unhandled error: {error}", file=sys.stderr)
-    logger.error(traceback.print_exc())
+    logger.error(f"\n [on_turn_error] unhandled error: {error}")
+    logger.error(traceback.format_exc())
 
     # Send a message to the user
     await context.send_activity(
@@ -42,7 +42,7 @@ async def on_error(context: TurnContext, error: Exception):
         trace_activity = Activity(
             label="TurnError",
             name="on_turn_error Trace",
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc),
             type=ActivityTypes.trace,
             value=f"{error}",
             value_type="https://www.botframework.com/schemas/error",
@@ -52,31 +52,40 @@ async def on_error(context: TurnContext, error: Exception):
 
 
 async def messages(req: Request) -> Response:
+    # Main bot message handler. Each refusal gets a status the Bot Framework acts on: 415 for a body
+    # that is not JSON, 400 for a malformed activity, 404 for a bot with no configuration, 401 when the
+    # adapter rejects the bearer token, and 500 for anything else.
+    if "application/json" not in req.headers.get("Content-Type", ""):
+        return Response(status=HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
     try:
-        # Main bot message handler.
-        if "application/json" in req.headers["Content-Type"]:
-            body = await req.json()
-        else:
-            return Response(status=HTTPStatus.UNSUPPORTED_MEDIA_TYPE)
+        body = await req.json()
         activity = Activity().deserialize(body)
-        auth_header = req.headers["Authorization"] if "Authorization" in req.headers else ""
-        app_id = activity.recipient.id
-        app_id = get_app_id_without_prefix(app_id)
-        app_pass = BOT_CONFIG_DICT.get(app_id, {}).get('app_pass')
-        tenant_id = BOT_CONFIG_DICT.get(app_id, {}).get('tenant_id')
-        if not app_pass and not tenant_id:
-            raise Exception(MSG_ERROR_CONFIG_PARAM_MISSING)
-        setting = BotFrameworkAdapterSettings(app_id, app_pass)
-        adapter = BotFrameworkAdapter(setting)
-        adapter.on_turn_error = on_error
-        conversation_references: Dict[str, ConversationReference] = dict()
-        bot = bot_activity_handler.BotActivityHandler(conversation_references, app_id, app_pass, tenant_id)
+        app_id = get_app_id_without_prefix(activity.recipient.id)
+    except Exception as err:
+        logger.error("Malformed activity: {}".format(err))
+        return Response(status=HTTPStatus.BAD_REQUEST)
+    app_pass = BOT_CONFIG_DICT.get(app_id, {}).get('app_pass')
+    tenant_id = BOT_CONFIG_DICT.get(app_id, {}).get('tenant_id')
+    if not app_pass and not tenant_id:
+        logger.error(MSG_ERROR_CONFIG_PARAM_MISSING)
+        return Response(status=HTTPStatus.NOT_FOUND, text=MSG_ERROR_CONFIG_PARAM_MISSING)
+    auth_header = req.headers.get("Authorization", "")
+    setting = BotFrameworkAdapterSettings(app_id, app_pass)
+    adapter = BotFrameworkAdapter(setting)
+    adapter.on_turn_error = on_error
+    conversation_references: Dict[str, ConversationReference] = dict()
+    bot = bot_activity_handler.BotActivityHandler(conversation_references, app_id, app_pass, tenant_id)
+    try:
         response = await adapter.process_activity(activity, auth_header, bot.on_turn)
-        if response:
-            return json_response(data=response.body, status=response.status)
-        return Response(status=HTTPStatus.OK)
+    except PermissionError as err:
+        logger.error("Activity rejected: {}".format(err))
+        return Response(status=HTTPStatus.UNAUTHORIZED)
     except Exception as err:
         logger.error("Failed: {}".format(err))
+        return Response(status=HTTPStatus.INTERNAL_SERVER_ERROR)
+    if response:
+        return json_response(data=response.body, status=response.status)
+    return Response(status=HTTPStatus.OK)
 
 async def send_card(req: Request) -> Response:
     try:
@@ -95,9 +104,14 @@ async def send_card(req: Request) -> Response:
             body = await req.json()
         else:
             return Response(status=HTTPStatus.UNSUPPORTED_MEDIA_TYPE, text=MSG_ERROR_CONFIG_PARAM_MISSING)
+        if not body.get('adaptive_card_schema') and not body.get('message'):
+            return Response(status=HTTPStatus.BAD_REQUEST, text='Nothing to send: no adaptive_card_schema or message')
         conversation_references: Dict[str, ConversationReference] = dict()
         bot = bot_activity_handler.BotActivityHandler(conversation_references, app_id, app_pass, tenant_id)
         response = bot.send_visitor_notification(conversation_id, body, app_id, app_pass, service_url)
+        # A failed delivery is an error to the caller, not a silent success.
+        if response is None:
+            return Response(status=HTTPStatus.INTERNAL_SERVER_ERROR, text='Card delivery failed')
         return Response(status=HTTPStatus.OK, text=response)
     except Exception as Err:
         logger.error("API Execution Failed: " + str(Err))

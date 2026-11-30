@@ -1,4 +1,4 @@
-import time
+import asyncio
 from typing import Dict
 
 from botbuilder.core import (ActivityHandler, MessageFactory,
@@ -74,7 +74,8 @@ class BotActivityHandler(ActivityHandler):
                 await turn_context.send_activity(MessageFactory.text(MSG_INVALID_BOT_COMMAND))
                 command = 'help'
                 # Send an invalid command error message and wait for a help command response.
-                time.sleep(2)
+                # asyncio.sleep: a blocking sleep would stall the listener's event loop for every chat.
+                await asyncio.sleep(2)
             logger.debug("Bot command: " + command)
 
             response = str(process_command(command, metadata=teams_metadata))
@@ -91,7 +92,7 @@ class BotActivityHandler(ActivityHandler):
             connector = ConnectorClient(credentials, base_url=service_url)
             adaptive_card_schema = req_payload.get('adaptive_card_schema')
             message = req_payload.get('message')
-            card_message = {}
+            card_message = None
             if adaptive_card_schema:
                 card_message = Activity(
                     text="",
@@ -103,6 +104,9 @@ class BotActivityHandler(ActivityHandler):
                     text=req_payload.get("message"),
                     type="message"
                 )
+            if card_message is None:
+                logger.error('send_visitor_notification: no adaptive_card_schema or message to send')
+                return None
             connector.conversations.send_to_conversation(conversation_id, card_message)
             logger.debug("Message/Adaptive Card send successfully")
             return "ok"

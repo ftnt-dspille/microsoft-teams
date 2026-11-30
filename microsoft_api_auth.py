@@ -9,6 +9,22 @@ from connectors.core.utils import update_connnector_config
 logger = get_logger('microsoft-teams')
 
 
+def _token_error_message(resp):
+    """The message for a failed token call. Never empty, and never a JSON-parse error:
+    an empty body names the status; a JSON error shows its description; anything else shows the body."""
+    if not resp.text:
+        return '{0}:{1}'.format(resp.status_code, resp.reason)
+    try:
+        err_resp = resp.json()
+    except ValueError:
+        err_resp = None
+    if isinstance(err_resp, dict) and 'error' in err_resp:
+        detail = err_resp.get('error_description') or ''
+    else:
+        detail = resp.text
+    return 'Response {0}: {1} \n Error Message: {2}'.format(resp.status_code, resp.reason, detail)
+
+
 class MicrosoftAuth:
 
     def __init__(self, config):
@@ -94,20 +110,7 @@ class MicrosoftAuth:
             res = request("POST", self.token_url, data=data, verify=self.verify_ssl)
             if res.status_code in [200, 204, 201]:
                 return res.json()
-            else:
-                if res.text != "":
-                    error_msg = ''
-                    err_resp = res.json()
-                    if err_resp and 'error' in err_resp:
-                        failure_msg = err_resp.get('error_description')
-                        error_msg = 'Response {0}: {1} \n Error Message: {2}'.format(res.status_code,
-                                                                                     res.reason,
-                                                                                     failure_msg if failure_msg else '')
-                    else:
-                        err_resp = res.text
-                else:
-                    error_msg = '{0}:{1}'.format(res.status_code, res.reason)
-                raise ConnectorError(error_msg)
+            raise ConnectorError(_token_error_message(res))
         except Exception as err:
             logger.error("{0}".format(err))
             raise ConnectorError("{0}".format(err))
@@ -122,30 +125,16 @@ class MicrosoftAuth:
             }
 
             if not REFRESH_TOKEN_FLAG:
-                data["grant_type"] = AUTHORIZATION_CODE,
+                data["grant_type"] = AUTHORIZATION_CODE
                 data["code"] = self.code
             else:
-                data['grant_type'] = REFRESH_TOKEN,
+                data['grant_type'] = REFRESH_TOKEN
                 data['refresh_token'] = self.refresh_token
 
             response = request("POST", self.token_url, data=data, verify=self.verify_ssl)
             if response.status_code in [200, 204, 201]:
                 return response.json()
-
-            else:
-                if response.text != "":
-                    error_msg = ''
-                    err_resp = response.json()
-                    if err_resp and 'error' in err_resp:
-                        failure_msg = err_resp.get('error_description')
-                        error_msg = 'Response {0}: {1} \n Error Message: {2}'.format(response.status_code,
-                                                                                     response.reason,
-                                                                                     failure_msg if failure_msg else '')
-                    else:
-                        err_resp = response.text
-                else:
-                    error_msg = '{0}:{1}'.format(response.status_code, response.reason)
-                raise ConnectorError(error_msg)
+            raise ConnectorError(_token_error_message(response))
 
         except Exception as err:
             logger.error("{0}".format(err))

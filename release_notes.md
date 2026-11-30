@@ -1,3 +1,16 @@
+#### Unreleased (fixes found by the offline suite)
+- Bot listener: `/api/messages` answers 401 for a rejected bot token, 404 for an unconfigured bot and 400 for a malformed activity (all three returned 500).
+- Bot listener: `/api/sendCard` answers 400 for an empty payload and 500 when the Bot Framework send fails (it answered 200 with no card sent).
+- Bot listener: the invalid-command pause no longer blocks the event loop. `on_error` no longer raises a TypeError.
+- Bot commands: a playbook's parameters receive the metadata values (they received the metadata key names). Check the bot playbooks' parameter order on a box before release.
+- Bot commands: `availableCommands` with no bot-enabled playbooks says so, instead of a failure message.
+- Card resume: a blank optional date resumes as null (it failed the whole resume).
+- Manual-input cards: dropdown, URL and checkbox inputs prefill their default values.
+- Graph token errors always name the status, including for non-JSON replies. The `grant_type` for the delegated flow is sent as a plain string.
+- Graph error replies that are not JSON name the status instead of a JSON parse error. Each request gets its own header dict.
+- update_team: a PATCH without custom_attributes no longer raises KeyError, and a non-empty reply reports success.
+- Connector bot start: a health check that never confirms the listener no longer loops forever (a 502 from its route did). The stop fallback passes a clean pid.
+
 #### Version 4.0.3
 - The bot listener is optional. listener/auth_util is a compiled module; the connector imports it lazily, so the connector loads and every non-bot operation runs without it. The bot relay operation returns a clear error when the listener is not installed.
 

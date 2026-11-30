@@ -76,32 +76,37 @@ def get_botframework_token(connector_config, connector_info, config_id):
 
 
 def is_listener_running():
+    # Every pass that does not confirm the listener (no process yet, a 502 from the route, an
+    # unexpected reply) counts as one retry and waits SLEEP_TIME before the next.
     retries = 0
     while MAX_RETRIES > retries:
         try:
             args = ['/usr/sbin/lsof', '-titcp:' + str(CONFIG.PORT)]
             pid = subprocess.check_output(args=args, shell=False).decode("utf-8")
-            logger.info("Bot service successfully started with PID: {}".format(pid))
-            endpoint = BOT_HOST + BOT_ADD_CONFIG_API
-            try:
-                resp = make_rest_call(endpoint, 'POST', headers={'is_debug_mode': 'True'})
-                # This condition applies when the RESP API successfully establishes the nginx route
-                if resp == MSG_FAILED_TO_AUTHENTICATE:
-                    return True
-            except Exception as err:
-                # This condition applies when the RESP API successfully establishes the nginx route
-                if MSG_FAILED_TO_AUTHENTICATE in str(err):
-                    return True
-                elif "Bad Gateway" in str(err):
-                    logger.debug("Bot service health check failed. retry count: {} out of: {}".format(retries, MAX_RETRIES))
-                else:
-                    raise ConnectorError(err)
         except subprocess.CalledProcessError:
-            time.sleep(SLEEP_TIME)
             retries += 1
             logger.debug("Bot service not started, retry attempts: {}".format(retries))
+            time.sleep(SLEEP_TIME)
+            continue
+        logger.info("Bot service successfully started with PID: {}".format(pid))
+        endpoint = BOT_HOST + BOT_ADD_CONFIG_API
+        try:
+            resp = make_rest_call(endpoint, 'POST', headers={'is_debug_mode': 'True'})
+            # This condition applies when the RESP API successfully establishes the nginx route
+            if resp == MSG_FAILED_TO_AUTHENTICATE:
+                return True
+        except Exception as err:
+            # This condition applies when the RESP API successfully establishes the nginx route
+            if MSG_FAILED_TO_AUTHENTICATE in str(err):
+                return True
+            elif "Bad Gateway" not in str(err):
+                raise ConnectorError(err)
+            logger.debug("Bot service health check failed. retry count: {} out of: {}".format(retries, MAX_RETRIES))
+        retries += 1
+        time.sleep(SLEEP_TIME)
     logger.error("Bot service not running, max retries limit exceeded")
     return False
+
 
 def start_listener():
     if bot_listener_secret() is None:
@@ -128,14 +133,18 @@ def start_listener():
 def stop_listener():
     try:
         args = ['/usr/sbin/lsof', '-titcp:' + str(CONFIG.PORT)]
-        pid = subprocess.check_output(args=args, shell=False).decode("utf-8")
+        pid = subprocess.check_output(args=args, shell=False).decode("utf-8").strip()
+    except subprocess.CalledProcessError:
+        logger.debug("Bot service is not running; nothing to stop.")
+        return
+    try:
         logger.debug('Stopping Bot service with pid {0}'.format(pid))
-        os.kill(int(pid.strip()), signal.SIGKILL)
+        os.kill(int(pid), signal.SIGKILL)
         logger.debug("Bot Service successfully Stopped.")
     except Exception:
         try:
             # during connector uninstall or upgrade, the command is run with nginx user, hence os.kill fails
-            subprocess.run(['sudo', '-u', 'fsr-integrations', '/bin/kill', '-9', str(pid)], stdout=subprocess.DEVNULL,
+            subprocess.run(['sudo', '-u', 'fsr-integrations', '/bin/kill', '-9', pid], stdout=subprocess.DEVNULL,
                            stderr=subprocess.STDOUT, timeout=20)
             logger.debug("Bot Service successfully Stopped(using sudo kill)")
         except Exception as err:

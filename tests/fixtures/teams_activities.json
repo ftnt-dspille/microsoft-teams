@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "provenance": "synthetic-shape",
+    "note": "Teams / Bot Framework activity shapes written for the offline suite. IDs are placeholders (zero GUIDs, example.invalid), not captures from any tenant."
+  },
+  "message_mention_help": {
+    "id": "act-mention-1",
+    "type": "message",
+    "channelId": "msteams",
+    "serviceUrl": "https://smba.example.invalid/teams/",
+    "from": {"id": "29:user-a", "name": "Example User", "aadObjectId": "00000000-0000-0000-0000-00000000000a"},
+    "recipient": {"id": "28:00000000-0000-0000-0000-0000000000b0", "name": "FortiSOAR"},
+    "conversation": {"id": "19:conv-example@thread.v2"},
+    "channelData": {"tenant": {"id": "00000000-0000-0000-0000-0000000000cc"}},
+    "text": "<at>FortiSOAR</at> help"
+  },
+  "message_plain_command": {
+    "id": "act-plain-1",
+    "type": "message",
+    "channelId": "msteams",
+    "serviceUrl": "https://smba.example.invalid/teams/",
+    "from": {"id": "29:user-a", "name": "Example User", "aadObjectId": "00000000-0000-0000-0000-00000000000a"},
+    "recipient": {"id": "28:00000000-0000-0000-0000-0000000000b0", "name": "FortiSOAR"},
+    "conversation": {"id": "19:conv-example@thread.v2"},
+    "channelData": {"tenant": {"id": "00000000-0000-0000-0000-0000000000cc"}},
+    "text": "createIndicator 198.51.100.7"
+  },
+  "card_submit_approval": {
+    "id": "act-submit-1",
+    "type": "message",
+    "channelId": "msteams",
+    "serviceUrl": "https://smba.example.invalid/teams/",
+    "from": {"id": "29:user-b", "name": "Example Approver", "aadObjectId": "00000000-0000-0000-0000-00000000000b"},
+    "recipient": {"id": "28:00000000-0000-0000-0000-0000000000b0", "name": "FortiSOAR"},
+    "conversation": {"id": "a:conv-example-1x"},
+    "channelData": {"tenant": {"id": "00000000-0000-0000-0000-0000000000cc"}},
+    "replyToId": "card-message-1",
+    "value": {
+      "action_id": "wf-1111_in-2222_st-3333",
+      "value": "/api/3/workflow_steps/approve-step",
+      "reason": "Confirmed phishing",
+      "review_at__fsr_date": "2026-12-02",
+      "review_at__fsr_time": "09:30"
+    }
+  },
+  "card_submit_no_aad_identity": {
+    "id": "act-submit-2",
+    "type": "message",
+    "channelId": "msteams",
+    "serviceUrl": "https://smba.example.invalid/teams/",
+    "from": {"id": "29:user-c", "name": "Guest Responder"},
+    "recipient": {"id": "28:00000000-0000-0000-0000-0000000000b0", "name": "FortiSOAR"},
+    "conversation": {"id": "a:conv-example-2x"},
+    "channelData": {"tenant": {"id": "00000000-0000-0000-0000-0000000000cc"}},
+    "replyToId": "card-message-2",
+    "value": {"action_id": "wf-1111_in-2222_st-3333", "value": "/api/3/workflow_steps/reject-step"}
+  },
+  "message_empty": {
+    "id": "act-empty-1",
+    "type": "message",
+    "channelId": "msteams",
+    "serviceUrl": "https://smba.example.invalid/teams/",
+    "from": {"id": "29:user-a", "name": "Example User", "aadObjectId": "00000000-0000-0000-0000-00000000000a"},
+    "recipient": {"id": "28:00000000-0000-0000-0000-0000000000b0", "name": "FortiSOAR"},
+    "conversation": {"id": "19:conv-example@thread.v2"}
+  },
+  "conversation_update": {
+    "id": "act-update-1",
+    "type": "conversationUpdate",
+    "channelId": "msteams",
+    "serviceUrl": "https://smba.example.invalid/teams/",
+    "from": {"id": "29:user-a", "name": "Example User"},
+    "recipient": {"id": "28:00000000-0000-0000-0000-0000000000b0", "name": "FortiSOAR"},
+    "conversation": {"id": "19:conv-example@thread.v2"}
+  }
+}

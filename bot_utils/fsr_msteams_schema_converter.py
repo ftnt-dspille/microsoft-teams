@@ -83,6 +83,7 @@ def convert_url_input_schema(name, label, default_value='', required=False):
             "id": name,
             "placeholder": "Enter URL",
             "inputType": "url",
+            "value": default_value or '',
             "isRequired": required,
             "errorMessage": "This field is required."
         }]
@@ -96,7 +97,8 @@ def convert_dynamic_list_schema(name, label, options, default_value="", required
             "type": "Input.ChoiceSet",
             "id": name,
             "choices": [{'title': item, 'value': item} for item in options],
-            "value": "select",
+            # Preselect the default when it is one of the options; otherwise nothing is preselected.
+            "value": default_value if default_value in options else "select",
             "isRequired": required,
             "errorMessage": "This field is required."
         }
@@ -157,6 +159,7 @@ def convert_datetime_input_schema(name, label,required=False, input_type='dateti
 
 
 def convert_checkboxes_schema(name, label, default_value=False, required=False):
+    checked = default_value is True or str(default_value).lower() == "true"
     return [
             {
                 "type": "Input.Toggle",
@@ -164,6 +167,7 @@ def convert_checkboxes_schema(name, label, default_value=False, required=False):
                 "title": label,
                 "valueOn": "true",
                 "valueOff": "false",
+                "value": "true" if checked else "false",
                 "isRequired": required,
                 "errorMessage": "This field is required."
             }
