@@ -62,7 +62,8 @@ class Sanitiser:
 
 def capture(client, op: str, params: dict):
     try:
-        result = client.connectors.execute("microsoft-teams-v2", op, version="4.0.1",
+        version = client.connectors.resolve_version("microsoft-teams-v2")  # the version the box serves
+        result = client.connectors.execute("microsoft-teams-v2", op, version=version,
                                            config="M365 Lab", params=params)
         return {"ok": True, "data": result.data}
     except Exception as err:  # the appliance returns the Graph error text

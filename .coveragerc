@@ -1,13 +1,14 @@
 [run]
 source = .
+# Omits are data and fixtures, not code: the test suite itself, the captured reference copy of the
+# stock 3.2.0 connector (not this package), the generated playbook and mock JSON, and build output.
+# tools/ and scripts/ are measured: the suite imports and drives them with fake clients.
 omit =
     tests/*
-    tools/*
-    scripts/*
+    reference/*
     mocks/*
     playbooks/*
     binaries/*
-    reference/*
     scratch/*
     .venv/*
     .cache/*

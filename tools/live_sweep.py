@@ -330,6 +330,10 @@ def run(client, tag: str, scratch: pathlib.Path) -> dict:
     return result
 
 
+# Dropdown ops whose "Name [id]" labels are replaced. Graph collections (list_users, ...) keep their shape.
+PICKER_OPS = {"list_user_options", "list_group_options", "list_team_options", "list_channel_options"}
+
+
 def _scrub_picker(values: list, op: str) -> list:
     """Picker labels are 'Name [id]'. Names are real tenant objects: replace them all."""
     kind = {"list_user_options": "user", "list_group_options": "group",
@@ -356,7 +360,7 @@ def write_mocks(passed: dict) -> list[str]:
             continue
         clean = san.walk(data)
         body = clean if isinstance(clean, dict) else {"value": clean}
-        if isinstance(body.get("value"), list) and op.startswith("list_"):
+        if isinstance(body.get("value"), list) and op in PICKER_OPS:
             body["value"] = _scrub_picker(body["value"], op)
         body["_meta"] = {"op": op, "provenance": "live-captured", "sanitised": True}
         path.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8")
