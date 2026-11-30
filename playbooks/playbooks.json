@@ -31,7 +31,7 @@
             "question_required"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795905134,
+          "lastModifyDate": 1796040638,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/997d28d7-4cc9-5143-8f5a-ead9956a0a25",
@@ -901,7 +901,7 @@
             "incident_ref"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795905134,
+          "lastModifyDate": 1796040638,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/4aa444f9-ff30-5c71-96ad-a6f0ea7dcf80",
@@ -1323,14 +1323,14 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "get_groups",
-                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
+                "config": "",
                 "params": {
                   "custom_attributes": {
                     "$select": "id,displayName",
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.0.3",
+                "version": "4.0.4",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Groups",
                 "step_variables": [],
@@ -1391,11 +1391,11 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "get_team",
-                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
+                "config": "",
                 "params": {
                   "group_id": "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
                 },
-                "version": "4.0.3",
+                "version": "4.0.4",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Team Details",
                 "step_variables": [],
@@ -1761,7 +1761,7 @@
             "change_ref"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795905134,
+          "lastModifyDate": 1796040638,
           "collection": "/api/3/workflow_collections/26e5cf70-8cfb-5fa0-83c0-50a086838dce",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/3c5f98c3-4f4d-53e3-9a3c-c3099c077c82",
@@ -2119,14 +2119,14 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "get_groups",
-                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
+                "config": "",
                 "params": {
                   "custom_attributes": {
                     "$select": "id,displayName",
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Notify_Team_Name.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.0.3",
+                "version": "4.0.4",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Groups",
                 "step_variables": [],
@@ -2187,11 +2187,11 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "get_team",
-                "config": "fc978961-3d1e-4e08-980c-662e3a13a76d",
+                "config": "",
                 "params": {
                   "group_id": "{{ vars.steps.Find_Notify_Team.data.value[0].id }}"
                 },
-                "version": "4.0.3",
+                "version": "4.0.4",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Team Details",
                 "step_variables": [],
