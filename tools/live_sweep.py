@@ -1,9 +1,13 @@
 """Live sweep: run every microsoft-teams-v2 operation at the installed version.
 
-Run through pyfsr against the appliance. Credentials come from the environment,
-never from this file (run without -I so this directory is importable):
+Lifecycle hook for the live harness (live.yaml cannot chain ids, so the per-run create and
+delete operations live here). Run it through make, which loads the app credentials with envrun:
 
-    envrun <env-file> -- python tools/live_sweep.py --scratch DIR
+    make live-lifecycle INSTANCE=<alias> LIVE_ENV=<envrun file> TEAMS_OWNER_PREFIX=<prefix> \
+        TEAMS_MEMBER_PREFIX=<prefix> SWEEP_SCRATCH=<dir outside the repo>
+
+Lab user prefixes come from the environment (TEAMS_OWNER_PREFIX, TEAMS_MEMBER_PREFIX); the box
+alias from PYFSR_INSTANCE. Credentials never come from this file.
 
 Every object the sweep needs is created under a per-run tag (scratch user, Microsoft
 365 group, team, channel, cloned team) and removed again at the end. Destructive ops
@@ -11,15 +15,18 @@ run only on those objects. Outputs:
 
   DIR/sweep-<tag>.json          raw outcomes with live identifiers (keep outside the repo)
   DIR/live-record-<connector>.json  timestamped per-op copy (keep outside the repo)
-  docs/live-record.json         per-op record: op, version, status, ref, reason (no identifiers, no timestamps)
   mocks/ops/<op>.json           live-captured success mocks for ops that passed live and
                                 had only a synthetic-shape mock (sanitised)
+
+The tracked record docs/live-record.json belongs to the harness (python -m pyfsr.connector_live);
+this hook does not write it.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
 import json
+import os
 import pathlib
 import re
 import secrets
@@ -32,7 +39,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from capture_live import Sanitiser  # noqa: E402  (tools/capture_live.py, shared sanitiser)
 
 CONNECTOR = "microsoft-teams-v2"
-VERSION = "4.0.2"
+VERSION = "4.0.3"  # replaced by the version the box serves, in run()
 CONFIG = "M365 Lab"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ZERO_GUID = "00000000-0000-0000-0000-000000000000"
@@ -124,6 +131,8 @@ def _group_ready(sw: Sweep, gid: str):
 
 
 def run(client, tag: str, scratch: pathlib.Path) -> dict:
+    global VERSION
+    VERSION = client.connectors.resolve_version(CONNECTOR)
     sw = Sweep(client, tag)
     rid = tag
     cleanup: list = []  # (op, params), run in order at the end
@@ -355,8 +364,8 @@ def write_mocks(passed: dict) -> list[str]:
     return written
 
 
-OWNER_PREFIX = None
-MEMBER_PREFIX = None
+OWNER_PREFIX = os.environ.get("TEAMS_OWNER_PREFIX") or None
+MEMBER_PREFIX = os.environ.get("TEAMS_MEMBER_PREFIX") or None
 
 
 def main() -> None:
@@ -364,16 +373,15 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--scratch", required=True, help="directory outside the repo for raw output")
-    ap.add_argument("--instance", required=True, help="pyfsr instance alias")
-    ap.add_argument("--owner-prefix", default=None, help="UPN prefix of the lab user who owns teams and sends chat")
-    ap.add_argument("--member-prefix", default=None, help="UPN prefix of the lab user who is added as member and receives chat")
+    ap.add_argument("--instance", default=os.environ.get("PYFSR_INSTANCE", ""),
+                    help="pyfsr instance alias (default: PYFSR_INSTANCE)")
     ap.add_argument("--tag", default=None, help="run tag (default: random)")
     ap.add_argument("--no-mocks", action="store_true", help="do not write captured mocks")
     ap.add_argument("--from-json", default=None,
                     help="finalise outputs from a saved sweep-<tag>.json without a live run")
     args = ap.parse_args()
-    global OWNER_PREFIX, MEMBER_PREFIX
-    OWNER_PREFIX, MEMBER_PREFIX = args.owner_prefix, args.member_prefix
+    if not args.instance and not args.from_json:
+        ap.error("needs --instance or PYFSR_INSTANCE (no default box)")
 
     scratch = pathlib.Path(args.scratch)
     scratch.mkdir(parents=True, exist_ok=True)
@@ -391,20 +399,6 @@ def main() -> None:
                                    "ref": tag, "reason": "not reached"}) for op in all_ops]
     mocks = [] if args.no_mocks else write_mocks(result["passed"])
 
-    rec_path = ROOT / "docs" / "live-record.json"
-    rec_path.parent.mkdir(exist_ok=True)
-    previous = {}
-    if rec_path.exists():
-        loaded = json.loads(rec_path.read_text(encoding="utf-8"))
-        previous = loaded if isinstance(loaded, dict) else {}
-    tracked = [{k: r[k] for k in ("op", "version", "status", "ref", "reason") if r.get(k) or k in ("op", "version", "status", "ref")}
-               for r in rows]
-    for row in tracked:
-        if row.get("status") == "pass":
-            row.pop("reason", None)
-    record = {"connector": CONNECTOR, "version": VERSION, "ops": tracked,
-              "branches": previous.get("branches", [])}
-    rec_path.write_text(json.dumps(record, indent=2) + "\n")
     stamped = {"connector": CONNECTOR, "version": VERSION,
                "captured_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                "rows": rows, "mocks_written": mocks}

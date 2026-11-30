@@ -1,0 +1,220 @@
+# Live test for microsoft-teams-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). Credentials come from the app registration on
+# the box configuration; the scratch team, channel and two lab users come from scratch/seed.json,
+# written by `make seed`. No tenant value is in this file.
+#
+# Per-run create and delete lifecycle (users, groups, clone, meetings created then removed)
+# runs in tools/live_sweep.py; see not_live_testable below.
+connector: microsoft-teams-v2
+config: "M365 Lab"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  # Reads on the seeded scratch team and lab users.
+  - op: list_users
+    params: {"$top": 50, "$select": "id,userPrincipalName,mail"}
+  - op: get_users
+    params: {based_on: "User ID", id: "${seed:owner_id}"}
+  - op: list_user_options
+    params: {}
+    note: "dropdown"
+  - op: list_group_options
+    params: {}
+    note: "dropdown"
+  - op: list_team_options
+    params: {}
+    note: "dropdown"
+  - op: list_channel_options
+    params: {group_id: "${seed:team_id}"}
+    note: "dropdown"
+  - op: list_user_joined_teams
+    params: {user_id: "${seed:owner_id}"}
+  - op: get_groups
+    id: get_groups_by_id
+    params: {group_id: "${seed:team_id}"}
+  - op: get_groups
+    id: get_groups_all
+    params: {}
+  - op: get_team
+    params: {group_id: "${seed:team_id}"}
+  - op: update_team
+    params: {id: "${seed:team_id}", custom_attributes: {description: "scratch live test"}}
+    note: "scratch team only"
+  - op: get_channel
+    id: get_channel_by_id
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}"}
+  - op: get_channel
+    id: get_channel_listing
+    params: {group_id: "${seed:team_id}"}
+  - op: get_channel_messages
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}"}
+  - op: get_users_all_messages
+    params: {based_on: "User ID", user_id: "${seed:owner_id}", limit: 5}
+
+  # Channel posts are delegated-only in Graph: the app token is refused (401) on every write
+  # path below, so these are expected refusals.
+  - op: send_message
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_type: "Text", message: "scratch sweep"}
+    expect: error
+    note: "401, channel post is application-only refused"
+  - op: reply_messages
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "00000000-0000-0000-0000-000000000000", message: "scratch reply"}
+    expect: error
+    note: "unknown message id; 401 application-only"
+  - op: get_replies_to_channel_message
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "00000000-0000-0000-0000-000000000000", limit: 10}
+    expect: error
+    note: "unknown message id"
+  - op: get_channel_messages
+    id: get_channel_message_unknown
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    note: "unknown message id"
+  - op: messages_mention
+    params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message: "scratch mention", user_id: "${seed:owner_id}", displayName: "Scratch owner"}
+    expect: error
+    note: "401, application-only refused"
+  - op: send_chat
+    params: {sender_user_email: "${seed:owner_upn}", receiver_user_email: "${seed:member_upn}", message_type: "Text", message: "scratch chat"}
+    expect: error
+    note: "401, application-only refused"
+
+  # Meetings need an application access policy; create is refused, so the others run on an unknown id.
+  - op: create_meeting
+    params: {subject: "FSR live scratch", user_id: "${seed:owner_id}", startDateTime: "2031-01-01T10:00:00Z", endDateTime: "2031-01-01T10:30:00Z"}
+    expect: error
+    note: "403, no application access policy for the user"
+  - op: get_meeting
+    params: {meeting_id: "00000000-0000-0000-0000-000000000000", user_id: "${seed:owner_id}"}
+    expect: error
+    note: "unknown meeting id (create refused)"
+  - op: update_meeting
+    params: {meeting_id: "00000000-0000-0000-0000-000000000000", user_id: "${seed:owner_id}", subject: "scratch"}
+    expect: error
+    note: "unknown meeting id (create refused)"
+  - op: delete_meeting
+    params: {meeting_id: "00000000-0000-0000-0000-000000000000", user_id: "${seed:owner_id}"}
+    expect: error
+    note: "unknown meeting id (create refused)"
+
+  # Archive is applied asynchronously; unarchive right after fails with 400 until it lands.
+  - op: archive_team
+    params: {id: "${seed:team_id}"}
+    note: "scratch team; restored below"
+  - op: unarchive_team
+    params: {id: "${seed:team_id}"}
+    retry_seconds: 150
+    note: "retries while the archive is applied"
+
+  # Owner and member ops on the scratch team. The owner is added, checked, and removed again;
+  # the seeded owner stays, so Graph never sees the last owner removed.
+  - op: get_group_owner
+    params: {group_id: "${seed:team_id}"}
+  - op: add_owner
+    params: {group_id: "${seed:team_id}", user_id: "${seed:member_id}"}
+  - op: get_group_owner
+    id: get_group_owner_after_add
+    params: {group_id: "${seed:team_id}"}
+    delay_seconds: 20
+    retry_seconds: 60
+    note: "owner adds apply asynchronously"
+  - op: remove_group_owner
+    params: {group_id: "${seed:team_id}", owner_id: "${seed:member_id}"}
+    delay_seconds: 10
+  - op: add_member
+    params: {group_id: "${seed:team_id}", user_id: "${seed:member_id}"}
+  - op: get_group_member
+    id: get_group_member_by_user
+    params: {group_id: "${seed:team_id}", user_id: "${seed:member_id}"}
+    delay_seconds: 15
+    retry_seconds: 60
+    note: "Graph lag before the member shows"
+  - op: get_group_member
+    id: get_group_member_listing
+    params: {group_id: "${seed:team_id}"}
+  - op: remove_group_member
+    params: {group_id: "${seed:team_id}", user_id: "${seed:member_id}"}
+
+  # Raw REST escape hatch.
+  - op: execute_api_request
+    id: execute_api_request_organization
+    params: {method: GET, endpoint: /organization, query: {"$select": "id"}}
+  - op: execute_api_request
+    id: execute_api_request_bad_filter
+    params: {method: GET, endpoint: /users, query: {"$filter": "bogus eq"}}
+    expect: error
+    note: "bad filter is an expected refusal"
+  - op: execute_api_request
+    id: execute_api_request_unknown_team
+    params: {method: GET, endpoint: "/teams/00000000-0000-0000-0000-000000000000"}
+    expect: error
+    note: "unknown team"
+  - op: execute_api_request
+    id: execute_api_request_wrong_method
+    params: {method: POST, endpoint: /organization}
+    expect: error
+    note: "wrong method on a collection"
+
+branches:
+  # Teams Ask One Question: one run per answer kind.
+  - name: ask-text
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: text, question_title: "Branch text question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch text question": "scratch text"}
+    timeout: 420
+  - name: ask-textarea
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: textarea, question_title: "Branch textarea question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch textarea question": "scratch multi-line\nanswer"}
+    timeout: 420
+  - name: ask-integer
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: integer, question_title: "Branch integer question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch integer question": 7}
+    timeout: 420
+  - name: ask-email
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: email, question_title: "Branch email question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch email question": "scratch@example.com"}
+    timeout: 420
+  - name: ask-url
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: url, question_title: "Branch url question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch url question": "https://example.com/scratch"}
+    timeout: 420
+  - name: ask-checkbox
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: checkbox, question_title: "Branch checkbox question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch checkbox question": true}
+    timeout: 420
+  - name: ask-datetime
+    playbook: "Teams Ask One Question"
+    collection: "Teams Forms Lab"
+    env: {question_kind: datetime, question_title: "Branch datetime question", question_detail: scratch, question_label: Answer, question_required: "true"}
+    answers: {"Branch datetime question": "2031-01-01T10:00:00Z"}
+    timeout: 420
+
+not_live_testable:
+  - item: "send_message_or_approval_form_to_bot"
+    reason: "bot relay path: the connector's send chain needs a local msteamsbot relay that is not deployed on the lab box, so the call fails before reaching Graph; cards are delivered by the standalone listener (listener/sender.py), not by this op"
+  - item: "create_user, update_user, delete_user"
+    reason: "per-run scratch user, created, updated and deleted in one run; tools/live_sweep.py runs that lifecycle and removes what it creates"
+  - item: "create_group, delete_group"
+    reason: "per-run scratch group, created and deleted in one run; tools/live_sweep.py covers it"
+  - item: "create_team, clone_team"
+    reason: "create_team: make seed creates the persistent scratch team once. clone_team creates and removes a team per run; tools/live_sweep.py covers it"
+  - item: "create_channel"
+    reason: "make seed creates the persistent scratch channel once; the connector has no delete_channel op, so it is not created per run"
+  - item: "SOC Containment and Handoff branches: soc-reject, soc-phishing-high-escalate, soc-benign-low, soc-unsure-critical"
+    reason: "pyfsr run_and_wait answers only the prompts listed under the parent run; the child Teams Ask One Question prompts (Describe the action taken, Shift handoff note) are never answered and the branch stalls to its timeout. tools/live_branches.py answers those child prompts by title and runs the four branches (make live-branches); its results are in scratch/, not in this record"
+  - item: "NOC Change and Outage branches: noc-reject, noc-impact-accept, noc-no-impact-decline"
+    reason: "same child-prompt gap as the SOC branches (Shift and team prompts run as children). tools/live_branches.py runs the three branches (make live-branches)"
+  - item: "get_chat_messages"
+    reason: "needs a chat id from send_chat, which the application-only token is refused; no chat exists to read. tools/live_sweep.py records it as unreachable"

@@ -63,10 +63,24 @@ package in the catalogue, and a test team. The Graph-only operations need only t
     `responder_display_name`) that come back on resume, because they identify the clicker.
 14. Offline tests: `python3 -m venv .venv`, `uv pip install --python .venv/bin/python -r requirements.txt pytest pydantic pyyaml`,
     then `.venv/bin/python -m pytest -q tests`. Some tests skip in an offline run (the bot listener tests need bot credentials).
-15. Live runs: `tools/capture_live.py` captures fixtures through the installed connector; `tools/live_branches.py`
-    and `tools/live_sweep.py` run the playbook branches and the operations on the box. Pass `--instance <pyfsr-alias>`, and `--owner-prefix`/`--member-prefix` with the UPN prefixes of two licensed test users.
+15. Live runs: `make seed INSTANCE=<alias> LIVE_ENV=<envrun file> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix> TEAMS_PROTECTED_PREFIXES=<prefixes>`
+    writes the scratch team and channel into `scratch/seed.json`; `make live` runs `live.yaml` on the box. See
+    "Make targets" below.
 16. Known limits. The card-click round trip (click, receiver, queue, resume with responder identity) was proven
     end to end with the lab's standalone listener, not with the connector's own bot path. The delivery matrix
     (group chat, channel, multi-owner assignment) and the approval timeout path were specified but are not
     recorded as run. Version 4.0.x has no live run record for the Forms approval playbooks. The bot listener ships
     a compiled module (`listener/auth_util.so`), which the shared catalogue refuses.
+
+## Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 45). The offline baseline is about 49%: the bot
+  and listener modules run only on the box, and the gate is set to that baseline rather than 80%. No tenant call.
+- `make seed INSTANCE=<alias> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix> TEAMS_PROTECTED_PREFIXES=<prefixes>`
+  (with `LIVE_ENV=<envrun file>` for the app credentials): ensures one persistent scratch team and channel and
+  resolves the two lab users into `scratch/seed.json` (gitignored). It refuses a protected prefix.
+- `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` through `python -m pyfsr.connector_live`
+  (operations on the seeded team and users, expected refusals, and the 14 Forms playbook branches).
+- `make live-lifecycle INSTANCE=<alias> LIVE_ENV=<envrun file> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix>`:
+  runs `tools/live_sweep.py`, the per-run create and delete lifecycle (users, groups, clone, meetings), which
+  creates its own objects and removes them at the end. `live.yaml` lists these as not live-testable.

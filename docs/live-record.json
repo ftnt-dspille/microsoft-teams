@@ -1,349 +1,384 @@
 {
   "connector": "microsoft-teams-v2",
-  "version": "4.0.2",
+  "version": "4.0.3",
+  "ops_total": 39,
   "ops": [
     {
-      "op": "create_user",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
       "op": "list_users",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:1"
     },
     {
       "op": "get_users",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "update_user",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "delete_user",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "create_group",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_groups",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "delete_group",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "add_owner",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_group_owner",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "remove_group_owner",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "add_member",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_group_member",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "remove_group_member",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "create_channel",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_channel",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_channel_messages",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_chat_messages",
-      "version": "4.0.2",
-      "status": "unreachable",
-      "ref": "b02321",
-      "reason": "send_chat returned no chatId"
-    },
-    {
-      "op": "get_replies_to_channel_message",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "unknown message id; HTTP 400: Response [400:Bad Request Details: UnknownError]  Connector :: microsoft-teams-v2V4.0.2"
-    },
-    {
-      "op": "get_users_all_messages",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "send_message",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "HTTP 401: Response [401:Unauthorized Details: Message POST is allowed in application-only context only for import purposes. Refer to https://docs.microsoft.com/microsoftteams/platform/graph-api/import-messages/import-external-mess"
-    },
-    {
-      "op": "reply_messages",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "unknown message id; HTTP 401: Response [401:Unauthorized Details: Message POST is allowed in application-only context only for import purposes. Refer to https://docs.microsoft.com/microsoftteams/platform/graph-api/import-messages/import-external-mess"
-    },
-    {
-      "op": "messages_mention",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "HTTP 401: Response [401:Unauthorized Details: Message POST is allowed in application-only context only for import purposes. Refer to https://docs.microsoft.com/microsoftteams/platform/graph-api/import-messages/import-external-mess"
-    },
-    {
-      "op": "create_team",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "list_user_joined_teams",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "get_team",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "update_team",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "archive_team",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "unarchive_team",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "clone_team",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "create_meeting",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "HTTP 403: Response [403:Forbidden Details: No application access policy found for this app <guid> on the user]  Connector :: microsoft-teams-v2V4.0.2"
-    },
-    {
-      "op": "get_meeting",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "unknown meeting id (create refused); HTTP 403: Response [403:Forbidden Details: No application access policy found for this app <guid> on the user]  Connector :: microsoft-teams-v2V4.0.2"
-    },
-    {
-      "op": "update_meeting",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "unknown meeting id (create refused); HTTP 403: Response [403:Forbidden Details: No application access policy found for this app <guid> on the user]  Connector :: microsoft-teams-v2V4.0.2"
-    },
-    {
-      "op": "delete_meeting",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "unknown meeting id (create refused); HTTP 403: Response [403:Forbidden Details: No application access policy found for this app <guid> on the user]  Connector :: microsoft-teams-v2V4.0.2"
-    },
-    {
-      "op": "send_chat",
-      "version": "4.0.2",
-      "status": "live-error",
-      "ref": "b02321",
-      "reason": "HTTP 401: Response [401:Unauthorized Details: Message POST is allowed in application-only context only for import purposes. Refer to https://docs.microsoft.com/microsoftteams/platform/graph-api/import-messages/import-external-mess"
-    },
-    {
-      "op": "send_message_or_approval_form_to_bot",
-      "version": "4.0.2",
-      "status": "unreachable",
-      "ref": "b02321",
-      "reason": "bot relay path: no listener or relay running on the box; the call fails before reaching Graph (connector raised a NoneType error with no bot service URL set)"
-    },
-    {
-      "op": "execute_api_request",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "list_team_options",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
-    },
-    {
-      "op": "list_group_options",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:2"
     },
     {
       "op": "list_user_options",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:3"
+    },
+    {
+      "op": "list_group_options",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:4"
+    },
+    {
+      "op": "list_team_options",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:5"
     },
     {
       "op": "list_channel_options",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "b02321"
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "dropdown",
+      "ref": "op:6"
+    },
+    {
+      "op": "list_user_joined_teams",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:7"
+    },
+    {
+      "op": "get_groups",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:8",
+      "id": "get_groups_by_id"
+    },
+    {
+      "op": "get_groups",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:9",
+      "id": "get_groups_all"
+    },
+    {
+      "op": "get_team",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:10"
+    },
+    {
+      "op": "update_team",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "scratch team only",
+      "ref": "op:11"
+    },
+    {
+      "op": "get_channel",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:12",
+      "id": "get_channel_by_id"
+    },
+    {
+      "op": "get_channel",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:13",
+      "id": "get_channel_listing"
+    },
+    {
+      "op": "get_channel_messages",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:14"
+    },
+    {
+      "op": "get_users_all_messages",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:15"
+    },
+    {
+      "op": "send_message",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "401, channel post is application-only refused",
+      "ref": "op:16"
+    },
+    {
+      "op": "reply_messages",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown message id; 401 application-only",
+      "ref": "op:17"
+    },
+    {
+      "op": "get_replies_to_channel_message",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown message id",
+      "ref": "op:18"
+    },
+    {
+      "op": "get_channel_messages",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown message id",
+      "ref": "op:19",
+      "id": "get_channel_message_unknown"
+    },
+    {
+      "op": "messages_mention",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "401, application-only refused",
+      "ref": "op:20"
+    },
+    {
+      "op": "send_chat",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "401, application-only refused",
+      "ref": "op:21"
+    },
+    {
+      "op": "create_meeting",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "403, no application access policy for the user",
+      "ref": "op:22"
+    },
+    {
+      "op": "get_meeting",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown meeting id (create refused)",
+      "ref": "op:23"
+    },
+    {
+      "op": "update_meeting",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown meeting id (create refused)",
+      "ref": "op:24"
+    },
+    {
+      "op": "delete_meeting",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown meeting id (create refused)",
+      "ref": "op:25"
+    },
+    {
+      "op": "archive_team",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "scratch team; restored below",
+      "ref": "op:26"
+    },
+    {
+      "op": "unarchive_team",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "retries while the archive is applied",
+      "ref": "op:27"
+    },
+    {
+      "op": "get_group_owner",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:28"
+    },
+    {
+      "op": "add_owner",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:29"
+    },
+    {
+      "op": "get_group_owner",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "owner adds apply asynchronously",
+      "ref": "op:30",
+      "id": "get_group_owner_after_add"
+    },
+    {
+      "op": "remove_group_owner",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:31"
+    },
+    {
+      "op": "add_member",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:32"
+    },
+    {
+      "op": "get_group_member",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": "Graph lag before the member shows",
+      "ref": "op:33",
+      "id": "get_group_member_by_user"
+    },
+    {
+      "op": "get_group_member",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:34",
+      "id": "get_group_member_listing"
+    },
+    {
+      "op": "remove_group_member",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:35"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.3",
+      "status": "ok",
+      "note": null,
+      "ref": "op:36",
+      "id": "execute_api_request_organization"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "bad filter is an expected refusal",
+      "ref": "op:37",
+      "id": "execute_api_request_bad_filter"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "unknown team",
+      "ref": "op:38",
+      "id": "execute_api_request_unknown_team"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "4.0.3",
+      "status": "expected-error",
+      "note": "wrong method on a collection",
+      "ref": "op:39",
+      "id": "execute_api_request_wrong_method"
     }
   ],
   "branches": [
     {
       "branch": "ask-text",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501113"
+      "version": "4.0.3",
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:1"
     },
     {
       "branch": "ask-textarea",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501114"
+      "version": "4.0.3",
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:2"
     },
     {
       "branch": "ask-integer",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501115"
+      "version": "4.0.3",
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:3"
     },
     {
       "branch": "ask-email",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501116"
+      "version": "4.0.3",
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:4"
     },
     {
       "branch": "ask-url",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501117"
+      "version": "4.0.3",
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:5"
     },
     {
       "branch": "ask-checkbox",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501118"
+      "version": "4.0.3",
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:6"
     },
     {
       "branch": "ask-datetime",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501119"
-    },
-    {
-      "branch": "soc-reject",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501120"
-    },
-    {
-      "branch": "soc-phishing-high-escalate",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501123"
-    },
-    {
-      "branch": "soc-benign-low",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501127"
-    },
-    {
-      "branch": "soc-unsure-critical",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501130"
-    },
-    {
-      "branch": "noc-reject",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501134"
-    },
-    {
-      "branch": "noc-no-impact-decline",
-      "version": "4.0.2",
-      "status": "pass",
-      "ref": "501143"
-    },
-    {
-      "branch": "noc-impact-accept",
       "version": "4.0.3",
-      "status": "pass",
-      "ref": "502875"
+      "status": "finished",
+      "expected_outcome": null,
+      "result": "live",
+      "ref": "run:7"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "send_message_or_approval_form_to_bot",
+      "reason": "bot relay path: the connector's send chain needs a local msteamsbot relay that is not deployed on the lab box, so the call fails before reaching Graph; cards are delivered by the standalone listener (listener/sender.py), not by this op"
+    },
+    {
+      "item": "create_user, update_user, delete_user",
+      "reason": "per-run scratch user, created, updated and deleted in one run; tools/live_sweep.py runs that lifecycle and removes what it creates"
+    },
+    {
+      "item": "create_group, delete_group",
+      "reason": "per-run scratch group, created and deleted in one run; tools/live_sweep.py covers it"
+    },
+    {
+      "item": "create_team, clone_team",
+      "reason": "create_team: make seed creates the persistent scratch team once. clone_team creates and removes a team per run; tools/live_sweep.py covers it"
+    },
+    {
+      "item": "create_channel",
+      "reason": "make seed creates the persistent scratch channel once; the connector has no delete_channel op, so it is not created per run"
+    },
+    {
+      "item": "SOC Containment and Handoff branches: soc-reject, soc-phishing-high-escalate, soc-benign-low, soc-unsure-critical",
+      "reason": "pyfsr run_and_wait answers only the prompts listed under the parent run; the child Teams Ask One Question prompts (Describe the action taken, Shift handoff note) are never answered and the branch stalls to its timeout. tools/live_branches.py answers those child prompts by title and runs the four branches (make live-branches); its results are in scratch/, not in this record"
+    },
+    {
+      "item": "NOC Change and Outage branches: noc-reject, noc-impact-accept, noc-no-impact-decline",
+      "reason": "same child-prompt gap as the SOC branches (Shift and team prompts run as children). tools/live_branches.py runs the three branches (make live-branches)"
+    },
+    {
+      "item": "get_chat_messages",
+      "reason": "needs a chat id from send_chat, which the application-only token is refused; no chat exists to read. tools/live_sweep.py records it as unreachable"
     }
   ]
 }
