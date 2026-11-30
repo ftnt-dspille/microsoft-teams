@@ -853,6 +853,154 @@ def get_replies_to_channel_message(config, params, connector_info):
     return api_request("GET", endpoint, connector_info, config, params=query_payload)
 
 
+# ---------------------------------------------------------------------------
+# Chats, chat and channel messages, channel membership, presence (v4.1.0).
+# Application permission limits are in each description and in README.md.
+# ---------------------------------------------------------------------------
+GRAPH_USER_BIND = "https://graph.microsoft.com/v1.0/users('{0}')"
+
+
+def _split_members(raw):
+    """'a@x.com, b@x.com' -> ['a@x.com', 'b@x.com']; blanks and duplicates dropped, order kept."""
+    seen, members = set(), []
+    for part in str(raw or '').split(','):
+        value = part.strip()
+        if value and value.lower() not in seen:
+            seen.add(value.lower())
+            members.append(value)
+    return members
+
+
+def _member_payload(member, owner):
+    return {
+        '@odata.type': '#microsoft.graph.aadUserConversationMember',
+        'roles': ['owner'] if owner else [],
+        'user@odata.bind': GRAPH_USER_BIND.format(member),
+    }
+
+
+def _is_app_auth(config):
+    return config.get('auth_type') == AUTH_USING_APP
+
+
+def create_chat(config, params, connector_info):
+    chat_type = params.get('chat_type')
+    members = _split_members(params.get('members'))
+    if not members:
+        raise ConnectorError('At least one member is required to create a chat')
+    if chat_type == 'oneOnOne' and len(members) != 2:
+        raise ConnectorError('A oneOnOne chat needs exactly two members, got {0}'.format(len(members)))
+    payload = {'chatType': chat_type, 'members': []}
+    for index, member in enumerate(members):
+        # oneOnOne: both members own the chat (the same shape send_chat uses). group: the first is the owner.
+        owner = chat_type == 'oneOnOne' or index == 0
+        payload['members'].append(_member_payload(member, owner))
+    topic = params.get('topic')
+    if topic and chat_type == 'group':
+        payload['topic'] = topic
+    chat = api_request('POST', '/chats', connector_info, config, data=json.dumps(payload))
+    first_message = params.get('first_message')
+    message_id = None
+    if first_message:
+        body = {'body': {'contentType': 'text', 'content': first_message}}
+        message = api_request('POST', '/chats/{0}/messages'.format(chat.get('id')), connector_info, config,
+                              data=json.dumps(body))
+        message_id = message.get('id')
+    return {'id': chat.get('id'), 'chatType': chat.get('chatType', chat_type), 'topic': chat.get('topic'),
+            'webUrl': chat.get('webUrl'), 'firstMessageId': message_id}
+
+
+def add_chat_member(config, params, connector_info):
+    chat_id = params.get('chat_id')
+    member = (params.get('member') or '').strip()
+    if not member:
+        raise ConnectorError('A member is required')
+    payload = _member_payload(member, bool(params.get('owner')))
+    return api_request('POST', '/chats/{0}/members'.format(chat_id), connector_info, config,
+                       data=json.dumps(payload))
+
+
+def list_chat_members(config, params, connector_info):
+    return api_request('GET', '/chats/{0}/members'.format(params.get('chat_id')), connector_info, config)
+
+
+def list_chats(config, params, connector_info):
+    user_id = (params.get('user_id') or '').strip()
+    if user_id:
+        endpoint = '/users/{0}/chats'.format(user_id)
+    elif _is_app_auth(config):
+        raise ConnectorError('user_id is required to list chats with application permission')
+    else:
+        endpoint = '/me/chats'
+    return api_request('GET', endpoint, connector_info, config)
+
+
+def _message_path(params):
+    """Chat or channel message path for update and soft-delete. Chat soft delete is user-scoped in Graph."""
+    message_id = params.get('message_id')
+    if params.get('scope') == 'chat':
+        return '/chats/{0}/messages/{1}'.format(params.get('chat_id'), message_id)
+    return '/teams/{0}/channels/{1}/messages/{2}'.format(params.get('team_id'), params.get('channel_id'),
+                                                       message_id)
+
+
+def update_message(config, params, connector_info):
+    body = {'body': {'content': params.get('message')}}
+    api_request('PATCH', _message_path(params), connector_info, config, data=json.dumps(body))
+    return {'status': 'success', 'message': 'Message updated', 'messageId': params.get('message_id')}
+
+
+def delete_message(config, params, connector_info):
+    message_id = params.get('message_id')
+    if params.get('scope') == 'chat':
+        endpoint = '/users/{0}/chats/{1}/messages/{2}/softDelete'.format(
+            params.get('user_id'), params.get('chat_id'), message_id)
+    else:
+        endpoint = '/teams/{0}/channels/{1}/messages/{2}/softDelete'.format(
+            params.get('team_id'), params.get('channel_id'), message_id)
+    api_request('POST', endpoint, connector_info, config)
+    return {'message': 'Message soft-deleted', 'messageId': message_id}
+
+
+def pin_message(config, params, connector_info):
+    chat_id = params.get('chat_id')
+    message_id = params.get('message_id')
+    body = {'message@odata.bind': "https://graph.microsoft.com/v1.0/chats('{0}')/messages('{1}')".format(
+        chat_id, message_id)}
+    return api_request('POST', '/chats/{0}/pinnedMessages'.format(chat_id), connector_info, config,
+                       data=json.dumps(body))
+
+
+def add_channel_member(config, params, connector_info):
+    member = (params.get('member') or '').strip()
+    if not member:
+        raise ConnectorError('A member is required')
+    endpoint = '/teams/{0}/channels/{1}/members'.format(params.get('team_id'), params.get('channel_id'))
+    return api_request('POST', endpoint, connector_info, config,
+                       data=json.dumps(_member_payload(member, bool(params.get('owner')))))
+
+
+def list_channel_members(config, params, connector_info):
+    endpoint = '/teams/{0}/channels/{1}/members'.format(params.get('team_id'), params.get('channel_id'))
+    return api_request('GET', endpoint, connector_info, config)
+
+
+def archive_channel(config, params, connector_info):
+    endpoint = '/teams/{0}/channels/{1}/archive'.format(params.get('team_id'), params.get('channel_id'))
+    api_request('POST', endpoint, connector_info, config)
+    return {'status': 'success', 'message': 'Channel archive started'}
+
+
+def delete_channel(config, params, connector_info):
+    endpoint = '/teams/{0}/channels/{1}'.format(params.get('team_id'), params.get('channel_id'))
+    api_request('DELETE', endpoint, connector_info, config)
+    return {'status': 'success', 'message': 'Channel deleted'}
+
+
+def get_user_presence(config, params, connector_info):
+    return api_request('GET', '/users/{0}/presence'.format(params.get('user_id')), connector_info, config)
+
+
 def execute_api_request(config, params, connector_info):
     from .typed.handwritten import ExecuteApiRequestInput
     validated = ExecuteApiRequestInput.model_validate(params or {})
@@ -986,6 +1134,18 @@ operations = {
     'send_message_or_approval_form_to_bot': send_message_or_approval_form_to_bot,
     'get_users_all_messages': get_users_all_messages,
     'get_replies_to_channel_message': get_replies_to_channel_message,
+    'create_chat': create_chat,
+    'add_chat_member': add_chat_member,
+    'list_chat_members': list_chat_members,
+    'list_chats': list_chats,
+    'update_message': update_message,
+    'delete_message': delete_message,
+    'pin_message': pin_message,
+    'add_channel_member': add_channel_member,
+    'list_channel_members': list_channel_members,
+    'archive_channel': archive_channel,
+    'delete_channel': delete_channel,
+    'get_user_presence': get_user_presence,
     'execute_api_request': execute_api_request,
     'list_team_options': list_team_options,
     'list_group_options': list_group_options,

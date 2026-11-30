@@ -1,0 +1,16 @@
+{
+  "value": [
+    {
+      "id": "19:synthetic-chat-0001@thread.v2",
+      "topic": "Synthetic chat topic",
+      "chatType": "group",
+      "createdDateTime": "2026-01-15T10:00:00Z",
+      "webUrl": "https://teams.microsoft.com/l/chat/synthetic-0001"
+    }
+  ],
+  "_meta": {
+    "op": "list_chats",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

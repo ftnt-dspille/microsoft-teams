@@ -1,0 +1,9 @@
+{
+  "id": "synthetic-pin-0001",
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats",
+  "_meta": {
+    "op": "pin_message",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

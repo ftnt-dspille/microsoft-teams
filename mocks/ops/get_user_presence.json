@@ -1,0 +1,15 @@
+{
+  "id": "00000000-0000-0000-0000-000000000101",
+  "availability": "Available",
+  "activity": "Available",
+  "outOfOfficeSettings": {
+    "message": null,
+    "isOutOfOffice": false
+  },
+  "sequenceNumber": "A0000000000",
+  "_meta": {
+    "op": "get_user_presence",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

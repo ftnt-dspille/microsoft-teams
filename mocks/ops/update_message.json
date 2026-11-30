@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "message": "Message updated",
+  "messageId": "1700000000001",
+  "_meta": {
+    "op": "update_message",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

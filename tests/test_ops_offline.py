@@ -116,7 +116,8 @@ def test_success_mock_round_trips_through_op(op, fake_http):
     body = _mock(op)
     status = 204 if op in ("delete_user", "delete_group", "add_owner", "remove_group_owner",
                            "add_member", "remove_group_member", "delete_meeting",
-                           "archive_team", "unarchive_team") else 200
+                           "archive_team", "unarchive_team", "update_message", "delete_message",
+                           "archive_channel", "delete_channel") else 200
     fake_http["response"] = _Resp(status, None if status == 204 else body)
     if op == "execute_api_request":
         params = {"method": "GET", "endpoint": "/users"}

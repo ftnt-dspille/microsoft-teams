@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "message": "Channel archive started",
+  "_meta": {
+    "op": "archive_channel",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

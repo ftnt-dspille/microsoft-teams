@@ -1,0 +1,19 @@
+{
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.aadUserConversationMember",
+      "id": "synthetic-member-0001",
+      "roles": [
+        "owner"
+      ],
+      "displayName": "Synthetic User 1",
+      "userId": "00000000-0000-0000-0000-000000000101",
+      "email": "synthetic.user1@example.com"
+    }
+  ],
+  "_meta": {
+    "op": "list_chat_members",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

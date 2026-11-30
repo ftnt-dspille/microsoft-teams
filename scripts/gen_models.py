@@ -23,12 +23,14 @@ COLLECTION_OPS = {
     "list_users", "get_groups", "get_group_owner", "get_group_member",
     "get_channel_messages", "get_chat_messages", "get_replies_to_channel_message",
     "get_users_all_messages", "list_user_joined_teams",
+    "list_chat_members", "list_chats", "list_channel_members",
 }
 # Ops whose success response is 204 / empty body.
 EMPTY_OPS = {
     "delete_user", "delete_group", "add_owner", "remove_group_owner", "add_member",
     "remove_group_member", "delete_meeting", "archive_team", "unarchive_team",
     "update_user", "update_team",
+    "update_message", "delete_message", "archive_channel", "delete_channel",
 }
 # Ops implemented by hand in typed/handwritten.py (not generated).
 HANDWRITTEN_OPS = {"execute_api_request"}

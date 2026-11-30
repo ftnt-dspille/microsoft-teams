@@ -3,7 +3,7 @@
   "category": "Communication and Coordination",
   "name": "microsoft-teams-v2",
   "label": "Microsoft Teams v2",
-  "version": "4.0.4",
+  "version": "4.1.0",
   "publisher": "Fortinet",
   "cs_approved": true,
   "cs_compatible": true,
@@ -3255,6 +3255,601 @@
         }
       ],
       "output_schema": {}
+    },
+    {
+      "title": "Create Chat",
+      "operation": "create_chat",
+      "description": "Creates a one-on-one or group chat in Microsoft Teams with the members you list, and optionally posts a first message. A one-on-one chat needs exactly two members. With application permission Graph creates the chat, but it cannot post the first message (chat messages are not available to application permission), so the first message needs a delegated connection.",
+      "category": "investigation",
+      "annotation": "create_chat",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Chat Type",
+          "name": "chat_type",
+          "type": "select",
+          "description": "Select the chat type: oneOnOne (exactly two members) or group.",
+          "tooltip": "Select the chat type: oneOnOne (exactly two members) or group.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "group",
+            "oneOnOne"
+          ]
+        },
+        {
+          "title": "Topic",
+          "name": "topic",
+          "type": "text",
+          "description": "Specify the chat topic (group chats only). Leave empty for no topic.",
+          "tooltip": "Specify the chat topic (group chats only). Leave empty for no topic.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Members",
+          "name": "members",
+          "type": "text",
+          "description": "Specify the members as a comma-separated list. Specify a user principal name (for example user@contoso.com) or the user's object ID. Use a UPN you can verify in the tenant. For a group chat the first member is made an owner.",
+          "tooltip": "Specify the members as a comma-separated list. Specify a user principal name (for example user@contoso.com) or the user's object ID. Use a UPN you can verify in the tenant. For a group chat the first member is made an owner.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "First Message",
+          "name": "first_message",
+          "type": "text",
+          "description": "Specify the first message to post in the new chat as plain text. Needs a delegated connection.",
+          "tooltip": "Specify the first message to post in the new chat as plain text. Needs a delegated connection.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "chatType": "",
+        "topic": "",
+        "webUrl": "",
+        "firstMessageId": ""
+      }
+    },
+    {
+      "title": "Add Chat Member",
+      "operation": "add_chat_member",
+      "description": "Adds a user to an existing group chat in Microsoft Teams. One-on-one chats cannot take more members.",
+      "category": "investigation",
+      "annotation": "add_chat_member",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Chat ID",
+          "name": "chat_id",
+          "type": "text",
+          "description": "Specify the chat ID, for example 19:...@thread.v2.",
+          "tooltip": "Specify the chat ID, for example 19:...@thread.v2.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Member",
+          "name": "member",
+          "type": "text",
+          "description": "Specify the member to add. Specify a user principal name (for example user@contoso.com) or the user's object ID. Use a UPN you can verify in the tenant.",
+          "tooltip": "Specify the member to add. Specify a user principal name (for example user@contoso.com) or the user's object ID. Use a UPN you can verify in the tenant.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Owner",
+          "name": "owner",
+          "type": "checkbox",
+          "description": "Select this checkbox to add the member as an owner of the chat.",
+          "tooltip": "Select this checkbox to add the member as an owner of the chat.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": false
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "displayName": "",
+        "roles": [],
+        "userId": "",
+        "email": ""
+      }
+    },
+    {
+      "title": "List Chat Members",
+      "operation": "list_chat_members",
+      "description": "Lists the members of a chat in Microsoft Teams.",
+      "category": "investigation",
+      "annotation": "list_chat_members",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Chat ID",
+          "name": "chat_id",
+          "type": "text",
+          "description": "Specify the chat ID whose members you want to list.",
+          "tooltip": "Specify the chat ID whose members you want to list.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "displayName": "",
+            "roles": [],
+            "userId": "",
+            "email": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "List Chats",
+      "operation": "list_chats",
+      "description": "Lists the chats a user is part of. With application permission the User ID or UPN is required. With delegated permission it lists the signed-in user's chats when the field is left empty.",
+      "category": "investigation",
+      "annotation": "list_chats",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "User ID or UPN",
+          "name": "user_id",
+          "type": "text",
+          "description": "Specify the user ID or user principal name whose chats you want to list. Required with application permission.",
+          "tooltip": "Specify the user ID or user principal name whose chats you want to list. Required with application permission.",
+          "required": false,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "topic": "",
+            "chatType": "",
+            "createdDateTime": "",
+            "webUrl": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Update Message",
+      "operation": "update_message",
+      "description": "Replaces the text of a chat or channel message in Microsoft Teams. Graph allows this only with delegated permission (an application token is refused).",
+      "category": "investigation",
+      "annotation": "update_message",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Message Location",
+          "name": "scope",
+          "type": "select",
+          "description": "Select where the message is: a chat or a channel.",
+          "tooltip": "Select where the message is: a chat or a channel.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "chat",
+            "channel"
+          ],
+          "onchange": {
+            "chat": [
+              {
+                "title": "Chat ID",
+                "name": "chat_id",
+                "type": "text",
+                "description": "Specify the chat ID that holds the message.",
+                "tooltip": "Specify the chat ID that holds the message.",
+                "required": true,
+                "editable": true,
+                "visible": true
+              },
+              {
+                "title": "User ID or UPN",
+                "name": "user_id",
+                "type": "text",
+                "description": "Specify the user ID or user principal name that owns the chat (needed for the soft delete path).",
+                "tooltip": "Specify the user ID or user principal name that owns the chat (needed for the soft delete path).",
+                "required": true,
+                "editable": true,
+                "visible": true
+              }
+            ],
+            "channel": [
+              {
+                "title": "Team ID",
+                "name": "team_id",
+                "type": "select",
+                "description": "Specify the team from the list. The bare team ID is also accepted.",
+                "tooltip": "Specify the team from the list. The bare team ID is also accepted.",
+                "required": true,
+                "editable": true,
+                "visible": true,
+                "apiOperation": "list_team_options"
+              },
+              {
+                "title": "Channel ID",
+                "name": "channel_id",
+                "type": "select",
+                "description": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+                "tooltip": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+                "required": true,
+                "editable": true,
+                "visible": true,
+                "apiOperation": "list_channel_options",
+                "apiOnchange": true
+              }
+            ]
+          }
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "description": "Specify the ID of the message to update.",
+          "tooltip": "Specify the ID of the message to update.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Message",
+          "name": "message",
+          "type": "text",
+          "description": "Specify the new message text.",
+          "tooltip": "Specify the new message text.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "status": "",
+        "message": "",
+        "messageId": ""
+      }
+    },
+    {
+      "title": "Delete Message",
+      "operation": "delete_message",
+      "description": "Soft-deletes a chat or channel message in Microsoft Teams: the message is replaced by a 'This message has been deleted' marker. Graph allows this only with delegated permission (an application token is refused). Use this to remove a malicious message with delegated permission.",
+      "category": "investigation",
+      "annotation": "delete_message",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Message Location",
+          "name": "scope",
+          "type": "select",
+          "description": "Select where the message is: a chat or a channel.",
+          "tooltip": "Select where the message is: a chat or a channel.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "options": [
+            "chat",
+            "channel"
+          ],
+          "onchange": {
+            "chat": [
+              {
+                "title": "Chat ID",
+                "name": "chat_id",
+                "type": "text",
+                "description": "Specify the chat ID that holds the message.",
+                "tooltip": "Specify the chat ID that holds the message.",
+                "required": true,
+                "editable": true,
+                "visible": true
+              },
+              {
+                "title": "User ID or UPN",
+                "name": "user_id",
+                "type": "text",
+                "description": "Specify the user ID or user principal name that owns the chat (needed for the soft delete path).",
+                "tooltip": "Specify the user ID or user principal name that owns the chat (needed for the soft delete path).",
+                "required": true,
+                "editable": true,
+                "visible": true
+              }
+            ],
+            "channel": [
+              {
+                "title": "Team ID",
+                "name": "team_id",
+                "type": "select",
+                "description": "Specify the team from the list. The bare team ID is also accepted.",
+                "tooltip": "Specify the team from the list. The bare team ID is also accepted.",
+                "required": true,
+                "editable": true,
+                "visible": true,
+                "apiOperation": "list_team_options"
+              },
+              {
+                "title": "Channel ID",
+                "name": "channel_id",
+                "type": "select",
+                "description": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+                "tooltip": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+                "required": true,
+                "editable": true,
+                "visible": true,
+                "apiOperation": "list_channel_options",
+                "apiOnchange": true
+              }
+            ]
+          }
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "description": "Specify the ID of the message to soft-delete.",
+          "tooltip": "Specify the ID of the message to soft-delete.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "message": "",
+        "messageId": ""
+      }
+    },
+    {
+      "title": "Pin Chat Message",
+      "operation": "pin_message",
+      "description": "Pins a message in a chat. Graph documents pinning for chats only; there is no channel pin in the v1.0 API. Requires delegated permission in this connector.",
+      "category": "investigation",
+      "annotation": "pin_message",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Chat ID",
+          "name": "chat_id",
+          "type": "text",
+          "description": "Specify the chat ID that holds the message.",
+          "tooltip": "Specify the chat ID that holds the message.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Message ID",
+          "name": "message_id",
+          "type": "text",
+          "description": "Specify the ID of the message to pin.",
+          "tooltip": "Specify the ID of the message to pin.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "@odata.context": ""
+      }
+    },
+    {
+      "title": "Add Channel Member",
+      "operation": "add_channel_member",
+      "description": "Adds a user to a private or shared channel. Standard channels take their members from the team. With application permission Graph uses the team-scoped ChannelMember.ReadWrite.Group role.",
+      "category": "investigation",
+      "annotation": "add_channel_member",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Team ID",
+          "name": "team_id",
+          "type": "select",
+          "description": "Specify the team from the list. The bare team ID is also accepted.",
+          "tooltip": "Specify the team from the list. The bare team ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_team_options"
+        },
+        {
+          "title": "Channel ID",
+          "name": "channel_id",
+          "type": "select",
+          "description": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "tooltip": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
+        },
+        {
+          "title": "Member",
+          "name": "member",
+          "type": "text",
+          "description": "Specify the member to add. Specify a user principal name (for example user@contoso.com) or the user's object ID. Use a UPN you can verify in the tenant.",
+          "tooltip": "Specify the member to add. Specify a user principal name (for example user@contoso.com) or the user's object ID. Use a UPN you can verify in the tenant.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        },
+        {
+          "title": "Owner",
+          "name": "owner",
+          "type": "checkbox",
+          "description": "Select this checkbox to add the member as a channel owner.",
+          "tooltip": "Select this checkbox to add the member as a channel owner.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "value": false
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "displayName": "",
+        "roles": [],
+        "userId": "",
+        "email": ""
+      }
+    },
+    {
+      "title": "List Channel Members",
+      "operation": "list_channel_members",
+      "description": "Lists the members of a channel in a team, including private and shared channels.",
+      "category": "investigation",
+      "annotation": "list_channel_members",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Team ID",
+          "name": "team_id",
+          "type": "select",
+          "description": "Specify the team from the list. The bare team ID is also accepted.",
+          "tooltip": "Specify the team from the list. The bare team ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_team_options"
+        },
+        {
+          "title": "Channel ID",
+          "name": "channel_id",
+          "type": "select",
+          "description": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "tooltip": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
+        }
+      ],
+      "output_schema": {
+        "value": [
+          {
+            "id": "",
+            "displayName": "",
+            "roles": [],
+            "userId": "",
+            "email": ""
+          }
+        ]
+      }
+    },
+    {
+      "title": "Archive Channel",
+      "operation": "archive_channel",
+      "description": "Archives a channel in a team. Users can no longer post or change the channel, but members can still be listed and the channel can be deleted. Graph runs the archive asynchronously; the team must be active and the channel needs an owner.",
+      "category": "investigation",
+      "annotation": "archive_channel",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Team ID",
+          "name": "team_id",
+          "type": "select",
+          "description": "Specify the team from the list. The bare team ID is also accepted.",
+          "tooltip": "Specify the team from the list. The bare team ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_team_options"
+        },
+        {
+          "title": "Channel ID",
+          "name": "channel_id",
+          "type": "select",
+          "description": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "tooltip": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
+        }
+      ],
+      "output_schema": {
+        "status": "",
+        "message": ""
+      }
+    },
+    {
+      "title": "Delete Channel",
+      "operation": "delete_channel",
+      "description": "Deletes a channel from a team. This cannot be undone. The General channel cannot be deleted. With application permission Graph uses the resource-specific Channel.Delete.Group role.",
+      "category": "investigation",
+      "annotation": "delete_channel",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Team ID",
+          "name": "team_id",
+          "type": "select",
+          "description": "Specify the team from the list. The bare team ID is also accepted.",
+          "tooltip": "Specify the team from the list. The bare team ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_team_options"
+        },
+        {
+          "title": "Channel ID",
+          "name": "channel_id",
+          "type": "select",
+          "description": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "tooltip": "Specify the channel from the list (it follows the Team you chose). The bare channel ID is also accepted.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "apiOperation": "list_channel_options",
+          "apiOnchange": true
+        }
+      ],
+      "output_schema": {
+        "status": "",
+        "message": ""
+      }
+    },
+    {
+      "title": "Get User Presence",
+      "operation": "get_user_presence",
+      "description": "Gets a user's availability and activity in Microsoft Teams (for example Available, Busy, Away, Offline).",
+      "category": "investigation",
+      "annotation": "get_user_presence",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "User ID or UPN",
+          "name": "user_id",
+          "type": "text",
+          "description": "Specify the user ID or user principal name whose presence you want.",
+          "tooltip": "Specify the user ID or user principal name whose presence you want.",
+          "required": true,
+          "editable": true,
+          "visible": true
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "availability": "",
+        "activity": "",
+        "outOfOfficeSettings": {}
+      }
     }
   ]
 }

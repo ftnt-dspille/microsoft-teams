@@ -1,0 +1,9 @@
+{
+  "message": "Message soft-deleted",
+  "messageId": "1700000000001",
+  "_meta": {
+    "op": "delete_message",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}

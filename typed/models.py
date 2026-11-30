@@ -519,6 +519,141 @@ class ListChannelOptionsOutput(PickerOut):
 
 
 
+class CreateChatInput(_In):
+    chat_type: Literal["group", "oneOnOne"] = Field(...)
+    topic: Optional[str] = Field(None)
+    members: str = Field(...)
+    first_message: Optional[str] = Field(None)
+
+
+class CreateChatOutput(ResourceOut):
+    """Output of create_chat."""
+
+
+
+class AddChatMemberInput(_In):
+    chat_id: str = Field(...)
+    member: str = Field(...)
+    owner: Optional[bool] = Field(None)
+
+
+class AddChatMemberOutput(ResourceOut):
+    """Output of add_chat_member."""
+
+
+
+class ListChatMembersInput(_In):
+    chat_id: str = Field(...)
+
+
+class ListChatMembersOutput(CollectionOut):
+    """Output of list_chat_members."""
+
+
+
+class ListChatsInput(_In):
+    user_id: Optional[str] = Field(None)
+
+
+class ListChatsOutput(CollectionOut):
+    """Output of list_chats."""
+
+
+
+class UpdateMessageInput(_In):
+    scope: Literal["chat", "channel"] = Field(...)
+    message_id: str = Field(...)
+    message: str = Field(...)
+    chat_id: Optional[str] = Field(None)
+    user_id: Optional[str] = Field(None)
+    team_id: Optional[str] = Field(None)
+    channel_id: Optional[str] = Field(None)
+
+    CONDITIONAL: ClassVar[dict] = {'scope': {'chat': ['chat_id', 'user_id'], 'channel': ['team_id', 'channel_id']}}
+
+
+class UpdateMessageOutput(EmptyOut):
+    """Output of update_message."""
+
+
+
+class DeleteMessageInput(_In):
+    scope: Literal["chat", "channel"] = Field(...)
+    message_id: str = Field(...)
+    chat_id: Optional[str] = Field(None)
+    user_id: Optional[str] = Field(None)
+    team_id: Optional[str] = Field(None)
+    channel_id: Optional[str] = Field(None)
+
+    CONDITIONAL: ClassVar[dict] = {'scope': {'chat': ['chat_id', 'user_id'], 'channel': ['team_id', 'channel_id']}}
+
+
+class DeleteMessageOutput(EmptyOut):
+    """Output of delete_message."""
+
+
+
+class PinMessageInput(_In):
+    chat_id: str = Field(...)
+    message_id: str = Field(...)
+
+
+class PinMessageOutput(ResourceOut):
+    """Output of pin_message."""
+
+
+
+class AddChannelMemberInput(_In):
+    team_id: str = Field(...)
+    channel_id: str = Field(...)
+    member: str = Field(...)
+    owner: Optional[bool] = Field(None)
+
+
+class AddChannelMemberOutput(ResourceOut):
+    """Output of add_channel_member."""
+
+
+
+class ListChannelMembersInput(_In):
+    team_id: str = Field(...)
+    channel_id: str = Field(...)
+
+
+class ListChannelMembersOutput(CollectionOut):
+    """Output of list_channel_members."""
+
+
+
+class ArchiveChannelInput(_In):
+    team_id: str = Field(...)
+    channel_id: str = Field(...)
+
+
+class ArchiveChannelOutput(EmptyOut):
+    """Output of archive_channel."""
+
+
+
+class DeleteChannelInput(_In):
+    team_id: str = Field(...)
+    channel_id: str = Field(...)
+
+
+class DeleteChannelOutput(EmptyOut):
+    """Output of delete_channel."""
+
+
+
+class GetUserPresenceInput(_In):
+    user_id: str = Field(...)
+
+
+class GetUserPresenceOutput(ResourceOut):
+    """Output of get_user_presence."""
+
+
+
 
 OPERATION_MODELS = {
     "create_user": (CreateUserInput, CreateUserOutput),
@@ -561,5 +696,17 @@ OPERATION_MODELS = {
     "list_group_options": (ListGroupOptionsInput, ListGroupOptionsOutput),
     "list_user_options": (ListUserOptionsInput, ListUserOptionsOutput),
     "list_channel_options": (ListChannelOptionsInput, ListChannelOptionsOutput),
+    "create_chat": (CreateChatInput, CreateChatOutput),
+    "add_chat_member": (AddChatMemberInput, AddChatMemberOutput),
+    "list_chat_members": (ListChatMembersInput, ListChatMembersOutput),
+    "list_chats": (ListChatsInput, ListChatsOutput),
+    "update_message": (UpdateMessageInput, UpdateMessageOutput),
+    "delete_message": (DeleteMessageInput, DeleteMessageOutput),
+    "pin_message": (PinMessageInput, PinMessageOutput),
+    "add_channel_member": (AddChannelMemberInput, AddChannelMemberOutput),
+    "list_channel_members": (ListChannelMembersInput, ListChannelMembersOutput),
+    "archive_channel": (ArchiveChannelInput, ArchiveChannelOutput),
+    "delete_channel": (DeleteChannelInput, DeleteChannelOutput),
+    "get_user_presence": (GetUserPresenceInput, GetUserPresenceOutput),
     "execute_api_request": (ExecuteApiRequestInput, ExecuteApiRequestOutput),
 }

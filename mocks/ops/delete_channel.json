@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "message": "Channel deleted",
+  "_meta": {
+    "op": "delete_channel",
+    "provenance": "synthetic-shape",
+    "sanitised": true
+  }
+}
