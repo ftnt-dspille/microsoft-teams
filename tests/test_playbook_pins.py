@@ -39,9 +39,24 @@ def test_every_own_step_is_pinned_to_connector_version():
         assert args.get("version") == VERSION, f"{workflow} / {step}: version {args.get('version')!r}"
 
 
-def test_every_own_step_uses_default_configuration():
+def test_every_own_step_uses_default_or_run_time_configuration():
+    """A step is on the box's default configuration (""), or picks one at run time from a variable."""
     for collection, workflow, step, args in _own_steps(PB):
-        assert args.get("config") == "", f"{workflow} / {step}: config {args.get('config')!r}"
+        config = args.get("config")
+        assert config == "" or "{{" in config, f"{workflow} / {step}: config {config!r}"
+
+
+def test_delegated_steps_take_the_delegated_configuration_variable():
+    delegated = {("Open Teams Chat for Alert", "Create Chat"), ("Incident War Room", "Post Incident Card"),
+                 ("Incident War Room", "Post Bridge Link"), ("Update War Room Card", "Update Card"),
+                 ("Close War Room", "Post Closing Summary"), ("Page On-Call", "Chat On_Call"),
+                 ("Page On-Call", "Escalate to Backup")}
+    seen = set()
+    for collection, workflow, step, args in _own_steps(PB):
+        if (workflow, step) in delegated:
+            seen.add((workflow, step))
+            assert "delegated_config" in args["config"], f"{workflow} / {step}"
+    assert seen == delegated
 
 
 def test_no_box_configuration_uuid_or_lab_config_name_in_bundle():
@@ -65,12 +80,15 @@ def test_build_pin_helpers_on_a_synthetic_document():
     build = load("tools/build_playbooks.py", "build_playbooks_under_test")
     doc = {"data": [{"name": "c", "workflows": [{"steps": [
         {"arguments": {"connector": "microsoft-teams-v2", "config": "M365 Lab", "version": "4.0.0"}},
+        {"arguments": {"connector": "microsoft-teams-v2", "config": "{{ vars.delegated_config }}"}},
         {"arguments": {"connector": "cyops_utilities", "config": "", "version": "3.7.3"}},
         {"arguments": {}},
     ]}]}]}
-    assert build.pin_own_connector(doc, "microsoft-teams-v2", "4.1.0") == 1
+    assert build.pin_own_connector(doc, "microsoft-teams-v2", "4.1.0") == 2
     assert build.strip_box_config_ids(doc, "microsoft-teams-v2") == 1
-    own, other = doc["data"][0]["workflows"][0]["steps"][0], doc["data"][0]["workflows"][0]["steps"][1]
+    steps = doc["data"][0]["workflows"][0]["steps"]
+    assert steps[1]["arguments"]["config"] == "{{ vars.delegated_config }}", "run-time configuration is kept"
+    own, other = steps[0], steps[2]
     assert own["arguments"] == {"connector": "microsoft-teams-v2", "config": "", "version": "4.1.0"}
     assert other["arguments"]["version"] == "3.7.3", "other connectors are not pinned"
 

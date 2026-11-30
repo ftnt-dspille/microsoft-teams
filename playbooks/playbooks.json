@@ -2554,7 +2554,8 @@
           "remoteExecutableFlag": 0,
           "parameters": [
             "extra_emails",
-            "soar_base_url"
+            "soar_base_url",
+            "delegated_config"
           ],
           "synchronous": false,
           "lastModifyDate": 0,
@@ -2573,6 +2574,9 @@
                   },
                   {
                     "name": "soar_base_url"
+                  },
+                  {
+                    "name": "delegated_config"
                   }
                 ],
                 "title": "Teams: Open Chat for Alert",
@@ -2584,7 +2588,8 @@
                   "input": {
                     "params": {
                       "extra_emails": "{{vars.request.data[\"extra_emails\"]}}",
-                      "soar_base_url": "{{vars.request.data[\"soar_base_url\"]}}"
+                      "soar_base_url": "{{vars.request.data[\"soar_base_url\"]}}",
+                      "delegated_config": "{{vars.request.data[\"delegated_config\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -2620,7 +2625,8 @@
               "name": "Build Members",
               "description": null,
               "arguments": {
-                "member_list": "{{ (vars.input.records[0].assignedTo.email | default('', true)) ~ ',' ~ (vars.input.params.extra_emails | default('', true)) }}"
+                "member_list": "{{ (vars.input.records[0].assignedTo.email | default('', true)) ~ ',' ~ (vars.input.params.extra_emails | default('', true)) }}",
+                "delegated_config": "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
               },
               "status": null,
               "top": "250",
@@ -2636,6 +2642,7 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "create_chat",
+                "config": "{{ vars.delegated_config }}",
                 "ignore_errors": true,
                 "params": {
                   "chat_type": "group",
@@ -2643,8 +2650,7 @@
                   "members": "{{ vars.member_list }}",
                   "first_message": "Alert: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/alerts/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
               "top": "380",
@@ -2840,7 +2846,8 @@
             "soc_team_id",
             "responders",
             "organizer_upn",
-            "soar_base_url"
+            "soar_base_url",
+            "delegated_config"
           ],
           "synchronous": false,
           "lastModifyDate": 0,
@@ -2865,6 +2872,9 @@
                   },
                   {
                     "name": "soar_base_url"
+                  },
+                  {
+                    "name": "delegated_config"
                   }
                 ],
                 "title": "Teams: Incident War Room",
@@ -2878,7 +2888,8 @@
                       "soc_team_id": "{{vars.request.data[\"soc_team_id\"]}}",
                       "responders": "{{vars.request.data[\"responders\"]}}",
                       "organizer_upn": "{{vars.request.data[\"organizer_upn\"]}}",
-                      "soar_base_url": "{{vars.request.data[\"soar_base_url\"]}}"
+                      "soar_base_url": "{{vars.request.data[\"soar_base_url\"]}}",
+                      "delegated_config": "{{vars.request.data[\"delegated_config\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -2911,6 +2922,20 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Set Delegated Config",
+              "description": null,
+              "arguments": {
+                "delegated_config": "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e209643e-13b9-5b11-a324-76613e187381"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Create War Room Channel",
               "description": null,
               "arguments": {
@@ -2926,7 +2951,7 @@
                 "config": ""
               },
               "status": null,
-              "top": "250",
+              "top": "380",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2954,7 +2979,7 @@
                 "config": ""
               },
               "status": null,
-              "top": "380",
+              "top": "510",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2967,17 +2992,17 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "send_message",
+                "config": "{{ vars.delegated_config }}",
                 "params": {
                   "group_id": "{{ vars.input.params.soc_team_id }}",
                   "channel_id": "{{ vars.steps.Create_War_Room_Channel.data.id }}",
                   "message_type": "Text",
                   "message": "Incident: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/incidents/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
-              "top": "510",
+              "top": "640",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -2996,7 +3021,7 @@
                 "collection": "/api/3/warrooms"
               },
               "status": null,
-              "top": "640",
+              "top": "770",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
               "group": null,
@@ -3023,7 +3048,7 @@
                 ]
               },
               "status": null,
-              "top": "770",
+              "top": "900",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -3044,7 +3069,7 @@
                 "config": ""
               },
               "status": null,
-              "top": "900",
+              "top": "1030",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -3057,17 +3082,17 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "send_message",
+                "config": "{{ vars.delegated_config }}",
                 "params": {
                   "group_id": "{{ vars.input.params.soc_team_id }}",
                   "channel_id": "{{ vars.steps.Create_War_Room_Channel.data.id }}",
                   "message_type": "Text",
                   "message": "P1 bridge: {{ vars.steps.Create_Bridge.data.joinWebUrl | default('(no join link returned)', true) }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
-              "top": "1030",
+              "top": "1160",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -3089,7 +3114,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "1160",
+              "top": "1290",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -3099,13 +3124,23 @@
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "name": "Start -> Create War Room Channel",
-              "targetStep": "/api/3/workflow_steps/a8189902-0d52-5d74-874e-c8982f8e1568",
+              "name": "Start -> Set Delegated Config",
+              "targetStep": "/api/3/workflow_steps/e209643e-13b9-5b11-a324-76613e187381",
               "sourceStep": "/api/3/workflow_steps/69987ad6-734d-5e3c-bb2e-49f8c0a28f64",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "674b0d3e-4125-58ac-bcff-37a974d34373"
+              "uuid": "b3be910b-fdb0-5299-b912-2803492e5235"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Delegated Config -> Create War Room Channel",
+              "targetStep": "/api/3/workflow_steps/a8189902-0d52-5d74-874e-c8982f8e1568",
+              "sourceStep": "/api/3/workflow_steps/e209643e-13b9-5b11-a324-76613e187381",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6e5ec1db-2ed8-5c80-97b1-fbc56961acf6"
             },
             {
               "@type": "WorkflowRoute",
@@ -3260,6 +3295,20 @@
             },
             {
               "@type": "WorkflowStep",
+              "name": "Set Delegated Config",
+              "description": null,
+              "arguments": {
+                "delegated_config": "Teams Delegated"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "e2c20a7c-01bf-5c64-bc50-0468e3360d7a"
+            },
+            {
+              "@type": "WorkflowStep",
               "name": "Find War Room",
               "description": null,
               "arguments": {
@@ -3281,7 +3330,7 @@
                 "checkboxFields": false
               },
               "status": null,
-              "top": "250",
+              "top": "380",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/b593663d-7d13-40ce-a3a3-96dece928770",
               "group": null,
@@ -3308,7 +3357,7 @@
                 ]
               },
               "status": null,
-              "top": "380",
+              "top": "510",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
@@ -3321,6 +3370,7 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "update_message",
+                "config": "{{ vars.delegated_config }}",
                 "params": {
                   "scope": "channel",
                   "team_id": "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).team_id }}",
@@ -3328,11 +3378,10 @@
                   "message_id": "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).message_id }}",
                   "message": "Status: {{ vars.input.records[0].status.itemValue | default(vars.input.records[0].status, true) }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
-              "top": "510",
+              "top": "640",
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -3354,7 +3403,7 @@
                 "pickFromTenant": false
               },
               "status": null,
-              "top": "640",
+              "top": "770",
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
@@ -3364,13 +3413,23 @@
           "routes": [
             {
               "@type": "WorkflowRoute",
-              "name": "Start -> Find War Room",
-              "targetStep": "/api/3/workflow_steps/17e422e3-9f35-5fcd-be22-76a576dd1bb2",
+              "name": "Start -> Set Delegated Config",
+              "targetStep": "/api/3/workflow_steps/e2c20a7c-01bf-5c64-bc50-0468e3360d7a",
               "sourceStep": "/api/3/workflow_steps/7cd119bb-c997-52b3-a2d2-6f601892dcb5",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "2934ba9a-1269-56fa-a533-fa328eb824b1"
+              "uuid": "591f4465-f51c-5908-bd13-a8770da45fc8"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Delegated Config -> Find War Room",
+              "targetStep": "/api/3/workflow_steps/17e422e3-9f35-5fcd-be22-76a576dd1bb2",
+              "sourceStep": "/api/3/workflow_steps/e2c20a7c-01bf-5c64-bc50-0468e3360d7a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "51ad4673-3bfc-5980-87d1-f2d293408d40"
             },
             {
               "@type": "WorkflowRoute",
@@ -3435,7 +3494,8 @@
           "parameters": [
             "war_room_team_id",
             "war_room_channel_id",
-            "closing_summary"
+            "closing_summary",
+            "delegated_config"
           ],
           "synchronous": false,
           "lastModifyDate": 0,
@@ -3457,6 +3517,9 @@
                   },
                   {
                     "name": "closing_summary"
+                  },
+                  {
+                    "name": "delegated_config"
                   }
                 ],
                 "title": "Teams: Close War Room",
@@ -3469,7 +3532,8 @@
                     "params": {
                       "war_room_team_id": "{{vars.request.data[\"war_room_team_id\"]}}",
                       "war_room_channel_id": "{{vars.request.data[\"war_room_channel_id\"]}}",
-                      "closing_summary": "{{vars.request.data[\"closing_summary\"]}}"
+                      "closing_summary": "{{vars.request.data[\"closing_summary\"]}}",
+                      "delegated_config": "{{vars.request.data[\"delegated_config\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -3507,14 +3571,14 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "send_message",
+                "config": "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}",
                 "params": {
                   "group_id": "{{ vars.input.params.war_room_team_id }}",
                   "channel_id": "{{ vars.input.params.war_room_channel_id }}",
                   "message_type": "Text",
                   "message": "War room closed for {{ vars.input.records[0].name }}. Summary: {{ vars.input.params.closing_summary }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
               "top": "250",
@@ -3622,7 +3686,8 @@
             "pager_upn",
             "oncall_upn",
             "backup_upn",
-            "page_text"
+            "page_text",
+            "delegated_config"
           ],
           "synchronous": false,
           "lastModifyDate": 0,
@@ -3647,6 +3712,9 @@
                   },
                   {
                     "name": "page_text"
+                  },
+                  {
+                    "name": "delegated_config"
                   }
                 ],
                 "title": "Teams: Page On-Call",
@@ -3660,7 +3728,8 @@
                       "pager_upn": "{{vars.request.data[\"pager_upn\"]}}",
                       "oncall_upn": "{{vars.request.data[\"oncall_upn\"]}}",
                       "backup_upn": "{{vars.request.data[\"backup_upn\"]}}",
-                      "page_text": "{{vars.request.data[\"page_text\"]}}"
+                      "page_text": "{{vars.request.data[\"page_text\"]}}",
+                      "delegated_config": "{{vars.request.data[\"delegated_config\"]}}"
                     },
                     "records": "{{vars.input.records}}"
                   }
@@ -3746,13 +3815,13 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "create_chat",
+                "config": "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}",
                 "params": {
                   "chat_type": "oneOnOne",
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.oncall_upn }}",
                   "first_message": "{{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
               "top": "510",
@@ -3768,13 +3837,13 @@
               "arguments": {
                 "connector": "microsoft-teams-v2",
                 "operation": "create_chat",
+                "config": "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}",
                 "params": {
                   "chat_type": "oneOnOne",
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.backup_upn }}",
                   "first_message": "On-call analyst is not available. Escalated to backup: {{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.0",
-                "config": ""
+                "version": "4.1.0"
               },
               "status": null,
               "top": "510",

@@ -529,6 +529,7 @@ playbooks:
     parameters:
       extra_emails: string
       soar_base_url: string
+      delegated_config: string
     steps:
       - name: Start
         type: start
@@ -538,16 +539,19 @@ playbooks:
         inputVariables:
           - name: extra_emails
           - name: soar_base_url
+          - name: delegated_config
         next: Build Members
       - name: Build Members
         type: set_variable
         vars:
           member_list: "{{ (vars.input.records[0].assignedTo.email | default('', true)) ~ ',' ~ (vars.input.params.extra_emails | default('', true)) }}"
+          delegated_config: "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
         next: Create Chat
       - name: Create Chat
         type: connector
         connector: microsoft-teams-v2
         operation: create_chat
+        config: "{{ vars.delegated_config }}"
         ignore_errors: true
         params:
           chat_type: group
@@ -580,13 +584,14 @@ playbooks:
         type: end
 
   - name: Incident War Room
-    description: Creates a private channel in the configured SOC team for an incident, adds the responders, posts the incident card, records the war room and, for P1 (Critical) incidents, creates an online meeting link and posts it in the channel. Graph cannot pin a channel message in v1.0, so the card is posted but not pinned.
+    description: Creates a private channel in the configured SOC team for an incident, adds the responders, posts the incident card, records the war room and, for P1 (Critical) incidents, creates an online meeting link and posts it in the channel. There is no pin step: Graph v1.0 has no channel pin.
     is_active: true
     parameters:
       soc_team_id: string
       responders: string
       organizer_upn: string
       soar_base_url: string
+      delegated_config: string
     steps:
       - name: Start
         type: start
@@ -598,6 +603,12 @@ playbooks:
           - name: responders
           - name: organizer_upn
           - name: soar_base_url
+          - name: delegated_config
+        next: Set Delegated Config
+      - name: Set Delegated Config
+        type: set_variable
+        vars:
+          delegated_config: "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
         next: Create War Room Channel
       - name: Create War Room Channel
         type: connector
@@ -625,6 +636,7 @@ playbooks:
         type: connector
         connector: microsoft-teams-v2
         operation: send_message
+        config: "{{ vars.delegated_config }}"
         params:
           group_id: "{{ vars.input.params.soc_team_id }}"
           channel_id: "{{ vars.steps.Create_War_Room_Channel.data.id }}"
@@ -658,6 +670,7 @@ playbooks:
         type: connector
         connector: microsoft-teams-v2
         operation: send_message
+        config: "{{ vars.delegated_config }}"
         params:
           group_id: "{{ vars.input.params.soc_team_id }}"
           channel_id: "{{ vars.steps.Create_War_Room_Channel.data.id }}"
@@ -680,6 +693,11 @@ playbooks:
           filters:
             - field: status
               op: changed
+        next: Set Delegated Config
+      - name: Set Delegated Config
+        type: set_variable
+        vars:
+          delegated_config: "Teams Delegated"
         next: Find War Room
       - name: Find War Room
         type: find_record
@@ -701,6 +719,7 @@ playbooks:
         type: connector
         connector: microsoft-teams-v2
         operation: update_message
+        config: "{{ vars.delegated_config }}"
         params:
           scope: channel
           team_id: "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).team_id }}"
@@ -718,6 +737,7 @@ playbooks:
       war_room_team_id: string
       war_room_channel_id: string
       closing_summary: string
+      delegated_config: string
     steps:
       - name: Start
         type: start
@@ -728,11 +748,13 @@ playbooks:
           - name: war_room_team_id
           - name: war_room_channel_id
           - name: closing_summary
+          - name: delegated_config
         next: Post Closing Summary
       - name: Post Closing Summary
         type: connector
         connector: microsoft-teams-v2
         operation: send_message
+        config: "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
         params:
           group_id: "{{ vars.input.params.war_room_team_id }}"
           channel_id: "{{ vars.input.params.war_room_channel_id }}"
@@ -758,6 +780,7 @@ playbooks:
       oncall_upn: string
       backup_upn: string
       page_text: string
+      delegated_config: string
     steps:
       - name: Start
         type: start
@@ -769,6 +792,7 @@ playbooks:
           - name: oncall_upn
           - name: backup_upn
           - name: page_text
+          - name: delegated_config
         next: Check On-Call Presence
       - name: Check On-Call Presence
         type: connector
@@ -789,6 +813,7 @@ playbooks:
         type: connector
         connector: microsoft-teams-v2
         operation: create_chat
+        config: "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
         params:
           chat_type: oneOnOne
           members: "{{ vars.input.params.pager_upn }},{{ vars.input.params.oncall_upn }}"
@@ -798,6 +823,7 @@ playbooks:
         type: connector
         connector: microsoft-teams-v2
         operation: create_chat
+        config: "{{ vars.input.params.delegated_config | default('Teams Delegated', true) }}"
         params:
           chat_type: oneOnOne
           members: "{{ vars.input.params.pager_upn }},{{ vars.input.params.backup_upn }}"

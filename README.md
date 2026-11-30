@@ -120,15 +120,21 @@ for the collection "Sample - Microsoft Teams v2 - 4.1.0". The five chat and war 
   assigned analyst plus the extra emails; a member that cannot be resolved goes to a member-not-found comment.
 - Incident War Room: private channel in the configured SOC team (team ID input), responders added, incident card
   posted, war room record created. For P1 (the Critical severity value) it also creates an online meeting and posts the
-  join link. Graph cannot pin a channel message in v1.0, so the card is posted but not pinned.
+  join link. The card has no pin step: Graph v1.0 has no channel pin.
 - Update War Room Card: alert status change edits the card in place. The card's IDs come from the war room record
   (warrooms.collaboration, written by Incident War Room).
 - Close War Room: posts the closing summary and archives the channel (channel and team IDs are inputs).
 - Page On-Call: checks the on-call analyst's presence. Available or busy opens a one-on-one chat with the on-call
   analyst; otherwise a one-on-one chat with the backup.
 
-The playbooks call the connector with the default configuration (config ""). The live spec names the box
-configuration itself.
+Two configurations are used. Steps that create and manage membership, presence and archive run on the default
+configuration (config "", the application connection). Steps that post as a user (chat with its first message, channel
+cards, card edits, closing summary, page chats) read a delegated configuration name from the `delegated_config`
+variable or input (default "Teams Delegated"). Those steps need a configuration on the box that uses "On behalf of
+User - Delegate Permission" with a signed-in refresh token; the lab did not have one when 4.1.0 was written, so the live run
+shows those steps failing until one is set up. The card path through the bot form operation (send_message_or_approval_form_to_bot)
+was considered: it needs the bot relay on the box and the bot installed in the conversation, which the lab does not have
+for a new chat or channel, so it was not verified and is not used.
 
 ## Make targets
 

@@ -156,6 +156,53 @@ ops:
     expect: error
     note: "wrong method on a collection"
 
+  # 4.1.0 chat, message, channel membership and presence ops. The seed has no persistent chat, so every op
+  # that needs a chat or message ID runs on an unknown ID (an expected refusal). Channel write ops run on
+  # unknown IDs too: the seeded scratch channel is never archived or deleted by the live run.
+  - op: list_chats
+    params: {user_id: "${seed:owner_id}"}
+  - op: create_chat
+    params: {chat_type: oneOnOne, members: "${seed:owner_upn},${seed:member_upn}", first_message: "FSR live scratch chat"}
+    note: "creates a scratch one-on-one chat each run (no delete op); the first message needs a delegated token"
+    expect: error
+  - op: list_chat_members
+    params: {chat_id: "19:00000000000000000000000000000000@thread.v2"}
+    expect: error
+    note: "unknown chat id"
+  - op: add_chat_member
+    params: {chat_id: "19:00000000000000000000000000000000@thread.v2", member: "${seed:member_upn}"}
+    expect: error
+    note: "unknown chat id"
+  - op: update_message
+    params: {scope: chat, chat_id: "19:00000000000000000000000000000000@thread.v2", user_id: "${seed:owner_id}", message_id: "1700000000000", message: "scratch edit"}
+    expect: error
+    note: "delegated only; application token refused"
+  - op: delete_message
+    params: {scope: channel, team_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "1700000000000"}
+    expect: error
+    note: "delegated only; unknown message id"
+  - op: pin_message
+    params: {chat_id: "19:00000000000000000000000000000000@thread.v2", message_id: "1700000000000"}
+    expect: error
+    note: "unknown chat id"
+  - op: list_channel_members
+    params: {team_id: "${seed:team_id}", channel_id: "${seed:channel_id}"}
+  - op: add_channel_member
+    params: {team_id: "${seed:team_id}", channel_id: "${seed:channel_id}", member: "${seed:member_upn}"}
+    expect: error
+    note: "standard channel: Graph adds members to private and shared channels only"
+  - op: archive_channel
+    params: {team_id: "${seed:team_id}", channel_id: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    note: "unknown channel id; the scratch channel is never archived by the live run"
+  - op: delete_channel
+    params: {team_id: "${seed:team_id}", channel_id: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    note: "unknown channel id; the scratch channel is never deleted by the live run"
+  - op: get_user_presence
+    params: {user_id: "${seed:owner_upn}"}
+    note: "needs Presence.Read.All on the lab app"
+
 branches:
   # Teams Ask One Question: one run per answer kind.
   - name: ask-text

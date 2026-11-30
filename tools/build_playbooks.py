@@ -7,8 +7,8 @@ Steps:
      know this connector yet, and says so).
   2. The sample collection name carries the version from info.json ("Sample - ... - <version>").
   3. Pin this connector's steps to info.json's version (pin_own_connector).
-  4. Blank the configuration of this connector's steps to "" so the playbooks use the box's default
-     configuration (strip_box_config_ids). Config names and UUIDs from the YAML never reach the JSON.
+  4. Blank this connector's configuration names and UUIDs to "" so the steps use the box's default
+     configuration (strip_box_config_ids). A Jinja config expression is kept (the delegated steps).
   5. Freeze lastModifyDate to 0 so a rebuild with the same sources is byte-identical.
 
 Usage:  python3 tools/build_playbooks.py [--fsrpb fsrpb]
@@ -51,9 +51,16 @@ def pin_own_connector(doc, connector, version):
 
 
 def strip_box_config_ids(doc, connector):
-    """Set the configuration of this connector's steps to "" (the default configuration on any box)."""
+    """Blank this connector's configuration names and UUIDs to "" (the box's default configuration).
+
+    A Jinja expression ("{{ vars.delegated_config }}") is kept: the playbook picks the configuration at run
+    time (the delegated configuration for the steps that post as a user). Returns the number of steps blanked.
+    """
     count = 0
     for args in _own_steps(doc, connector):
+        current = args.get("config") or ""
+        if "{{" in str(current):
+            continue
         args["config"] = ""
         count += 1
     return count
