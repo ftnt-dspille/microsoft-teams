@@ -39,7 +39,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from capture_live import Sanitiser  # noqa: E402  (tools/capture_live.py, shared sanitiser)
 
 CONNECTOR = "microsoft-teams-v2"
-VERSION = "4.0.3"  # replaced by the version the box serves, in run()
+VERSION = "4.0.4"  # replaced by the version the box serves, in run()
 CONFIG = "M365 Lab"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ZERO_GUID = "00000000-0000-0000-0000-000000000000"

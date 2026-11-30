@@ -24,7 +24,7 @@ import warnings
 warnings.filterwarnings("ignore")
 
 CONNECTOR = "microsoft-teams-v2"
-VERSION = "4.0.3"
+VERSION = "4.0.4"
 CONFIG = "M365 Lab"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SEED = ROOT / "scratch" / "seed.json"

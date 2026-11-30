@@ -1,4 +1,4 @@
-#### Unreleased (fixes found by the offline suite)
+#### Version 4.0.4 (fixes found by the offline suite)
 - Bot listener: `/api/messages` answers 401 for a rejected bot token, 404 for an unconfigured bot and 400 for a malformed activity (all three returned 500).
 - Bot listener: `/api/sendCard` answers 400 for an empty payload and 500 when the Bot Framework send fails (it answered 200 with no card sent).
 - Bot listener: the invalid-command pause no longer blocks the event loop. `on_error` no longer raises a TypeError.

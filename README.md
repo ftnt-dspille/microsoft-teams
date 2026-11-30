@@ -1,7 +1,7 @@
 # Microsoft Teams v2 - FortiSOAR connector
 
 Microsoft Teams teams, channels, chats and messages through Microsoft Graph, plus bot-based manual input
-(approval and question cards) through the Bot Framework. Version 4.0.x.
+(approval and question cards) through the Bot Framework. Version 4.0.4.
 
 ## Setting up a test environment
 
@@ -69,7 +69,7 @@ package in the catalogue, and a test team. The Graph-only operations need only t
 16. Known limits. The card-click round trip (click, receiver, queue, resume with responder identity) was proven
     end to end with the lab's standalone listener, not with the connector's own bot path. The delivery matrix
     (group chat, channel, multi-owner assignment) and the approval timeout path were specified but are not
-    recorded as run. Version 4.0.x has no live run record for the Forms approval playbooks. The bot listener ships
+    recorded as run. Version 4.0.4 has no live run record for the Forms approval playbooks. The bot listener ships
     a compiled module (`listener/auth_util.so`), which the shared catalogue refuses.
 
 ## Make targets
