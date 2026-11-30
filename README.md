@@ -21,12 +21,17 @@ package in the catalogue, and a test team. The Graph-only operations need only t
    `TeamsAppInstallation.ReadWriteForTeam.All` and `TeamsAppInstallation.ReadWriteForUser.All`. These are
    the roles the lab granted; Graph names any missing role in a 403, so add roles from that message. The chat
    operations need the `Chat.*` roles, which the lab also granted.
-   The 4.1.0 operations need these application roles on top of that list: `Presence.Read.All` (get_user_presence),
-   `ChannelSettings.ReadWrite.All` (archive_channel), `Channel.Delete.Group` or `Channel.Delete.All` (delete_channel),
-   `ChannelMember.ReadWrite.Group` or `ChannelMember.ReadWrite.All` (add_channel_member; the lab has the second),
-   `ChannelMember.Read.Group` or `ChannelMember.Read.All` (list_channel_members), `ChatMember.Read.All`
-   (list_chat_members), and `Chat.Create` (create_chat). The lab's grants for these were not checked when 4.1.0 was
-   written, so treat each one as to-verify: a missing role shows as a 403 that names it. The connector does not change
+   The 4.1.0 operations need these application roles on top of that list. The lab app has them with admin
+   consent: `ChatMember.Read.All`, `ChatMember.ReadWrite.All` (chat membership, listing), `Presence.Read.All`
+   (get_user_presence), `ChannelSettings.ReadWrite.All` (archive_channel), `Channel.Delete.All` (delete_channel),
+   `TeamsAppInstallation.ReadWriteForChat.All`, and `Chat.Create`, `Chat.ReadWrite.All` and `ChannelMember.ReadWrite.All`
+   (the last one covers channel member listing as well as adding). Graph names a missing role in a 403. The
+   connector does not change the app registration.
+   The post-as-user steps (chat with a first message, channel cards, card edits) need a second configuration on
+   "On behalf of User - Delegate Permission" with a signed-in refresh token. The lab app has delegated
+   `ChatMessage.Send`, `ChannelMessage.Send`, `Chat.ReadWrite`, `ChannelMessage.ReadWrite` and `offline_access`
+   with admin consent. `tools/create_delegated_config.py` creates that configuration with a local sign-in listener.
+   The first operation on a delegated configuration redeems its authorization code, because the code expires.
    the app registration.
 4. Bot identity: a second app registration, also single tenant, with its own client secret. Keep it separate
    from the connector app. The connector gets its Graph token from the tenant endpoint, and the bot gets its

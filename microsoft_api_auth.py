@@ -75,9 +75,23 @@ class MicrosoftAuth:
             logger.error("{0}".format(err))
             raise ConnectorError("{0}".format(err))
 
+    def _store_tokens(self, connector_config, connector_info, token_resp):
+        connector_config['accessToken'] = token_resp.get('accessToken')
+        connector_config['expiresOn'] = token_resp.get('expiresOn')
+        connector_config['refresh_token'] = token_resp.get('refresh_token')
+        update_connnector_config(connector_info['connector_name'], connector_info['connector_version'],
+                                 connector_config, connector_config.get('config_id'))
+
     def validate_token(self, connector_config, connector_info):
         ts_now = time()
         if not connector_config.get('accessToken'):
+            # A delegated configuration has an authorization code but no token until its first redemption.
+            # check() redeems it at configuration check; an operation that runs first redeems it here, because
+            # the code expires. Application-only configurations have no code and stay refused.
+            if self.auth_type == AUTH_BEHALF_OF_USER and connector_config.get('code'):
+                token_resp = self.generate_token(False)  # False: authorization_code grant
+                self._store_tokens(connector_config, connector_info, token_resp)
+                return "Bearer {0}".format(connector_config.get('accessToken'))
             logger.error('Error occurred while connecting server: Unauthorized')
             raise ConnectorError('Error occurred while connecting server: Unauthorized')
         expires = connector_config['expiresOn']

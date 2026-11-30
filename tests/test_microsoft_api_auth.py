@@ -215,6 +215,29 @@ def test_validate_refuses_a_config_with_no_token(writes):
     assert "Unauthorized" in str(err.value)
 
 
+def test_validate_redeems_the_code_of_a_delegated_config_with_no_token(monkeypatch, writes):
+    # A delegated configuration has an authorization code and no token until its first redemption. An
+    # operation that runs first must redeem the code (it expires), store the tokens and carry on.
+    endpoint = _endpoint(monkeypatch, Resp(200, {"access_token": "first-token", "refresh_token": "rt-1",
+                                                 "expires_in": 3600}))
+    config = _delegate_config()
+    assert MicrosoftAuth(config).validate_token(config, INFO) == "Bearer first-token"
+    assert endpoint.calls[0]["data"]["grant_type"] == "authorization_code"
+    assert endpoint.calls[0]["data"]["code"] == "auth-code-123"
+    assert config["accessToken"] == "first-token" and config["refresh_token"] == "rt-1"
+    assert config["expiresOn"] > time.time()
+    saved_config, config_id = writes[0]
+    assert saved_config["accessToken"] == "first-token" and config_id == "cfg-1"
+
+
+def test_validate_refuses_a_delegated_config_with_no_code_and_no_token(writes):
+    config = _delegate_config(code="")
+    with pytest.raises(ConnectorError) as err:
+        MicrosoftAuth(config).validate_token(config, INFO)
+    assert "Unauthorized" in str(err.value)
+    assert writes == []
+
+
 def test_validate_returns_the_cached_bearer_while_valid(monkeypatch, writes):
     def must_not_call(*a, **k):
         raise AssertionError("a valid token must not be refreshed")
