@@ -1,3 +1,11 @@
+#### Version 4.1.0 (chat, message, channel membership and presence)
+- New operations (12): create_chat (group or oneOnOne, members by UPN or ID, optional first message), add_chat_member, list_chat_members, list_chats, update_message and delete_message (chat or channel; delete is a soft delete), pin_message (chat), add_channel_member, list_channel_members, archive_channel, delete_channel, get_user_presence.
+- Application permission limits (checked against the Microsoft Graph v1.0 reference): update_message and delete_message (soft delete) have no application permission, so they need a delegated connection. create_chat works with application permission but cannot post its first message (chat messages are migration-only for applications). Channel posts (send_message and the playbook cards) were already refused with application permission. pin_message's application permission was not verified; the live run decides it.
+- create_meeting already creates an online meeting with POST /users/{id}/onlineMeetings and returns joinWebUrl, so no separate create_online_meeting operation was added.
+- Five sample playbooks: Open Teams Chat for Alert, Incident War Room, Update War Room Card, Close War Room, Page On-Call. Bundled as playbooks/playbooks.json and pinned to this connector's version with the default configuration.
+- The sample collection is named "Sample - Microsoft Teams v2 - 4.1.0" (it was "Teams Forms Lab").
+- tools/build_playbooks.py builds playbooks.json from playbooks/playbooks.yaml; tests/test_playbook_pins.py checks the bundle offline.
+
 #### Version 4.0.4 (fixes found by the offline suite)
 - Bot listener: `/api/messages` answers 401 for a rejected bot token, 404 for an unconfigured bot and 400 for a malformed activity (all three returned 500).
 - Bot listener: `/api/sendCard` answers 400 for an empty payload and 500 when the Bot Framework send fails (it answered 200 with no card sent).

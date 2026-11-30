@@ -11,6 +11,7 @@ VENV ?= .venv
 PY ?= python3
 PYTHON := $(VENV)/bin/python
 PYFSR ?= pyfsr
+FSRPB ?= fsrpb
 # Offline gate: the suite runs the bot listener, the Bot Framework path and the Graph client against
 # fakes (tests/fakes.py, tests/listener_loader.py), so the gate is the full 80% used by the other connectors.
 COV_MIN ?= 80
@@ -22,7 +23,7 @@ TEAMS_PROTECTED_PREFIXES ?=
 
 ENVRUN := $(if $(LIVE_ENV),envrun $(LIVE_ENV) --,)
 
-.PHONY: setup test seed live live-lifecycle live-branches
+.PHONY: setup test seed live live-lifecycle live-branches playbooks
 
 setup: $(VENV)/.installed
 
@@ -43,6 +44,10 @@ seed: setup
 live: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	$(ENVRUN) env $(PYTHON) -m pyfsr.connector_live --instance $(INSTANCE)
+
+# Rebuild the bundled sample playbooks (playbooks/playbooks.json) from the YAML with the fsrpb CLI.
+playbooks: setup
+	$(PYTHON) tools/build_playbooks.py --fsrpb $(FSRPB)
 
 # Per-run create and delete lifecycle (users, groups, clone, meetings); see tools/live_sweep.py.
 SWEEP_SCRATCH ?= $(HOME)/fsr-live-scratch/microsoft-teams

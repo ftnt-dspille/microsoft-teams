@@ -1,7 +1,7 @@
 # Microsoft Teams v2 - FortiSOAR connector
 
 Microsoft Teams teams, channels, chats and messages through Microsoft Graph, plus bot-based manual input
-(approval and question cards) through the Bot Framework. Version 4.0.4.
+(approval and question cards) through the Bot Framework. Version 4.1.0.
 
 ## Setting up a test environment
 
@@ -21,6 +21,13 @@ package in the catalogue, and a test team. The Graph-only operations need only t
    `TeamsAppInstallation.ReadWriteForTeam.All` and `TeamsAppInstallation.ReadWriteForUser.All`. These are
    the roles the lab granted; Graph names any missing role in a 403, so add roles from that message. The chat
    operations need the `Chat.*` roles, which the lab also granted.
+   The 4.1.0 operations need these application roles on top of that list: `Presence.Read.All` (get_user_presence),
+   `ChannelSettings.ReadWrite.All` (archive_channel), `Channel.Delete.Group` or `Channel.Delete.All` (delete_channel),
+   `ChannelMember.ReadWrite.Group` or `ChannelMember.ReadWrite.All` (add_channel_member; the lab has the second),
+   `ChannelMember.Read.Group` or `ChannelMember.Read.All` (list_channel_members), `ChatMember.Read.All`
+   (list_chat_members), and `Chat.Create` (create_chat). The lab's grants for these were not checked when 4.1.0 was
+   written, so treat each one as to-verify: a missing role shows as a 403 that names it. The connector does not change
+   the app registration.
 4. Bot identity: a second app registration, also single tenant, with its own client secret. Keep it separate
    from the connector app. The connector gets its Graph token from the tenant endpoint, and the bot gets its
    token from its own app id and secret.
@@ -72,6 +79,57 @@ package in the catalogue, and a test team. The Graph-only operations need only t
     recorded as run. Version 4.0.4 has no live run record for the Forms approval playbooks. The bot listener ships
     a compiled module (`listener/auth_util.so`), which the shared catalogue refuses.
 
+17. Known limits for 4.1.0. Chat and channel message edits, soft deletes and the chat pin need a delegated
+    connection; the playbook card steps fail with the application token until one is configured. Graph v1.0 has no
+    channel pin. The update playbook edits a card only when the war room record (written by Incident War Room) can be
+    found; otherwise it does nothing.
+
+## Operations added in 4.1.0 and their permission limits
+
+Graph's application permissions decide what each operation can do with the app's own token. Checked against the
+Microsoft Graph v1.0 reference when 4.1.0 was written:
+
+| Operation | Graph call | Application permission |
+|---|---|---|
+| create_chat | POST /chats | `Chat.Create` (group or oneOnOne). The first message is a chat message post, which is not available to applications. |
+| add_chat_member | POST /chats/{id}/members | not verified for application permission; the live run decides it |
+| list_chat_members | GET /chats/{id}/members | `ChatMember.Read.All` (and wider `Chat.*` roles) |
+| list_chats | GET /users/{id}/chats (application needs a user) | `Chat.ReadBasic.All` (and wider) |
+| update_message | PATCH /chats or /teams/.../messages/{id} | none (delegated only) |
+| delete_message | POST .../messages/{id}/softDelete | none (delegated only). Use this to remove a malicious message with delegated permission. |
+| pin_message | POST /chats/{id}/pinnedMessages | not verified; Graph v1.0 documents pins for chats only, not channels |
+| add_channel_member | POST /teams/{id}/channels/{id}/members | `ChannelMember.ReadWrite.Group` (least) or `.All`; private and shared channels only |
+| list_channel_members | GET /teams/{id}/channels/{id}/members | `ChannelMember.Read.Group` or `.All` |
+| archive_channel | POST /teams/{id}/channels/{id}/archive (202, async) | `ChannelSettings.ReadWrite.All` |
+| delete_channel | DELETE /teams/{id}/channels/{id} | `Channel.Delete.Group` (resource-specific consent) or `.All` |
+| get_user_presence | GET /users/{id}/presence | `Presence.Read.All` |
+
+Channel messages (send_message and the playbook cards) were already refused with an application token. Graph's
+application access for online meetings (create_meeting) also needs a tenant application access policy for the app
+to create meetings on behalf of a user.
+
+There is no separate "create online meeting" operation: `create_meeting` already does POST
+/users/{id}/onlineMeetings and returns the join URL.
+
+## Sample playbooks (4.1.0)
+
+`playbooks/playbooks.yaml` is the source and `playbooks/playbooks.json` is the bundled build output, both
+for the collection "Sample - Microsoft Teams v2 - 4.1.0". The five chat and war room playbooks are:
+
+- Open Teams Chat for Alert: alert trigger with an extra-emails input and a soar base URL. The members are the
+  assigned analyst plus the extra emails; a member that cannot be resolved goes to a member-not-found comment.
+- Incident War Room: private channel in the configured SOC team (team ID input), responders added, incident card
+  posted, war room record created. For P1 (the Critical severity value) it also creates an online meeting and posts the
+  join link. Graph cannot pin a channel message in v1.0, so the card is posted but not pinned.
+- Update War Room Card: alert status change edits the card in place. The card's IDs come from the war room record
+  (warrooms.collaboration, written by Incident War Room).
+- Close War Room: posts the closing summary and archives the channel (channel and team IDs are inputs).
+- Page On-Call: checks the on-call analyst's presence. Available or busy opens a one-on-one chat with the on-call
+  analyst; otherwise a one-on-one chat with the backup.
+
+The playbooks call the connector with the default configuration (config ""). The live spec names the box
+configuration itself.
+
 ## Make targets
 
 - `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No tenant or box call: the Graph
@@ -79,6 +137,9 @@ package in the catalogue, and a test team. The Graph-only operations need only t
 - `make seed INSTANCE=<alias> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix> TEAMS_PROTECTED_PREFIXES=<prefixes>`
   (with `LIVE_ENV=<envrun file>` for the app credentials): ensures one persistent scratch team and channel and
   resolves the two lab users into `scratch/seed.json` (gitignored). It refuses a protected prefix.
+- `make playbooks`: rebuilds `playbooks/playbooks.json` from `playbooks/playbooks.yaml` with the fsrpb CLI
+  (`tools/build_playbooks.py`). The YAML is the source; the JSON is the bundled build output and is pinned to
+  this connector's version with the default configuration.
 - `make live INSTANCE=<alias> LIVE_ENV=<envrun file>`: runs `live.yaml` through `python -m pyfsr.connector_live`
   (operations on the seeded team and users, expected refusals, and the 14 Forms playbook branches).
 - `make live-lifecycle INSTANCE=<alias> LIVE_ENV=<envrun file> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix>`:
