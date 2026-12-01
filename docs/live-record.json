@@ -1,60 +1,60 @@
 {
   "connector": "microsoft-teams-v2",
-  "version": "4.0.3",
-  "ops_total": 39,
+  "version": "4.1.0",
+  "ops_total": 51,
   "ops": [
     {
       "op": "list_users",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:1"
     },
     {
       "op": "get_users",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:2"
     },
     {
       "op": "list_user_options",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:3"
     },
     {
       "op": "list_group_options",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:4"
     },
     {
       "op": "list_team_options",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:5"
     },
     {
       "op": "list_channel_options",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "dropdown",
       "ref": "op:6"
     },
     {
       "op": "list_user_joined_teams",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:7"
     },
     {
       "op": "get_groups",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:8",
@@ -62,7 +62,7 @@
     },
     {
       "op": "get_groups",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:9",
@@ -70,21 +70,21 @@
     },
     {
       "op": "get_team",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:10"
     },
     {
       "op": "update_team",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "scratch team only",
       "ref": "op:11"
     },
     {
       "op": "get_channel",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:12",
@@ -92,7 +92,7 @@
     },
     {
       "op": "get_channel",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:13",
@@ -100,120 +100,140 @@
     },
     {
       "op": "get_channel_messages",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:14"
     },
     {
       "op": "get_users_all_messages",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:15"
     },
     {
       "op": "send_message",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
-      "note": "401, channel post is application-only refused",
-      "ref": "op:16"
+      "note": "403 missing role: channel posts are not available to the application token",
+      "ref": "op:16",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Missing role permissions on the request. API requires one of '<host>, <host>, <host>'. Roles on the request '<host>, <host>, <host>, <host>, <host>, <host>,..."
     },
     {
       "op": "reply_messages",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
-      "note": "unknown message id; 401 application-only",
-      "ref": "op:17"
+      "note": "unknown message id; the application token is refused first (403 missing role)",
+      "ref": "op:17",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Missing role permissions on the request. API requires one of '<host>, <host>, <host>'. Roles on the request '<host>, <host>, <host>, <host>, <host>, <host>,..."
     },
     {
       "op": "get_replies_to_channel_message",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "unknown message id",
-      "ref": "op:18"
+      "ref": "op:18",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: UnknownError] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "get_channel_messages",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "unknown message id",
       "ref": "op:19",
-      "id": "get_channel_message_unknown"
+      "id": "get_channel_message_unknown",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: UnknownError] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "messages_mention",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
-      "note": "401, application-only refused",
-      "ref": "op:20"
+      "note": "403 missing role: application-only refused",
+      "ref": "op:20",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Missing role permissions on the request. API requires one of '<host>, <host>, <host>'. Roles on the request '<host>, <host>, <host>, <host>, <host>, <host>,..."
     },
     {
       "op": "send_chat",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
-      "note": "401, application-only refused",
-      "ref": "op:21"
+      "note": "the application token cannot initiate the chat",
+      "ref": "op:21",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Failed to initiate a chat with a user Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "create_meeting",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
-      "note": "403, no application access policy for the user",
-      "ref": "op:22"
+      "note": "403 insufficient permissions: no application access policy for the user",
+      "ref": "op:22",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Insufficient permissions] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "get_meeting",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "unknown meeting id (create refused)",
-      "ref": "op:23"
+      "ref": "op:23",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Insufficient permissions] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "update_meeting",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "unknown meeting id (create refused)",
-      "ref": "op:24"
+      "ref": "op:24",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Insufficient permissions] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "delete_meeting",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "unknown meeting id (create refused)",
-      "ref": "op:25"
+      "ref": "op:25",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Insufficient permissions] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "archive_team",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "scratch team; restored below",
       "ref": "op:26"
     },
     {
       "op": "unarchive_team",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "retries while the archive is applied",
       "ref": "op:27"
     },
     {
       "op": "get_group_owner",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:28"
     },
     {
       "op": "add_owner",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:29"
     },
     {
       "op": "get_group_owner",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "owner adds apply asynchronously",
       "ref": "op:30",
@@ -221,21 +241,21 @@
     },
     {
       "op": "remove_group_owner",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:31"
     },
     {
       "op": "add_member",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:32"
     },
     {
       "op": "get_group_member",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": "Graph lag before the member shows",
       "ref": "op:33",
@@ -243,7 +263,7 @@
     },
     {
       "op": "get_group_member",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:34",
@@ -251,14 +271,14 @@
     },
     {
       "op": "remove_group_member",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:35"
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "ok",
       "note": null,
       "ref": "op:36",
@@ -266,85 +286,214 @@
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "bad filter is an expected refusal",
       "ref": "op:37",
-      "id": "execute_api_request_bad_filter"
+      "id": "execute_api_request_bad_filter",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: Invalid filter clause: Expression expected at position 8 in 'bogus eq'.] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "unknown team",
       "ref": "op:38",
-      "id": "execute_api_request_unknown_team"
+      "id": "execute_api_request_unknown_team",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [404:Not Found Details: No team found with Group Id <uuid>] Connector :: microsoft-teams-v2V4.1.0"
     },
     {
       "op": "execute_api_request",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "expected-error",
       "note": "wrong method on a collection",
       "ref": "op:39",
-      "id": "execute_api_request_wrong_method"
+      "id": "execute_api_request_wrong_method",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: Empty Payload. JSON content expected.] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "list_chats",
+      "version": "4.1.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:40"
+    },
+    {
+      "op": "create_chat",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "the application token is refused on the create (403 missing role), so no scratch chat accumulates",
+      "ref": "op:41",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Missing role permissions on the request. API requires one of '<host>, <host>'. Roles on the request '<host>, <host>, <host>, <host>, <host>, <host>, <host>,..."
+    },
+    {
+      "op": "list_chat_members",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "unknown chat id",
+      "ref": "op:42",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [404:Not Found Details: NotFound] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "add_chat_member",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "the member payload is rejected before the chat id is checked",
+      "ref": "op:43",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: Each chat member must have at least one role specified. Supported roles are 'owner' and 'guest'.] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "update_message",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "delegated only; application token refused",
+      "ref": "op:44",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Missing role permissions on the request. API requires one of '<host>, <host>'. Roles on the request '<host>, <host>, <host>, <host>, <host>, <host>, <host>,..."
+    },
+    {
+      "op": "delete_message",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "delegated only; unknown message id",
+      "ref": "op:45",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [412:Precondition Failed Details: Requested API is not supported in application-only context] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "pin_message",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "the application token is refused (403 missing role) before the chat id matters",
+      "ref": "op:46",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [403:Forbidden Details: Missing role permissions on the request. API requires one of '<host>'. Roles on the request '<host>, <host>, <host>, <host>, <host>, <host>, <host>, <host>,..."
+    },
+    {
+      "op": "list_channel_members",
+      "version": "4.1.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:47"
+    },
+    {
+      "op": "add_channel_member",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "standard channel: Graph supports member adds on private and shared channels only",
+      "ref": "op:48",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [410:Gone Details: This path is not supported for private channel member addition.] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "archive_channel",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "unknown channel id; the scratch channel is never archived by the live run",
+      "ref": "op:49",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: channelId is not valid.] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "delete_channel",
+      "version": "4.1.0",
+      "status": "expected-error",
+      "note": "unknown channel id; the scratch channel is never deleted by the live run",
+      "ref": "op:50",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Response [400:Bad Request Details: channelId is not valid.] Connector :: microsoft-teams-v2V4.1.0"
+    },
+    {
+      "op": "get_user_presence",
+      "version": "4.1.0",
+      "status": "ok",
+      "note": "needs Presence.Read.All on the lab app",
+      "ref": "op:51"
     }
   ],
   "branches": [
     {
       "branch": "ask-text",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:1"
+      "ref": "run:1",
+      "answered": [
+        "Branch text question"
+      ]
     },
     {
       "branch": "ask-textarea",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:2"
+      "ref": "run:2",
+      "answered": [
+        "Branch textarea question"
+      ]
     },
     {
       "branch": "ask-integer",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:3"
+      "ref": "run:3",
+      "answered": [
+        "Branch integer question"
+      ]
     },
     {
       "branch": "ask-email",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:4"
+      "ref": "run:4",
+      "answered": [
+        "Branch email question"
+      ]
     },
     {
       "branch": "ask-url",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:5"
+      "ref": "run:5",
+      "answered": [
+        "Branch url question"
+      ]
     },
     {
       "branch": "ask-checkbox",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:6"
+      "ref": "run:6",
+      "answered": [
+        "Branch checkbox question"
+      ]
     },
     {
       "branch": "ask-datetime",
-      "version": "4.0.3",
+      "version": "4.1.0",
       "status": "finished",
       "expected_outcome": null,
       "result": "live",
-      "ref": "run:7"
+      "ref": "run:7",
+      "answered": [
+        "Branch datetime question"
+      ]
     }
   ],
   "not_live_testable": [

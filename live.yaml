@@ -57,45 +57,55 @@ ops:
   - op: send_message
     params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_type: "Text", message: "scratch sweep"}
     expect: error
-    note: "401, channel post is application-only refused"
+    expect_error: {status: 400, contains: "Missing role permissions on the request"}
+    note: "403 missing role: channel posts are not available to the application token"
   - op: reply_messages
     params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "00000000-0000-0000-0000-000000000000", message: "scratch reply"}
     expect: error
-    note: "unknown message id; 401 application-only"
+    expect_error: {status: 400, contains: "Missing role permissions on the request"}
+    note: "unknown message id; the application token is refused first (403 missing role)"
   - op: get_replies_to_channel_message
     params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "00000000-0000-0000-0000-000000000000", limit: 10}
     expect: error
+    expect_error: {status: 400, contains: "UnknownError"}
     note: "unknown message id"
   - op: get_channel_messages
     id: get_channel_message_unknown
     params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "00000000-0000-0000-0000-000000000000"}
     expect: error
+    expect_error: {status: 400, contains: "UnknownError"}
     note: "unknown message id"
   - op: messages_mention
     params: {group_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message: "scratch mention", user_id: "${seed:owner_id}", displayName: "Scratch owner"}
     expect: error
-    note: "401, application-only refused"
+    expect_error: {status: 400, contains: "Missing role permissions on the request"}
+    note: "403 missing role: application-only refused"
   - op: send_chat
     params: {sender_user_email: "${seed:owner_upn}", receiver_user_email: "${seed:member_upn}", message_type: "Text", message: "scratch chat"}
     expect: error
-    note: "401, application-only refused"
+    expect_error: {status: 400, contains: "Failed to initiate a chat with a user"}
+    note: "the application token cannot initiate the chat"
 
   # Meetings need an application access policy; create is refused, so the others run on an unknown id.
   - op: create_meeting
     params: {subject: "FSR live scratch", user_id: "${seed:owner_id}", startDateTime: "2031-01-01T10:00:00Z", endDateTime: "2031-01-01T10:30:00Z"}
     expect: error
-    note: "403, no application access policy for the user"
+    expect_error: {status: 400, contains: "Insufficient permissions"}
+    note: "403 insufficient permissions: no application access policy for the user"
   - op: get_meeting
     params: {meeting_id: "00000000-0000-0000-0000-000000000000", user_id: "${seed:owner_id}"}
     expect: error
+    expect_error: {status: 400, contains: "Insufficient permissions"}
     note: "unknown meeting id (create refused)"
   - op: update_meeting
     params: {meeting_id: "00000000-0000-0000-0000-000000000000", user_id: "${seed:owner_id}", subject: "scratch"}
     expect: error
+    expect_error: {status: 400, contains: "Insufficient permissions"}
     note: "unknown meeting id (create refused)"
   - op: delete_meeting
     params: {meeting_id: "00000000-0000-0000-0000-000000000000", user_id: "${seed:owner_id}"}
     expect: error
+    expect_error: {status: 400, contains: "Insufficient permissions"}
     note: "unknown meeting id (create refused)"
 
   # Archive is applied asynchronously; unarchive right after fails with 400 until it lands.
@@ -144,16 +154,19 @@ ops:
     id: execute_api_request_bad_filter
     params: {method: GET, endpoint: /users, query: {"$filter": "bogus eq"}}
     expect: error
+    expect_error: {status: 400, contains: "Invalid filter clause"}
     note: "bad filter is an expected refusal"
   - op: execute_api_request
     id: execute_api_request_unknown_team
     params: {method: GET, endpoint: "/teams/00000000-0000-0000-0000-000000000000"}
     expect: error
+    expect_error: {status: 400, contains: "No team found with Group Id"}
     note: "unknown team"
   - op: execute_api_request
     id: execute_api_request_wrong_method
     params: {method: POST, endpoint: /organization}
     expect: error
+    expect_error: {status: 400, contains: "Empty Payload"}
     note: "wrong method on a collection"
 
   # 4.1.0 chat, message, channel membership and presence ops. The seed has no persistent chat, so every op
@@ -163,41 +176,50 @@ ops:
     params: {user_id: "${seed:owner_id}"}
   - op: create_chat
     params: {chat_type: oneOnOne, members: "${seed:owner_upn},${seed:member_upn}", first_message: "FSR live scratch chat"}
-    note: "creates a scratch one-on-one chat each run (no delete op); the first message needs a delegated token"
+    note: "the application token is refused on the create (403 missing role), so no scratch chat accumulates"
     expect: error
+    expect_error: {status: 400, contains: "Missing role permissions on the request"}
   - op: list_chat_members
     params: {chat_id: "19:00000000000000000000000000000000@thread.v2"}
     expect: error
+    expect_error: {status: 400, contains: "NotFound"}
     note: "unknown chat id"
   - op: add_chat_member
     params: {chat_id: "19:00000000000000000000000000000000@thread.v2", member: "${seed:member_upn}"}
     expect: error
-    note: "unknown chat id"
+    expect_error: {status: 400, contains: "Each chat member must have at least one role specified"}
+    note: "the member payload is rejected before the chat id is checked"
   - op: update_message
     params: {scope: chat, chat_id: "19:00000000000000000000000000000000@thread.v2", user_id: "${seed:owner_id}", message_id: "1700000000000", message: "scratch edit"}
     expect: error
+    expect_error: {status: 400, contains: "Missing role permissions on the request"}
     note: "delegated only; application token refused"
   - op: delete_message
     params: {scope: channel, team_id: "${seed:team_id}", channel_id: "${seed:channel_id}", message_id: "1700000000000"}
     expect: error
+    expect_error: {status: 400, contains: "not supported in application-only context"}
     note: "delegated only; unknown message id"
   - op: pin_message
     params: {chat_id: "19:00000000000000000000000000000000@thread.v2", message_id: "1700000000000"}
     expect: error
-    note: "unknown chat id"
+    expect_error: {status: 400, contains: "Missing role permissions on the request"}
+    note: "the application token is refused (403 missing role) before the chat id matters"
   - op: list_channel_members
     params: {team_id: "${seed:team_id}", channel_id: "${seed:channel_id}"}
   - op: add_channel_member
     params: {team_id: "${seed:team_id}", channel_id: "${seed:channel_id}", member: "${seed:member_upn}"}
     expect: error
-    note: "standard channel: Graph adds members to private and shared channels only"
+    expect_error: {status: 400, contains: "not supported for private channel member addition"}
+    note: "standard channel: Graph supports member adds on private and shared channels only"
   - op: archive_channel
     params: {team_id: "${seed:team_id}", channel_id: "00000000-0000-0000-0000-000000000000"}
     expect: error
+    expect_error: {status: 400, contains: "channelId is not valid"}
     note: "unknown channel id; the scratch channel is never archived by the live run"
   - op: delete_channel
     params: {team_id: "${seed:team_id}", channel_id: "00000000-0000-0000-0000-000000000000"}
     expect: error
+    expect_error: {status: 400, contains: "channelId is not valid"}
     note: "unknown channel id; the scratch channel is never deleted by the live run"
   - op: get_user_presence
     params: {user_id: "${seed:owner_upn}"}
