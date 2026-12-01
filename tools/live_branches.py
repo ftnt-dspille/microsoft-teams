@@ -24,9 +24,9 @@ import warnings
 warnings.filterwarnings("ignore")
 
 CONNECTOR = "microsoft-teams-v2"
-VERSION = "4.0.4"
 CONFIG = "M365 Lab"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+VERSION = json.loads((ROOT / "info.json").read_text())["version"]
 SEED = ROOT / "scratch" / "seed.json"
 COLLECTION = "Sample - Microsoft Teams v2 - 4.1.0"
 SOC = "SOC Containment and Handoff"
