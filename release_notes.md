@@ -1,3 +1,6 @@
+#### Unreleased (tooling)
+- tools/build_app_package.py takes `--icon` (a 192x192 colour PNG shipped as the package's colour icon instead of the generated placeholder - the connector's images/small.png upscaled) and `--version` (manifest version for a re-upload). The lab's org-catalog app was re-uploaded as 1.0.1 with the FortiSOAR icon; 1.0.0 had shipped the generated placeholder, which is why the store showed no FortiSOAR mark.
+
 #### Version 4.1.0 (chat, message, channel membership and presence)
 - New operations (12): create_chat (group or oneOnOne, members by UPN or ID, optional first message), add_chat_member, list_chat_members, list_chats, update_message and delete_message (chat or channel; delete is a soft delete), pin_message (chat), add_channel_member, list_channel_members, archive_channel, delete_channel, get_user_presence.
 - Application permission limits (checked against the Microsoft Graph v1.0 reference): update_message and delete_message (soft delete) have no application permission, so they need a delegated connection. create_chat works with application permission but cannot post its first message (chat messages are migration-only for applications). Channel posts (send_message and the playbook cards) were already refused with application permission. pin_message's application permission was not verified; the live run decides it.

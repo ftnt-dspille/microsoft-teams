@@ -138,3 +138,28 @@ def test_rebuild_replaces_the_bot_id_without_mutating_the_template(tmp_path, mon
     assert pkg.MANIFEST == before
     assert pkg.MANIFEST["bots"][0]["botId"] is None
     assert "id" not in pkg.MANIFEST
+
+
+def test_icon_flag_ships_the_given_colour_icon_instead_of_the_placeholder(tmp_path, monkeypatch):
+    icon = tmp_path / "logo.png"
+    pkg.write_png(icon, 192, 192, lambda x, y: (250, 5, 5, 255))
+    out = tmp_path / "pkg"
+    assert _run(monkeypatch, "--bot-id", BOT, "--out", str(out), "--icon", str(icon)) == 0
+    with zipfile.ZipFile(out / "fortisoar-lab-bot.zip") as zf:
+        assert zf.read("icon-color.png") == icon.read_bytes()
+
+
+def test_icon_flag_rejects_an_icon_of_the_wrong_size(tmp_path, monkeypatch):
+    icon = tmp_path / "tiny.png"
+    pkg.write_png(icon, 80, 80, lambda x, y: (0, 0, 0, 255))
+    with pytest.raises(SystemExit, match="192x192"):
+        _run(monkeypatch, "--bot-id", BOT, "--out", str(tmp_path / "pkg"), "--icon", str(icon))
+    assert not (tmp_path / "pkg" / "fortisoar-lab-bot.zip").exists()
+
+
+def test_version_flag_lands_in_the_manifest(tmp_path, monkeypatch):
+    out = tmp_path / "pkg"
+    _run(monkeypatch, "--bot-id", BOT, "--out", str(out), "--version", "1.0.1")
+    manifest = json.loads(zipfile.ZipFile(out / "fortisoar-lab-bot.zip").read("manifest.json"))
+    assert manifest["version"] == "1.0.1"
+    assert manifest["id"] == BOT

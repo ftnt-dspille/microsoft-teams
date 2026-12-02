@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Teams app package (manifest.json, two placeholder icons, one zip) for the bot.
+"""Build the Teams app package (manifest.json, two icons, one zip) for the bot.
 
 The bot's Entra application (client) ID becomes the Teams app id and the bot id. It is
 read from --bot-id or M365_BOT_CLIENT_ID; nothing is hard-coded. Write the output to a
@@ -8,14 +8,19 @@ directory outside the repository (for example a scratch folder that is git-ignor
 Manifest 1.25: the single readiness flag `supportsChannelFeatures: tier1` replaces
 supportedChannelTypes, which the upload now rejects. Bot scopes are personal, team and
 groupChat. The icons are generated placeholders: fine for an organisation-catalogue
-upload, replace them before any real publish.
+upload, replace them before any real publish. Pass --icon with a 192x192 colour PNG
+(the connector's images/small.png upscaled) to ship the real logo; --version sets the
+manifest version for a re-upload.
 
 Usage:
   M365_BOT_CLIENT_ID=<bot-client-id> python3 tools/build_app_package.py --out /path/outside/repo
+  M365_BOT_CLIENT_ID=<bot-client-id> python3 tools/build_app_package.py --out /path/outside/repo \
+      --icon /path/icon-color-192.png --version 1.0.1
 """
 import argparse
 import json
 import os
+import shutil
 import struct
 import sys
 import zipfile
@@ -69,20 +74,39 @@ def write_png(path: Path, width: int, height: int, pixel_fn) -> None:
                      + chunk(b"IDAT", zlib.compress(bytes(raw))) + chunk(b"IEND", b""))
 
 
+def png_size(path: Path) -> tuple[int, int]:
+    """The image's (width, height) from its IHDR chunk - the header only, no pixel decoding."""
+    header = path.read_bytes()[:33]
+    if header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+        sys.exit(f"{path}: not a PNG")
+    return struct.unpack(">II", header[16:24])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--bot-id", default=os.environ.get("M365_BOT_CLIENT_ID", ""))
     parser.add_argument("--out", required=True, help="output directory, outside the repository")
+    parser.add_argument("--icon", default="",
+                        help="colour icon PNG to ship instead of the generated placeholder; must be 192x192")
+    parser.add_argument("--version", default=MANIFEST["version"], help="manifest version of the package")
     args = parser.parse_args()
     if not args.bot_id:
         sys.exit("pass --bot-id or set M365_BOT_CLIENT_ID")
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    manifest = dict(MANIFEST, id=args.bot_id, bots=[dict(MANIFEST["bots"][0], botId=args.bot_id)])
+    manifest = dict(MANIFEST, id=args.bot_id, version=args.version,
+                    bots=[dict(MANIFEST["bots"][0], botId=args.bot_id)])
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    write_png(out / "icon-color.png", 192, 192,
-              lambda x, y: (35, 60, 110, 255) if (16 <= x < 176 and 16 <= y < 176) else (21, 38, 70, 255))
+    if args.icon:
+        icon = Path(args.icon)
+        width, height = png_size(icon)
+        if (width, height) != (192, 192):
+            sys.exit(f"{icon}: Teams needs a 192x192 colour icon (this one is {width}x{height})")
+        shutil.copyfile(icon, out / "icon-color.png")
+    else:
+        write_png(out / "icon-color.png", 192, 192,
+                  lambda x, y: (35, 60, 110, 255) if (16 <= x < 176 and 16 <= y < 176) else (21, 38, 70, 255))
     write_png(out / "icon-outline.png", 32, 32,
               lambda x, y: (255, 255, 255, 255) if (x < 2 or x >= 30 or y < 2 or y >= 30) else (0, 0, 0, 0))
 
