@@ -75,7 +75,7 @@ def _run(client, name_for_log, uuid, env, answers, out, timeout: float = 420):
     """
     row = {"branch": name_for_log, "pk": None, "status": "fail", "steps": [], "failure": None}
     try:
-        newest = client.manual_input.list(typed=True, ordering="-id", limit=1)
+        newest = client.manual_input.list(ordering="-id", limit=1)
         baseline = max((int(r.id) for r in newest), default=0)
         trig = client.playbooks.trigger(uuid, env=env)
         task_id = trig.task_id
@@ -84,7 +84,7 @@ def _run(client, name_for_log, uuid, env, answers, out, timeout: float = 420):
         status = None
         t0 = time.time()
         while time.time() - t0 < timeout:
-            for item in client.manual_input.list(typed=True, ordering="-id", limit=100):
+            for item in client.manual_input.list(ordering="-id", limit=100):
                 if int(item.id) <= baseline or item.id in handled:
                     continue
                 title = _prompt_title(item)
