@@ -5,7 +5,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Teams v2 - 4.1.0",
+      "name": "Sample - Microsoft Teams v2 - 4.1.1",
       "description": "Teams SOC and NOC question flows for the standalone listener. Each manual input is\ndelivered to Teams as an Adaptive Card by the listener sender and answered by a click\n(Bot Framework) or resumed directly through the FortiSOAR manual-input API.\n",
       "visible": true,
       "image": null,
@@ -913,7 +913,11 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "incident_ref"
+                    "name": "incident_ref",
+                    "formType": "text",
+                    "label": "Incident Ref",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "SOC: Containment and Handoff",
@@ -1330,7 +1334,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "1030",
@@ -1391,7 +1395,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "1290",
@@ -1765,7 +1769,11 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "change_ref"
+                    "name": "change_ref",
+                    "formType": "text",
+                    "label": "Change Ref",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "NOC: Change and Outage",
@@ -2118,7 +2126,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Notify_Team_Name.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "1160",
@@ -2179,7 +2187,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Notify_Team.data.value[0].id }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "1420",
@@ -2570,13 +2578,25 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "extra_emails"
+                    "name": "extra_emails",
+                    "formType": "text",
+                    "label": "Extra Emails",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "soar_base_url"
+                    "name": "soar_base_url",
+                    "formType": "text",
+                    "label": "Soar Base Url",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "delegated_config"
+                    "name": "delegated_config",
+                    "formType": "text",
+                    "label": "Delegated Config",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Teams: Open Chat for Alert",
@@ -2650,7 +2670,7 @@
                   "members": "{{ vars.member_list }}",
                   "first_message": "Alert: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/alerts/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "380",
@@ -2837,7 +2857,7 @@
           "aliasName": null,
           "tag": "",
           "recordTags": [],
-          "description": "Creates a private channel in the configured SOC team for an incident, adds the responders, posts the incident card, records the war room and, for P1 (Critical) incidents, creates an online meeting link and posts it in the channel. Graph cannot pin a channel message in v1.0, so the card is posted but not pinned.",
+          "description": "Creates a private channel in the configured SOC team for an incident, adds the responders, posts the incident card, records the war room and, for P1 (Critical) incidents, creates an online meeting link and posts it in the channel. There is no pin step: Graph v1.0 has no channel pin.",
           "isActive": true,
           "debug": false,
           "singleRecordExecution": false,
@@ -2862,19 +2882,39 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "soc_team_id"
+                    "name": "soc_team_id",
+                    "formType": "text",
+                    "label": "Soc Team Id",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "responders"
+                    "name": "responders",
+                    "formType": "text",
+                    "label": "Responders",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "organizer_upn"
+                    "name": "organizer_upn",
+                    "formType": "text",
+                    "label": "Organizer Upn",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "soar_base_url"
+                    "name": "soar_base_url",
+                    "formType": "text",
+                    "label": "Soar Base Url",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "delegated_config"
+                    "name": "delegated_config",
+                    "formType": "text",
+                    "label": "Delegated Config",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Teams: Incident War Room",
@@ -2947,7 +2987,7 @@
                   "description": "War room for incident {{ vars.input.records[0].uuid }}",
                   "membershipType": "Private"
                 },
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "config": ""
               },
               "status": null,
@@ -2975,7 +3015,7 @@
                   "parallel": false,
                   "condition": ""
                 },
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "config": ""
               },
               "status": null,
@@ -2999,7 +3039,7 @@
                   "message_type": "Text",
                   "message": "Incident: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/incidents/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "640",
@@ -3065,7 +3105,7 @@
                   "user_id": "{{ vars.input.params.organizer_upn }}",
                   "subject": "P1 bridge: {{ vars.input.records[0].name }}"
                 },
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "config": ""
               },
               "status": null,
@@ -3089,7 +3129,7 @@
                   "message_type": "Text",
                   "message": "P1 bridge: {{ vars.steps.Create_Bridge.data.joinWebUrl | default('(no join link returned)', true) }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "1160",
@@ -3378,7 +3418,7 @@
                   "message_id": "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).message_id }}",
                   "message": "Status: {{ vars.input.records[0].status.itemValue | default(vars.input.records[0].status, true) }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "640",
@@ -3510,16 +3550,32 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "war_room_team_id"
+                    "name": "war_room_team_id",
+                    "formType": "text",
+                    "label": "War Room Team Id",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "war_room_channel_id"
+                    "name": "war_room_channel_id",
+                    "formType": "text",
+                    "label": "War Room Channel Id",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "closing_summary"
+                    "name": "closing_summary",
+                    "formType": "text",
+                    "label": "Closing Summary",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "delegated_config"
+                    "name": "delegated_config",
+                    "formType": "text",
+                    "label": "Delegated Config",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Teams: Close War Room",
@@ -3578,7 +3634,7 @@
                   "message_type": "Text",
                   "message": "War room closed for {{ vars.input.records[0].name }}. Summary: {{ vars.input.params.closing_summary }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "250",
@@ -3598,7 +3654,7 @@
                   "team_id": "{{ vars.input.params.war_room_team_id }}",
                   "channel_id": "{{ vars.input.params.war_room_channel_id }}"
                 },
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "config": ""
               },
               "status": null,
@@ -3702,19 +3758,39 @@
               "arguments": {
                 "inputVariables": [
                   {
-                    "name": "pager_upn"
+                    "name": "pager_upn",
+                    "formType": "text",
+                    "label": "Pager Upn",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "oncall_upn"
+                    "name": "oncall_upn",
+                    "formType": "text",
+                    "label": "Oncall Upn",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "backup_upn"
+                    "name": "backup_upn",
+                    "formType": "text",
+                    "label": "Backup Upn",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "page_text"
+                    "name": "page_text",
+                    "formType": "text",
+                    "label": "Page Text",
+                    "dataType": "text",
+                    "type": "string"
                   },
                   {
-                    "name": "delegated_config"
+                    "name": "delegated_config",
+                    "formType": "text",
+                    "label": "Delegated Config",
+                    "dataType": "text",
+                    "type": "string"
                   }
                 ],
                 "title": "Teams: Page On-Call",
@@ -3771,7 +3847,7 @@
                 "params": {
                   "user_id": "{{ vars.input.params.oncall_upn }}"
                 },
-                "version": "4.1.0",
+                "version": "4.1.1",
                 "config": ""
               },
               "status": null,
@@ -3821,7 +3897,7 @@
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.oncall_upn }}",
                   "first_message": "{{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "510",
@@ -3843,7 +3919,7 @@
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.backup_upn }}",
                   "first_message": "On-call analyst is not available. Escalated to backup: {{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.0"
+                "version": "4.1.1"
               },
               "status": null,
               "top": "510",
@@ -3942,6 +4018,383 @@
           "playbookOrigin": null,
           "isEditable": true,
           "uuid": "c0f20889-eee6-5219-96b2-e719c7e3aa63",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Teams Approval Inbox",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Reusable approval gate for any record. Called with approver_iri -- the approver's FortiSOAR user IRI (/api/3/people/<uuid>, from the user's profile URL or an API lookup) -- the gate is assigned to that user and the Teams card lands in their 1:1 chat with the bot (per-recipient delivery: only that person can answer, and the responder's identity comes back with the answer); called without it, the gate is unassigned and the card goes to the configured channel, where anyone in it can answer. The user IRI matters: the approval inbox matches row owners against the caller's user IRI, so a bare email/UPN assignment makes the prompt invisible to everyone (live-verified on 8.0.1). The named gate is co-owned by the SENDER_OPERATOR_IRI placeholder (substituted at deploy, like CHANNEL_IRI, at import time): the FortiSOAR pending-input views are scoped to the row's owners, so the user who runs the Teams sender must own the gate to find and deliver the card; the approver is the first owner and the intended answerer, and the responder identity rides back with the click either way. The caller posts its own audit comment from the returned responder keys, which name who actually clicked.\n",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "question_title",
+            "question_detail",
+            "approver_iri"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 0,
+          "collection": "/api/3/workflow_collections/7599fab0-b315-59ab-bc49-d3df288fb03d",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e0fe572a-d88a-5c8b-b676-32c1438f9a6e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "question_title"
+                  },
+                  {
+                    "name": "question_detail"
+                  },
+                  {
+                    "name": "approver_iri"
+                  }
+                ],
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "e0fe572a-d88a-5c8b-b676-32c1438f9a6e"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Route Audience",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "named approver",
+                    "condition": "{{ vars.input.params.approver_iri | default('', true) | trim != '' }}",
+                    "step_iri": "/api/3/workflow_steps/276851a8-6dcd-5576-8d9b-8a60b2bdf7a4",
+                    "step_name": "Approver Gate"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/a0e2133a-5e11-54f8-85b9-4fa37e23a490",
+                    "step_name": "Channel Gate"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "8fba6d1a-5460-544a-92b7-0a78cd126583"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Approver Gate",
+              "description": "{{ vars.input.params.question_detail }}",
+              "arguments": {
+                "external_channel_list": [
+                  "CHANNEL_IRI"
+                ],
+                "is_approval": true,
+                "owner_detail": {
+                  "isAssigned": true,
+                  "assignedToPerson": [
+                    "{{ vars.input.params.approver_iri }}",
+                    "SENDER_OPERATOR_IRI"
+                  ]
+                },
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "{{ vars.input.params.question_title }}",
+                    "description": "{{ vars.input.params.question_detail }}",
+                    "inputVariables": [
+                      {
+                        "name": "reason",
+                        "type": "string",
+                        "label": "Reason",
+                        "title": "Text Area",
+                        "usable": true,
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "textarea",
+                        "required": false,
+                        "_expanded": true,
+                        "templateUrl": "app/components/form/fields/textarea.html",
+                        "defaultValue": null,
+                        "_previousName": "",
+                        "playbookField": true,
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false,
+                        "requiredCondition": "notrequired",
+                        "_addRequiredConditions": true
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "isRecordLinked": false,
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Approve",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/44fa2930-6089-5068-a082-25ca8f3113d4"
+                    },
+                    {
+                      "option": "Reject",
+                      "step_iri": "/api/3/workflow_steps/3da53142-37da-50a5-8205-d19fe962039c"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "unauthenticated_input": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/a19333c2-c822-11ed-afa1-0242ac120002",
+              "group": null,
+              "uuid": "276851a8-6dcd-5576-8d9b-8a60b2bdf7a4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Channel Gate",
+              "description": "{{ vars.input.params.question_detail }}",
+              "arguments": {
+                "external_channel_list": [
+                  "CHANNEL_IRI"
+                ],
+                "is_approval": true,
+                "type": "InputBased",
+                "input": {
+                  "schema": {
+                    "title": "{{ vars.input.params.question_title }}",
+                    "description": "{{ vars.input.params.question_detail }}",
+                    "inputVariables": [
+                      {
+                        "name": "reason",
+                        "type": "string",
+                        "label": "Reason",
+                        "title": "Text Area",
+                        "usable": true,
+                        "tooltip": "",
+                        "dataType": "text",
+                        "formType": "textarea",
+                        "required": false,
+                        "_expanded": true,
+                        "templateUrl": "app/components/form/fields/textarea.html",
+                        "defaultValue": null,
+                        "_previousName": "",
+                        "playbookField": true,
+                        "jinjaExpressionView": true,
+                        "useRecordFieldDefault": false,
+                        "requiredCondition": "notrequired",
+                        "_addRequiredConditions": true
+                      }
+                    ]
+                  }
+                },
+                "record": "",
+                "isRecordLinked": false,
+                "owner_detail": {
+                  "isAssigned": false
+                },
+                "step_variables": [],
+                "response_mapping": {
+                  "options": [
+                    {
+                      "option": "Approve",
+                      "primary": true,
+                      "step_iri": "/api/3/workflow_steps/442cb881-e028-5dce-bbf2-f8001fe1c5ff"
+                    },
+                    {
+                      "option": "Reject",
+                      "step_iri": "/api/3/workflow_steps/303e2729-c430-5899-8a9f-eebeae34897a"
+                    }
+                  ],
+                  "duplicateOption": false,
+                  "customSuccessMessage": "Awaiting Playbook resumed successfully."
+                },
+                "email_notification": {
+                  "enabled": false,
+                  "smtpParameters": []
+                },
+                "inline_channel_list": [],
+                "unauthenticated_input": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/a19333c2-c822-11ed-afa1-0242ac120002",
+              "group": null,
+              "uuid": "a0e2133a-5e11-54f8-85b9-4fa37e23a490"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Approver Approval",
+              "description": null,
+              "arguments": {
+                "decision": "approved",
+                "reason": "{{ vars.steps.Approver_Gate.input.reason | default('', true) }}",
+                "responder_display_name": "{{ vars.steps.Approver_Gate.input.responder_display_name | default('', true) }}",
+                "responder_aad_object_id": "{{ vars.steps.Approver_Gate.input.responder_aad_object_id | default('', true) }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "44fa2930-6089-5068-a082-25ca8f3113d4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Approver Rejection",
+              "description": null,
+              "arguments": {
+                "decision": "rejected",
+                "reason": "{{ vars.steps.Approver_Gate.input.reason | default('', true) }}",
+                "responder_display_name": "{{ vars.steps.Approver_Gate.input.responder_display_name | default('', true) }}",
+                "responder_aad_object_id": "{{ vars.steps.Approver_Gate.input.responder_aad_object_id | default('', true) }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3da53142-37da-50a5-8205-d19fe962039c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Channel Approval",
+              "description": null,
+              "arguments": {
+                "decision": "approved",
+                "reason": "{{ vars.steps.Channel_Gate.input.reason | default('', true) }}",
+                "responder_display_name": "{{ vars.steps.Channel_Gate.input.responder_display_name | default('', true) }}",
+                "responder_aad_object_id": "{{ vars.steps.Channel_Gate.input.responder_aad_object_id | default('', true) }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "442cb881-e028-5dce-bbf2-f8001fe1c5ff"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Export Channel Rejection",
+              "description": null,
+              "arguments": {
+                "decision": "rejected",
+                "reason": "{{ vars.steps.Channel_Gate.input.reason | default('', true) }}",
+                "responder_display_name": "{{ vars.steps.Channel_Gate.input.responder_display_name | default('', true) }}",
+                "responder_aad_object_id": "{{ vars.steps.Channel_Gate.input.responder_aad_object_id | default('', true) }}"
+              },
+              "status": null,
+              "top": "510",
+              "left": "1220",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "303e2729-c430-5899-8a9f-eebeae34897a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Route Audience",
+              "targetStep": "/api/3/workflow_steps/8fba6d1a-5460-544a-92b7-0a78cd126583",
+              "sourceStep": "/api/3/workflow_steps/e0fe572a-d88a-5c8b-b676-32c1438f9a6e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "de18e31a-481f-517e-963e-ba56a3b485f2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route Audience -> Approver Gate",
+              "targetStep": "/api/3/workflow_steps/276851a8-6dcd-5576-8d9b-8a60b2bdf7a4",
+              "sourceStep": "/api/3/workflow_steps/8fba6d1a-5460-544a-92b7-0a78cd126583",
+              "label": "named approver",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d6d4e7e3-c4d7-5cab-908a-57558b5db149"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Route Audience -> Channel Gate",
+              "targetStep": "/api/3/workflow_steps/a0e2133a-5e11-54f8-85b9-4fa37e23a490",
+              "sourceStep": "/api/3/workflow_steps/8fba6d1a-5460-544a-92b7-0a78cd126583",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8064b3dd-ef62-5dc6-a459-1f855dcbf400"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Approver Gate -> Export Approver Approval",
+              "targetStep": "/api/3/workflow_steps/44fa2930-6089-5068-a082-25ca8f3113d4",
+              "sourceStep": "/api/3/workflow_steps/276851a8-6dcd-5576-8d9b-8a60b2bdf7a4",
+              "label": "Approve",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6e5051e8-2b29-5991-b78c-3c2bc3379528"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Approver Gate -> Export Approver Rejection",
+              "targetStep": "/api/3/workflow_steps/3da53142-37da-50a5-8205-d19fe962039c",
+              "sourceStep": "/api/3/workflow_steps/276851a8-6dcd-5576-8d9b-8a60b2bdf7a4",
+              "label": "Reject",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d3fb8d5e-4416-530a-ac82-cdcf66948bbb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Channel Gate -> Export Channel Approval",
+              "targetStep": "/api/3/workflow_steps/442cb881-e028-5dce-bbf2-f8001fe1c5ff",
+              "sourceStep": "/api/3/workflow_steps/a0e2133a-5e11-54f8-85b9-4fa37e23a490",
+              "label": "Approve",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1bfdbf7d-d32e-501c-aaf7-49a6cc6eed92"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Channel Gate -> Export Channel Rejection",
+              "targetStep": "/api/3/workflow_steps/303e2729-c430-5899-8a9f-eebeae34897a",
+              "sourceStep": "/api/3/workflow_steps/a0e2133a-5e11-54f8-85b9-4fa37e23a490",
+              "label": "Reject",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f29ec5d9-1644-57cb-ab57-8979b34b2ae8"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "3432373a-1883-5560-8094-cc4c4b0fc889",
           "owners": [],
           "isPrivate": false
         }

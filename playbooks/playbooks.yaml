@@ -831,3 +831,116 @@ playbooks:
         next: Done
       - name: Done
         type: end
+
+  - name: Teams Approval Inbox
+    description: >
+      Reusable approval gate for any record. Called with approver_iri -- the
+      approver's FortiSOAR user IRI (/api/3/people/<uuid>, from the user's
+      profile URL or an API lookup) -- the gate is assigned to that user and
+      the Teams card lands in their 1:1 chat with the bot (per-recipient
+      delivery: only that person can answer, and the responder's identity
+      comes back with the answer); called without it, the gate is unassigned
+      and the card goes to the configured channel, where anyone in it can
+      answer. The user IRI matters: the approval inbox matches row owners
+      against the caller's user IRI, so a bare email/UPN assignment makes the
+      prompt invisible to everyone (live-verified on 8.0.1). The named gate is
+      co-owned by the SENDER_OPERATOR_IRI placeholder (substituted at deploy, like
+      CHANNEL_IRI, at import time): the FortiSOAR pending-input views are
+      scoped to the row's owners, so the user who runs the Teams sender must
+      own the gate to find and deliver the card; the approver is the first
+      owner and the intended answerer, and the responder identity rides back
+      with the click either way. The caller posts its own audit comment from
+      the returned responder keys, which name who actually clicked.
+    is_active: true
+    parameters:
+      question_title: string
+      question_detail: string
+      approver_iri: string
+    steps:
+      - name: Start
+        type: start
+        inputVariables:
+          - name: question_title
+          - name: question_detail
+          - name: approver_iri
+        next: Route Audience
+      - name: Route Audience
+        type: decision
+        conditions:
+          - display: "named approver"
+            when: "{{ vars.input.params.approver_iri | default('', true) | trim != '' }}"
+            next: Approver Gate
+        default: Channel Gate
+      - name: Approver Gate
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        is_approval: true
+        external_channel_list:
+          - "CHANNEL_IRI"
+        # Co-owned by the sender's operator (SENDER_OPERATOR_IRI, a
+        # deploy-time placeholder like CHANNEL_IRI): pending-input views are
+        # scoped to row owners, so the user running the Teams sender must own
+        # the gate to deliver the card. The approver is the first owner --
+        # the sender routes the card to their 1:1 chat.
+        assign_to:
+          person:
+            - "{{ vars.input.params.approver_iri }}"
+            - "SENDER_OPERATOR_IRI"
+        inputs:
+          - name: reason
+            kind: textarea
+            label: "Reason"
+            required: false
+        options:
+          - display: "Approve"
+            primary: true
+            next: Export Approver Approval
+          - display: "Reject"
+            next: Export Approver Rejection
+      - name: Channel Gate
+        type: manual_input
+        title: "{{ vars.input.params.question_title }}"
+        description: "{{ vars.input.params.question_detail }}"
+        is_approval: true
+        external_channel_list:
+          - "CHANNEL_IRI"
+        inputs:
+          - name: reason
+            kind: textarea
+            label: "Reason"
+            required: false
+        options:
+          - display: "Approve"
+            primary: true
+            next: Export Channel Approval
+          - display: "Reject"
+            next: Export Channel Rejection
+      - name: Export Approver Approval
+        type: set_variable
+        vars:
+          decision: "approved"
+          reason: "{{ vars.steps.Approver_Gate.input.reason | default('', true) }}"
+          responder_display_name: "{{ vars.steps.Approver_Gate.input.responder_display_name | default('', true) }}"
+          responder_aad_object_id: "{{ vars.steps.Approver_Gate.input.responder_aad_object_id | default('', true) }}"
+      - name: Export Approver Rejection
+        type: set_variable
+        vars:
+          decision: "rejected"
+          reason: "{{ vars.steps.Approver_Gate.input.reason | default('', true) }}"
+          responder_display_name: "{{ vars.steps.Approver_Gate.input.responder_display_name | default('', true) }}"
+          responder_aad_object_id: "{{ vars.steps.Approver_Gate.input.responder_aad_object_id | default('', true) }}"
+      - name: Export Channel Approval
+        type: set_variable
+        vars:
+          decision: "approved"
+          reason: "{{ vars.steps.Channel_Gate.input.reason | default('', true) }}"
+          responder_display_name: "{{ vars.steps.Channel_Gate.input.responder_display_name | default('', true) }}"
+          responder_aad_object_id: "{{ vars.steps.Channel_Gate.input.responder_aad_object_id | default('', true) }}"
+      - name: Export Channel Rejection
+        type: set_variable
+        vars:
+          decision: "rejected"
+          reason: "{{ vars.steps.Channel_Gate.input.reason | default('', true) }}"
+          responder_display_name: "{{ vars.steps.Channel_Gate.input.responder_display_name | default('', true) }}"
+          responder_aad_object_id: "{{ vars.steps.Channel_Gate.input.responder_aad_object_id | default('', true) }}"
