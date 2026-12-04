@@ -748,6 +748,72 @@ def test_bot_card_payload_is_a_message_or_an_adaptive_card():
     assert card["actions"][0]["data"] == {"value": "/s/1", "action_id": "wf1_in1_st1"}
 
 
+def _bot_params(inputs):
+    return {"input": {"id": "in1", "step_id": "st1", "workflow": "wf1",
+                      "response_mapping": {"options": []},
+                      "input": {"schema": {"title": "T", "description": "D", "inputVariables": inputs}}}}
+
+
+def _stub_crudhub(monkeypatch, pages):
+    """Install a fake integrations.crudhub whose make_request answers by URL."""
+    import sys
+    import types
+
+    calls = []
+
+    def make_request(url, method, **kwargs):
+        calls.append((method, url))
+        for prefix, page in pages:
+            if url.startswith(prefix):
+                return page
+        return {"hydra:member": [], "hydra:totalItems": 0}
+
+    pkg = sys.modules.get("integrations")
+    if pkg is None:
+        pkg = types.ModuleType("integrations")
+        pkg.__path__ = []
+        sys.modules["integrations"] = pkg
+    crudhub = types.ModuleType("integrations.crudhub")
+    crudhub.make_request = make_request
+    pkg.crudhub = crudhub
+    monkeypatch.setitem(sys.modules, "integrations.crudhub", crudhub)
+    return calls
+
+
+def test_bot_card_resolves_picklist_choices_from_the_box(monkeypatch):
+    calls = _stub_crudhub(monkeypatch, [
+        ("/api/3/picklist_names", {"hydra:member": [
+            {"@id": "/api/3/picklist_names/sev", "name": "Severity"}], "hydra:totalItems": 1}),
+        ("/api/3/picklists", {"hydra:member": [
+            {"@id": "/api/3/picklists/low", "itemValue": "Low", "display": None,
+             "orderIndex": 0, "listName": "/api/3/picklist_names/sev"},
+            {"@id": "/api/3/picklists/high", "itemValue": "High", "display": None,
+             "orderIndex": 1, "listName": "/api/3/picklist_names/sev"}], "hydra:totalItems": 2}),
+    ])
+    params = _bot_params([{"formType": "picklist", "name": "sev", "label": "Severity",
+                           "picklist": "Severity"}])
+    card = ops.get_bot_message_payload(params)["adaptive_card_schema"]
+    field = [b for b in card["body"] if b.get("id") == "sev"][0]
+    assert field["type"] == "Input.ChoiceSet"
+    assert [c["value"] for c in field["choices"]] == ["Low", "High"]
+    assert any(method == "GET" for method, _ in calls)
+
+
+def test_bot_card_without_crudhub_falls_back_to_answerable_text(monkeypatch):
+    import sys
+
+    monkeypatch.setitem(sys.modules, "integrations.crudhub", None)
+    params = _bot_params([
+        {"formType": "picklist", "name": "sev", "label": "Severity", "picklist": "Severity"},
+        {"formType": "lookup", "name": "lead", "label": "Lead", "type": "people"},
+    ])
+    card = ops.get_bot_message_payload(params)["adaptive_card_schema"]
+    fields = {b.get("id"): b for b in card["body"] if b.get("id")}
+    assert fields["sev"]["type"] == "Input.Text"
+    assert fields["lead"]["type"] == "Input.Text"
+    assert fields["lead"]["placeholder"].startswith("Record IRI")
+
+
 def test_conversation_id_prefers_the_bot_context_then_external_recipients(monkeypatch):
     monkeypatch.setattr(ops, "extract_conversation_id", lambda cfg, p, info, conv: conv)
     params = {"input": {"input": {"bot_context": {"conversation_id": "19:ctx@thread.v2"}}}}

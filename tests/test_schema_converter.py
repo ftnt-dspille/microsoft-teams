@@ -251,3 +251,98 @@ def test_text_block_is_small_bold_heading_wrapping():
 def test_input_ids_are_the_variable_name_verbatim(name):
     block = generate({"formType": "text", "name": name, "label": "L"})
     assert _input(block)["id"] == name
+
+
+# ---------------------------------------------------------------------------
+# Picklists / lookups / password / rich text (options fetched off the box)
+# ---------------------------------------------------------------------------
+
+SEVERITY_ITEMS = [
+    {"title": "Low", "value": "Low"},
+    {"title": "Medium", "value": "Medium"},
+    {"title": "High", "value": "High"},
+]
+
+
+def test_picklist_becomes_a_choiceset_from_the_resolved_items():
+    block = generate({"formType": "picklist", "name": "sev", "label": "Severity",
+                      "picklist": "Severity"},
+                     picklist_resolver=lambda name: SEVERITY_ITEMS)
+    field = _input(block)
+    assert field["type"] == "Input.ChoiceSet"
+    assert field["choices"] == SEVERITY_ITEMS
+    assert "isMultiSelect" not in field
+
+
+def test_picklist_default_item_value_is_preselected():
+    block = generate({"formType": "picklist", "name": "sev", "label": "Severity",
+                      "picklist": "Severity", "defaultValue": {"itemValue": "High"}},
+                     picklist_resolver=lambda name: SEVERITY_ITEMS)
+    assert _input(block)["value"] == "High"
+
+
+def test_multiselectpicklist_is_a_multi_choicerset_without_a_value():
+    # The Bot Framework activity endpoint rejects a ChoiceSet `value` that is
+    # a list, so a multi field ships with isMultiSelect and NO value key.
+    block = generate({"formType": "multiselectpicklist", "name": "sevs", "label": "Severities",
+                      "picklist": "Severity", "defaultValue": ["Low"]},
+                     picklist_resolver=lambda name: SEVERITY_ITEMS)
+    field = _input(block)
+    assert field["type"] == "Input.ChoiceSet" and field["isMultiSelect"] is True
+    assert "value" not in field
+
+
+def test_picklist_without_a_resolver_renders_an_answerable_text_fallback():
+    block = generate({"formType": "picklist", "name": "sev", "label": "Severity",
+                      "picklist": "Severity"})
+    field = _input(block)
+    assert field["type"] == "Input.Text"
+    assert "Severity" in field["placeholder"]
+
+
+def test_picklist_that_resolves_to_nothing_falls_back_to_text():
+    block = generate({"formType": "picklist", "name": "sev", "label": "Severity",
+                      "picklist": "Missing"},
+                     picklist_resolver=lambda name: [])
+    assert _input(block)["type"] == "Input.Text"
+
+
+def test_lookup_with_a_complete_module_listing_is_a_choicerset():
+    block = generate({"formType": "lookup", "name": "lead", "label": "Lead", "type": "people"},
+                     lookup_resolver=lambda module: (
+                         [{"title": "Alicia Archer", "value": "/api/3/people/u1"}], 1))
+    field = _input(block)
+    assert field["type"] == "Input.ChoiceSet"
+    assert field["choices"] == [{"title": "Alicia Archer", "value": "/api/3/people/u1"}]
+
+
+def test_lookup_with_an_unbounded_module_is_a_text_iri_field():
+    block = generate({"formType": "lookup", "name": "lead", "label": "Lead", "type": "indicators"},
+                     lookup_resolver=lambda module: (
+                         [{"title": "i1", "value": "/api/3/indicators/1"}], 10_000))
+    field = _input(block)
+    assert field["type"] == "Input.Text"
+    assert field["placeholder"] == "Record IRI, e.g. /api/3/indicators/<uuid>"
+
+
+def test_lookup_without_a_resolver_is_a_text_iri_field():
+    block = generate({"formType": "lookup", "name": "lead", "label": "Lead", "type": "people"})
+    assert _input(block)["type"] == "Input.Text"
+
+
+def test_password_is_a_masked_text_input():
+    field = _input(generate({"formType": "password", "name": "pw", "label": "Password"}))
+    assert field["type"] == "Input.Text" and field["isPassword"] is True
+
+
+@pytest.mark.parametrize("form_type", ["richtext", "html"])
+def test_rich_text_types_are_multiline_text(form_type):
+    field = _input(generate({"formType": form_type, "name": "rt", "label": "RT"}))
+    assert field["type"] == "Input.Text" and field["isMultiline"] is True
+
+
+def test_required_picklist_marks_the_fallback_required():
+    block = generate({"formType": "picklist", "name": "sev", "label": "Severity",
+                      "picklist": "Severity", "required": True})
+    assert _input(block)["isRequired"] is True
+    assert block[0]["text"] == "Severity *(required)"

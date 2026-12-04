@@ -7,8 +7,11 @@ from time import sleep as _real_sleep
 from connectors.core.connector import get_logger, ConnectorError
 from requests import exceptions as req_exceptions
 from urllib.parse import unquote
+from urllib.parse import urlencode as _urlencode
+
 from .bot_handler import get_botframework_token
 from .bot_rest_api import make_rest_call
+from .bot_utils import form_option_resolver
 from .bot_utils.fsr_msteams_schema_converter import convert_manual_input_schema_to_adaptive_card
 from .constant import *
 from .microsoft_api_auth import *
@@ -668,6 +671,27 @@ def get_chat_messages(config, params, connector_info):
     return api_request("GET", endpoint, connector_info, config)
 
 
+def _box_page_getter():
+    """``get_page(url, params) -> hydra page`` against this appliance's own
+    ``/api/3``, via the integrations SDK -- the in-box transport for
+    ``form_option_resolver``. Returns ``None`` when the SDK is unavailable
+    (tests, partial installs); the converter then renders answerable
+    free-text fallbacks instead of dropdowns.
+    """
+    try:
+        from integrations.crudhub import make_request
+    except ImportError:
+        return None
+
+    def get_page(url, params=None):
+        if params:
+            url = url + ("&" if "?" in url else "?") + _urlencode(params)
+        response = make_request(url, "GET", __async=True, verify=False)
+        return response if isinstance(response, dict) else {}
+
+    return get_page
+
+
 def get_bot_message_payload(params):
     input_data = params.get('input', {})
     message = params.get('message')
@@ -681,8 +705,13 @@ def get_bot_message_payload(params):
         workflow_id = input_data.get('workflow')
         manual_input_context = f"{workflow_id}_{input_id}_{step_id}"
         schema = input_data.get('input', {}).get('schema')
-        adaptive_card_schema = convert_manual_input_schema_to_adaptive_card(schema, response_mapping,
-                                                                            manual_input_context)
+        get_page = _box_page_getter()
+        adaptive_card_schema = convert_manual_input_schema_to_adaptive_card(
+            schema, response_mapping, manual_input_context,
+            picklist_resolver=(lambda list_name: form_option_resolver.picklist_choices(list_name, get_page)
+                               if get_page else None),
+            lookup_resolver=(lambda module: form_option_resolver.module_record_choices(module, get_page)
+                             if get_page else None))
         payload.update({'adaptive_card_schema': adaptive_card_schema})
     return payload
 

@@ -34,7 +34,7 @@ def _operations_map_keys() -> set[str]:
 
 def test_info_identity():
     assert INFO["name"] == "microsoft-teams-v2"
-    assert INFO["version"] == "4.1.1"
+    assert INFO["version"] == "4.1.2"
 
 
 def test_every_op_has_input_and_output_models():

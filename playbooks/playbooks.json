@@ -5,7 +5,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Teams v2 - 4.1.1",
+      "name": "Sample - Microsoft Teams v2 - 4.1.2",
       "description": "Teams SOC and NOC question flows for the standalone listener. Each manual input is\ndelivered to Teams as an Adaptive Card by the listener sender and answered by a click\n(Bot Framework) or resumed directly through the FortiSOAR manual-input API.\n",
       "visible": true,
       "image": null,
@@ -1334,7 +1334,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "1030",
@@ -1395,7 +1395,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "1290",
@@ -2126,7 +2126,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Notify_Team_Name.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "1160",
@@ -2187,7 +2187,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Notify_Team.data.value[0].id }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "1420",
@@ -2670,7 +2670,7 @@
                   "members": "{{ vars.member_list }}",
                   "first_message": "Alert: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/alerts/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "380",
@@ -2987,7 +2987,7 @@
                   "description": "War room for incident {{ vars.input.records[0].uuid }}",
                   "membershipType": "Private"
                 },
-                "version": "4.1.1",
+                "version": "4.1.2",
                 "config": ""
               },
               "status": null,
@@ -3015,7 +3015,7 @@
                   "parallel": false,
                   "condition": ""
                 },
-                "version": "4.1.1",
+                "version": "4.1.2",
                 "config": ""
               },
               "status": null,
@@ -3039,7 +3039,7 @@
                   "message_type": "Text",
                   "message": "Incident: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/incidents/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "640",
@@ -3105,7 +3105,7 @@
                   "user_id": "{{ vars.input.params.organizer_upn }}",
                   "subject": "P1 bridge: {{ vars.input.records[0].name }}"
                 },
-                "version": "4.1.1",
+                "version": "4.1.2",
                 "config": ""
               },
               "status": null,
@@ -3129,7 +3129,7 @@
                   "message_type": "Text",
                   "message": "P1 bridge: {{ vars.steps.Create_Bridge.data.joinWebUrl | default('(no join link returned)', true) }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "1160",
@@ -3418,7 +3418,7 @@
                   "message_id": "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).message_id }}",
                   "message": "Status: {{ vars.input.records[0].status.itemValue | default(vars.input.records[0].status, true) }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "640",
@@ -3634,7 +3634,7 @@
                   "message_type": "Text",
                   "message": "War room closed for {{ vars.input.records[0].name }}. Summary: {{ vars.input.params.closing_summary }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "250",
@@ -3654,7 +3654,7 @@
                   "team_id": "{{ vars.input.params.war_room_team_id }}",
                   "channel_id": "{{ vars.input.params.war_room_channel_id }}"
                 },
-                "version": "4.1.1",
+                "version": "4.1.2",
                 "config": ""
               },
               "status": null,
@@ -3847,7 +3847,7 @@
                 "params": {
                   "user_id": "{{ vars.input.params.oncall_upn }}"
                 },
-                "version": "4.1.1",
+                "version": "4.1.2",
                 "config": ""
               },
               "status": null,
@@ -3897,7 +3897,7 @@
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.oncall_upn }}",
                   "first_message": "{{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "510",
@@ -3919,7 +3919,7 @@
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.backup_upn }}",
                   "first_message": "On-call analyst is not available. Escalated to backup: {{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.1"
+                "version": "4.1.2"
               },
               "status": null,
               "top": "510",
