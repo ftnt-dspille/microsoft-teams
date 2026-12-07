@@ -34,7 +34,10 @@ def _operations_map_keys() -> set[str]:
 
 def test_info_identity():
     assert INFO["name"] == "microsoft-teams-v2"
-    assert INFO["version"] == "4.1.2"
+    from pathlib import Path
+
+    notes = (Path(__file__).resolve().parents[1] / "release_notes.md").read_text()
+    assert "## %s\n" % INFO["version"] in notes, "release_notes.md has no section for the info.json version"
 
 
 def test_every_op_has_input_and_output_models():

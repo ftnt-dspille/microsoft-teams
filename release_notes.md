@@ -1,3 +1,11 @@
+# Release notes
+
+## 4.1.3
+
+Sample playbooks now cover every operation: 39 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. Operations whose fields depend on a type are pinned to their first type in the sample. The sample collection is renamed to "Sample - Microsoft Teams v2 - 4.1.3".
+
+No connector code changed. The contract test now checks that release_notes.md has a section for the info.json version, instead of a pinned version string. The sample playbooks were built with tools/build_playbooks.py. The new playbooks have not been run against a live box.
+
 #### Unreleased (tooling)
 - tools/build_app_package.py takes `--icon` (a 192x192 colour PNG shipped as the package's colour icon instead of the generated placeholder - the connector's images/small.png upscaled) and `--version` (manifest version for a re-upload). The lab's org-catalog app was re-uploaded as 1.0.1 with the FortiSOAR icon; 1.0.0 had shipped the generated placeholder, which is why the store showed no FortiSOAR mark.
 
