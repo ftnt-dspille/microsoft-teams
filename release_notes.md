@@ -6,6 +6,10 @@ Sample playbooks now cover every operation: 39 per-operation playbooks were adde
 
 No connector code changed. The contract test now checks that release_notes.md has a section for the info.json version, instead of a pinned version string. The sample playbooks were built with tools/build_playbooks.py. The new playbooks have not been run against a live box.
 
+#### Unreleased
+
+- Send Message or Approval Form to Bot finds a team by name in tenants with more than 100 groups. Before, the message went to no conversation. A group that has the team's name but no channels is skipped.
+
 #### Unreleased (tooling)
 - tools/build_app_package.py takes `--icon` (a 192x192 colour PNG shipped as the package's colour icon instead of the generated placeholder - the connector's images/small.png upscaled) and `--version` (manifest version for a re-upload). The lab's org-catalog app was re-uploaded as 1.0.1 with the FortiSOAR icon; 1.0.0 had shipped the generated placeholder, which is why the store showed no FortiSOAR mark.
 

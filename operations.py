@@ -833,24 +833,23 @@ def get_conversation_id_from_channel(config, params, connector_info, conversatio
         else:
             group_name = conversation_id
             channel_name = "General"
-        group_details = get_groups(config, {}, connector_info)
-        group_id = ""
-        for group in group_details.get("value"):
-            if group.get("displayName") == group_name:
-                group_id = group.get("id")
-                break
-        logger.debug(f"Group id: {group_id}")
-        if group_id != "":
-            params.update({"group_id": group_id})
-            channel_details = get_channel(config, params, connector_info)
-        else:
-            logger.debug(f"Channel details not found: {conversation_id}")
-            return
-        logger.debug(f"Channel details: {channel_details}")
-        for channel in channel_details.get("value"):
-            if channel.get("displayName") == channel_name:
-                c_id = channel.get("id")
-                return c_id
+        # Ask for the name: a plain list stops at Graph's first page (100 groups). A group without a team can
+        # carry the same name, so teams come first and every match is tried.
+        name = group_name.replace("'", "''")
+        group_details = get_groups(config, {'custom_attributes': {'$filter': f"displayName eq '{name}'"}}, connector_info)
+        groups = [g for g in group_details.get("value") or [] if g.get("displayName") == group_name]
+        groups.sort(key=lambda g: "Team" not in (g.get("resourceProvisioningOptions") or []))
+        logger.debug(f"Groups named {group_name}: {[g.get('id') for g in groups]}")
+        for group in groups:
+            try:
+                channel_details = get_channel(config, {"group_id": group.get("id")}, connector_info)
+            except Exception as err:
+                logger.debug(f"No channels in group {group.get('id')}: {err}")
+                continue
+            for channel in channel_details.get("value") or []:
+                if channel.get("displayName") == channel_name:
+                    return channel.get("id")
+        logger.debug(f"Channel details not found: {conversation_id}")
         return
     except Exception as err:
         logger.debug(f"Channel details not found: {conversation_id}")

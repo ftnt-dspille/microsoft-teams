@@ -717,6 +717,33 @@ def test_channel_lookup_with_an_unknown_team_or_channel_returns_nothing(graph):
     assert ops.get_conversation_id_from_channel(_cfg(), {}, INFO, "SOC/missing") is None
 
 
+def test_channel_lookup_asks_for_the_team_by_name(monkeypatch):
+    """A plain /groups list stops at 100, so a team past the first page was never found."""
+    seen = []
+
+    def api(method, endpoint, info, config, params=None, **kw):
+        seen.append((endpoint, params))
+        if endpoint == "/groups":
+            return {"value": [{"id": TEAM, "displayName": "O'Hare NOC", "resourceProvisioningOptions": ["Team"]}]}
+        return {"value": [{"id": CHANNEL, "displayName": "alerts"}]}
+
+    monkeypatch.setattr(ops, "api_request", api)
+    assert ops.get_conversation_id_from_channel(_cfg(), {}, INFO, "O'Hare NOC/alerts") == CHANNEL
+    assert seen[0] == ("/groups", {"$filter": "displayName eq 'O''Hare NOC'"})
+
+
+def test_channel_lookup_skips_a_group_of_the_same_name_without_a_team(monkeypatch):
+    def api(method, endpoint, info, config, params=None, **kw):
+        if endpoint == "/groups":
+            return {"value": [{"id": "plain", "displayName": "SOC"}, {"id": "other", "displayName": "SOC"}, {"id": TEAM, "displayName": "SOC"}]}
+        if "plain" in endpoint:
+            raise ops.ConnectorError("404")
+        return {"value": [{"id": CHANNEL, "displayName": "alerts"}] if TEAM in endpoint else []}
+
+    monkeypatch.setattr(ops, "api_request", api)
+    assert ops.get_conversation_id_from_channel(_cfg(), {}, INFO, "SOC/alerts") == CHANNEL
+
+
 def test_channel_lookup_failure_is_swallowed(graph):
     graph.on("GET", r"/groups$", Resp(500, {"error": {"message": "x"}}))
     assert ops.get_conversation_id_from_channel(_cfg(), {}, INFO, "SOC") is None
