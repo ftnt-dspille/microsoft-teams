@@ -1,0 +1,83 @@
+{
+  "name": "get_user_presence ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/ID8009fb72bcaf34/presence"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "8352e783-92c4-5aae-b95c-b8dfa3fa909e",
+      "client-request-id": "8352e783-92c4-5aae-b95c-b8dfa3fa909e",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('ID8009fb72bcaf34')/presence/$entity",
+      "id": "ID8009fb72bcaf34",
+      "availability": "Offline",
+      "activity": "Offline",
+      "sequenceNumber": "A0219773912",
+      "statusMessage": null,
+      "workLocation": null,
+      "outOfOfficeSettings": {
+        "message": null,
+        "isOutOfOffice": false
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_user_presence",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "user_id": "ID8009fb72bcaf34"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('ID8009fb72bcaf34')/presence/$entity",
+          "id": "ID8009fb72bcaf34",
+          "availability": "Offline",
+          "activity": "Offline",
+          "sequenceNumber": "A0219773912",
+          "statusMessage": null,
+          "workLocation": null,
+          "outOfOfficeSettings": {
+            "message": null,
+            "isOutOfOffice": false
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "update_message ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/teams/ae09d8d0-bdd9-56de-abd8-259b375e7832/channels/19:user-5fb2a3d4@example.com2/messages/ID664fb40486323a"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "c3228ac1-aa0e-53f4-a45e-27975d5c3d80",
+      "client-request-id": "c3228ac1-aa0e-53f4-a45e-27975d5c3d80"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_message",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"body\":{\"content\":\"mockpack edited\"}}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "scope": "channel",
+          "team_id": "ae09d8d0-bdd9-56de-abd8-259b375e7832",
+          "channel_id": "19:user-5fb2a3d4@example.com2",
+          "message_id": "ID664fb40486323a",
+          "message": "mockpack edited"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused.",
+        "result": {
+          "status": "success",
+          "message": "Message updated",
+          "messageId": "ID664fb40486323a"
+        },
+        "error": null
+      }
+    }
+  }
+}

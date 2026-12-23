@@ -1,0 +1,59 @@
+{
+  "name": "delete_user ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/users/ID69ce24183cac38"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "319efebd-cd00-587e-b459-53a57444afee",
+      "client-request-id": "319efebd-cd00-587e-b459-53a57444afee"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_user",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "based_on": "User ID",
+          "id": "ID69ce24183cac38"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "message": "Successfully deleted user ID69ce24183cac38"
+        },
+        "error": null
+      }
+    }
+  }
+}

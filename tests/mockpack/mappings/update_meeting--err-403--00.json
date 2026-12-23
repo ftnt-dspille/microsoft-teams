@@ -1,0 +1,73 @@
+{
+  "name": "update_meeting err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/users/ID8009fb72bcaf34/onlineMeetings/MSo1N2Y5ZGFjYy03MWJmLTQ3NDMtYjQxMy01M2EdFAKE"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "fa930598-0581-50c6-8265-956bc67690f5",
+      "client-request-id": "fa930598-0581-50c6-8265-956bc67690f5"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "Insufficient permissions",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "fa930598-0581-50c6-8265-956bc67690f5",
+          "client-request-id": "fa930598-0581-50c6-8265-956bc67690f5"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_meeting",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"subject\":\"x\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "meeting_id": "MSo1N2Y5ZGFjYy03MWJmLTQ3NDMtYjQxMy01M2EdFAKE",
+          "user_id": "ID8009fb72bcaf34",
+          "subject": "x"
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [403:Forbidden Details: Insufficient permissions]"
+        }
+      }
+    }
+  }
+}

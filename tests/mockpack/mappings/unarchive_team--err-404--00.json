@@ -1,0 +1,80 @@
+{
+  "name": "unarchive_team err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/teams/507a05db-6466-5486-bcbe-5151ab900e1a/unarchive"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "31e84789-b44a-51c2-888f-1826a3223b2b",
+      "client-request-id": "31e84789-b44a-51c2-888f-1826a3223b2b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "NotFound",
+        "message": "Failed to execute Templates backend request UnarchiveRequest. Request Url: https://teams.microsoft.com/fabric/amer/templates/api/groups/507a05db-6466-5486-bcbe-5151ab900e1a/unarchive, Request Method: POST, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=2592000\nx-operationid: d720b7d559005a3f87636b47c21563dd\nx-telemetryid: 00-d720b7d559005a3f87636b47c21563dd-232a41900e11b317-01\nX-MSEdge-Ref: Ref A: 0c87323adaf5530e87e27cfeadbcde51 Ref B: CH1AA2020613021 Ref C: 1970-01-01T16:27:38Z\nDate: Fri, 18 Dec 2026 16:27:38 GMT\n, ErrorMessage : {\"errors\":[{\"message\":\"Team Not found\",\"errorCode\":\"Unknown\"}],\"operationId\":\"d720b7d559005a3f87636b47c21563dd\"}",
+        "innerError": {
+          "code": "ItemNotFound",
+          "message": "Failed to execute Templates backend request UnarchiveRequest. Request Url: https://teams.microsoft.com/fabric/amer/templates/api/groups/507a05db-6466-5486-bcbe-5151ab900e1a/unarchive, Request Method: POST, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=2592000\nx-operationid: d720b7d559005a3f87636b47c21563dd\nx-telemetryid: 00-d720b7d559005a3f87636b47c21563dd-232a41900e11b317-01\nX-MSEdge-Ref: Ref A: 0c87323adaf5530e87e27cfeadbcde51 Ref B: CH1AA2020613021 Ref C: 1970-01-01T16:27:38Z\nDate: Fri, 18 Dec 2026 16:27:38 GMT\n, ErrorMessage : {\"errors\":[{\"message\":\"Team Not found\",\"errorCode\":\"Unknown\"}],\"operationId\":\"d720b7d559005a3f87636b47c21563dd\"}",
+          "details": [
+            {
+              "code": "Unknown",
+              "message": "Team Not found",
+              "target": "Templates"
+            }
+          ],
+          "date": "1970-01-01T00:00:00",
+          "request-id": "31e84789-b44a-51c2-888f-1826a3223b2b",
+          "client-request-id": "31e84789-b44a-51c2-888f-1826a3223b2b"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "unarchive_team",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [404:Not Found Details: Failed to execute Templates backend request UnarchiveRequest. Request Url: https://teams.microsoft.com/fabric/amer/templates/api/groups/507a05db-6466-5486-bcbe-5151ab900e1a/unarchive, Request Method: POST, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=2592000\nx-operationid: d720b7d559005a3f87636b47c21563dd\nx-telemetryid: 00-d720b7d559005a3f87636b47c21563dd-232a41900e11b317-01\nX-MSEdge-Ref: Ref A: 0c87323adaf5530e87e27cfeadbcde51 Ref B: CH1AA2020613021 Ref C: 1970-01-01T16:27:38Z\nDate: Fri, 18 Dec 2026 16:27:38 GMT\n, ErrorMessage : {\"errors\":[{\"message\":\"Team Not found\",\"errorCode\":\"Unknown\"}],\"operationId\":\"d720b7d559005a3f87636b47c21563dd\"}]"
+        }
+      }
+    }
+  }
+}

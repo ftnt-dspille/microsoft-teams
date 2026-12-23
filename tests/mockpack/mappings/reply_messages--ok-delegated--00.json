@@ -1,0 +1,143 @@
+{
+  "name": "reply_messages ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/teams/ae09d8d0-bdd9-56de-abd8-259b375e7832/channels/19:user-5fb2a3d4@example.com2/messages/ID664fb40486323a/replies"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://teamsgraph.teams.microsoft.com/v1.0/teams('ae09d8d0-bdd9-56de-abd8-259b375e7832')/channels('user-cf424023@example.com2')/messages('ID664fb40486323a')/replies('1797729459574')",
+      "request-id": "c29eee62-350f-5760-bdea-93014527bdd9",
+      "client-request-id": "c29eee62-350f-5760-bdea-93014527bdd9",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ae09d8d0-bdd9-56de-abd8-259b375e7832')/channels('user-cf424023@example.com2')/messages('ID664fb40486323a')/replies/$entity",
+      "id": "1797729459574",
+      "replyToId": "ID664fb40486323a",
+      "etag": "1797729459574",
+      "messageType": "message",
+      "createdDateTime": "1970-01-01T01:17:39.574Z",
+      "lastModifiedDateTime": "1970-01-01T01:17:39.574Z",
+      "lastEditedDateTime": null,
+      "deletedDateTime": null,
+      "subject": null,
+      "summary": null,
+      "chatId": null,
+      "importance": "normal",
+      "locale": "en-us",
+      "webUrl": "https://teams.microsoft.com/l/message/user-cf424023@example.com2/1797729459574?groupId=ae09d8d0-bdd9-56de-abd8-259b375e7832&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&createdTime=1797729459574&parentMessageId=ID664fb40486323a",
+      "policyViolation": null,
+      "eventDetail": null,
+      "from": {
+        "application": null,
+        "device": null,
+        "user": {
+          "@odata.type": "#microsoft.graph.teamworkUserIdentity",
+          "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+          "displayName": "person-4f5d6e0a",
+          "userIdentityType": "aadUser",
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+        }
+      },
+      "body": {
+        "contentType": "text",
+        "content": "mockpack reply"
+      },
+      "channelIdentity": {
+        "teamId": "ae09d8d0-bdd9-56de-abd8-259b375e7832",
+        "channelId": "19:user-5fb2a3d4@example.com2"
+      },
+      "attachments": [],
+      "mentions": [],
+      "reactions": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "reply_messages",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"body\":{\"content\":\"mockpack reply\"}}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "group_id": "ae09d8d0-bdd9-56de-abd8-259b375e7832",
+          "channel_id": "19:user-5fb2a3d4@example.com2",
+          "message_id": "ID664fb40486323a",
+          "message": "mockpack reply"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused.",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ae09d8d0-bdd9-56de-abd8-259b375e7832')/channels('user-cf424023@example.com2')/messages('ID664fb40486323a')/replies/$entity",
+          "id": "1797729459574",
+          "replyToId": "ID664fb40486323a",
+          "etag": "1797729459574",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T01:17:39.574Z",
+          "lastModifiedDateTime": "1970-01-01T01:17:39.574Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": null,
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-cf424023@example.com2/1797729459574?groupId=ae09d8d0-bdd9-56de-abd8-259b375e7832&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&createdTime=1797729459574&parentMessageId=ID664fb40486323a",
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "application": null,
+            "device": null,
+            "user": {
+              "@odata.type": "#microsoft.graph.teamworkUserIdentity",
+              "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+              "displayName": "person-4f5d6e0a",
+              "userIdentityType": "aadUser",
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+            }
+          },
+          "body": {
+            "contentType": "text",
+            "content": "mockpack reply"
+          },
+          "channelIdentity": {
+            "teamId": "ae09d8d0-bdd9-56de-abd8-259b375e7832",
+            "channelId": "19:user-5fb2a3d4@example.com2"
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": []
+        },
+        "error": null
+      }
+    }
+  }
+}

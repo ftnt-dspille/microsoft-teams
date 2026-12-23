@@ -1,0 +1,101 @@
+{
+  "name": "execute_api_request ok-paged step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "2"
+      },
+      "$select": {
+        "equalTo": "id,displayName"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "97520a20-b934-5399-a6b3-f194e5b406f0",
+      "client-request-id": "97520a20-b934-5399-a6b3-f194e5b406f0",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+      "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=2&$select=id%2cdisplayName&$skiptoken=m~AQAnOzIwZWVlYzRiMzU3MTRkYWU4YjlkZGIwYjIzMTJlMTM0OzswOzA7",
+      "value": [
+        {
+          "id": "97da026e-c324-5dc8-80ce-8e10ef7487ed",
+          "displayName": "person-8d7e91a4"
+        },
+        {
+          "id": "c8980346-58bb-51a1-b2b7-b7ada53bc8c6",
+          "displayName": "person-80fc3ed3"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-paged",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "2",
+          "$select": "id,displayName"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "method": "GET",
+          "endpoint": "/users",
+          "query": {
+            "$top": "2",
+            "$select": "id,displayName"
+          }
+        },
+        "variant": "paged",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users(id,displayName)",
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=2&$select=id%2cdisplayName&$skiptoken=m~AQAnOzIwZWVlYzRiMzU3MTRkYWU4YjlkZGIwYjIzMTJlMTM0OzswOzA7",
+          "value": [
+            {
+              "id": "97da026e-c324-5dc8-80ce-8e10ef7487ed",
+              "displayName": "person-8d7e91a4"
+            },
+            {
+              "id": "c8980346-58bb-51a1-b2b7-b7ada53bc8c6",
+              "displayName": "person-80fc3ed3"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

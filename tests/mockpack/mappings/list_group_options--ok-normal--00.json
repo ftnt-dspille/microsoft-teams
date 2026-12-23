@@ -1,0 +1,288 @@
+{
+  "name": "list_group_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/groups",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName"
+      },
+      "$top": {
+        "equalTo": "100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "695eed71-2f1e-5369-87f3-131d4137a305",
+      "client-request-id": "695eed71-2f1e-5369-87f3-131d4137a305",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#groups(id,displayName)",
+      "value": [
+        {
+          "id": "735b2e0b-2eb3-5088-97ee-0257ce57cae4",
+          "displayName": "person-1ae6bc56"
+        },
+        {
+          "id": "052797b6-cdb2-5691-9349-1820d0ad454a",
+          "displayName": "person-246c5758"
+        },
+        {
+          "id": "badab51f-334c-5c03-9e21-93cd9fbf1b6f",
+          "displayName": "person-eed8a924"
+        },
+        {
+          "id": "1ec373eb-83cf-5fb8-9e60-e77a77afd5ed",
+          "displayName": "person-2b6d9cef"
+        },
+        {
+          "id": "6492b747-42a0-5ae6-9369-c5504d8c7f93",
+          "displayName": "person-42582d1a"
+        },
+        {
+          "id": "7d7c236f-f32f-55fa-968e-1cacc8675088",
+          "displayName": "person-46210f93"
+        },
+        {
+          "id": "12e37fc2-59e3-5c1d-bf7a-fff96cce2be6",
+          "displayName": "person-93b9dbeb"
+        },
+        {
+          "id": "42e8eeed-cdb9-5c51-92ca-2514c06dc94e",
+          "displayName": "person-7b9b9289"
+        },
+        {
+          "id": "faa7b913-618f-5924-b96f-2941e5d36e3b",
+          "displayName": "person-b08d1764"
+        },
+        {
+          "id": "e406425a-3ab7-566e-9ddb-8292c50be458",
+          "displayName": "person-eb5747bc"
+        },
+        {
+          "id": "38b62b3c-48b2-5405-bcad-5b3700efbaab",
+          "displayName": "person-a732729f"
+        },
+        {
+          "id": "194e8b6c-31d5-54fe-b7d8-ae1a137cd7fd",
+          "displayName": "person-436daf2a"
+        },
+        {
+          "id": "5922bde3-d2c7-5dd7-b917-d45ee11640e8",
+          "displayName": "person-df03d7b9"
+        },
+        {
+          "id": "cb1b749e-8c27-58bb-890e-96d7ef9f5b3a",
+          "displayName": "person-f5b11941"
+        },
+        {
+          "id": "9757ce4d-bd32-53c9-8fb9-3f3dce82afd7",
+          "displayName": "person-44e286af"
+        },
+        {
+          "id": "390e9dba-81a8-5062-a078-8a040d113aa7",
+          "displayName": "person-015aa5a3"
+        },
+        {
+          "id": "58da0a7c-25da-57fe-b02b-7dfb3c5f42f9",
+          "displayName": "person-47998ba8"
+        },
+        {
+          "id": "70130858-8688-5246-8f48-9b7bd83eb313",
+          "displayName": "person-78efdafc"
+        },
+        {
+          "id": "8a0df414-e8bc-55c8-a09a-400851a1575f",
+          "displayName": "person-78efdafc"
+        },
+        {
+          "id": "4705e0be-38cb-528d-aa16-11aed5f14eb5",
+          "displayName": "person-68633248"
+        },
+        {
+          "id": "707636e6-e1c5-538a-b49d-fc70505f194e",
+          "displayName": "person-1cb19dd5"
+        },
+        {
+          "id": "4f1b4ac4-8821-562c-942c-6adbe1b868f5",
+          "displayName": "person-78efdafc"
+        },
+        {
+          "id": "b2575c0a-2f5c-5a09-85c6-c46d6fd390b7",
+          "displayName": "person-68633248"
+        },
+        {
+          "id": "695834b7-8cfd-5072-85e5-97201faf1c46",
+          "displayName": "person-42582d1a"
+        },
+        {
+          "id": "7e2eaeba-cc7d-5dbe-a5e6-3759c5641690",
+          "displayName": "person-c7c1e470"
+        },
+        {
+          "id": "456b7b87-a8c9-5d38-a97f-305d4ec05d44",
+          "displayName": "person-922f504b"
+        },
+        {
+          "id": "43c627b7-a63e-5d39-b7e2-e782ee5a02de",
+          "displayName": "person-ecf0b3c9"
+        },
+        {
+          "id": "6773cca9-86b4-530f-b54f-9ac3c9b8ae19",
+          "displayName": "person-bfe5e406"
+        },
+        {
+          "id": "ID8ff66e3feb8e14",
+          "displayName": "person-ad3fbda7"
+        },
+        {
+          "id": "e139d867-c1fe-5ede-bc3a-55d398fc2821",
+          "displayName": "person-2a35cb54"
+        },
+        {
+          "id": "0f4f5397-75dd-53ed-98b3-8755423162d1",
+          "displayName": "person-d66364ad"
+        },
+        {
+          "id": "59c5b912-7ada-53e8-987d-5770b214c2b0",
+          "displayName": "person-5e10ca05"
+        },
+        {
+          "id": "7d3601fb-6a0b-5dc2-a2da-1c75bd89e46c",
+          "displayName": "person-631cfefd"
+        },
+        {
+          "id": "e61c3f41-d21e-57f2-acb1-b0648e2d6833",
+          "displayName": "person-6e8e46d0"
+        },
+        {
+          "id": "5f34fdd3-e7fa-55ed-9536-a8b1a3532ec5",
+          "displayName": "person-99b63faf"
+        },
+        {
+          "id": "ID18930f94c9c6ec",
+          "displayName": "person-ac08baba"
+        },
+        {
+          "id": "d5a7b191-d3c5-5257-b357-9d996f2a073c",
+          "displayName": "person-cd3f5943"
+        },
+        {
+          "id": "3d0c0116-6884-570a-bfc0-384d7658a4ee",
+          "displayName": "person-ead73244"
+        },
+        {
+          "id": "ID5d29752c751bc7",
+          "displayName": "person-c035a43c"
+        },
+        {
+          "id": "8a8bd0e2-4dbb-5cb2-a415-f92bea1399e5",
+          "displayName": "person-42582d1a"
+        },
+        {
+          "id": "be913c68-b498-5f58-b098-66d260a4bdf2",
+          "displayName": "person-2a35cb54"
+        },
+        {
+          "id": "af699fa0-ef1c-5a59-8f8f-216ad37f43c1",
+          "displayName": "person-d6ac97c3"
+        },
+        {
+          "id": "50c9a79c-b112-5f85-8612-0b8da6b8b80e",
+          "displayName": "person-2a35cb54"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_group_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName",
+          "$top": "100"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "group-example-18 [735b2e0b-2eb3-5088-97ee-0257ce57cae4]",
+          "mockpack intune grp 44d0ae [052797b6-cdb2-5691-9349-1820d0ad454a]",
+          "group-example-5 [badab51f-334c-5c03-9e21-93cd9fbf1b6f]",
+          "team-example-3 [1ec373eb-83cf-5fb8-9e60-e77a77afd5ed]",
+          "mockpack created team [6492b747-42a0-5ae6-9369-c5504d8c7f93]",
+          "group-example-6 [7d7c236f-f32f-55fa-968e-1cacc8675088]",
+          "group-example-17 [12e37fc2-59e3-5c1d-bf7a-fff96cce2be6]",
+          "SOC Scratch mockpack grp c83ade [42e8eeed-cdb9-5c51-92ca-2514c06dc94e]",
+          "group-example-23 [faa7b913-618f-5924-b96f-2941e5d36e3b]",
+          "group-example-2 [e406425a-3ab7-566e-9ddb-8292c50be458]",
+          "team-example-1 [38b62b3c-48b2-5405-bcad-5b3700efbaab]",
+          "group-example-22 [194e8b6c-31d5-54fe-b7d8-ae1a137cd7fd]",
+          "group-example-9 [5922bde3-d2c7-5dd7-b917-d45ee11640e8]",
+          "group-example-1 [cb1b749e-8c27-58bb-890e-96d7ef9f5b3a]",
+          "team-example-5 [9757ce4d-bd32-53c9-8fb9-3f3dce82afd7]",
+          "group-example-26 [390e9dba-81a8-5062-a078-8a040d113aa7]",
+          "group-example-20 [58da0a7c-25da-57fe-b02b-7dfb3c5f42f9]",
+          "mockpack cloned team [70130858-8688-5246-8f48-9b7bd83eb313]",
+          "mockpack cloned team [8a0df414-e8bc-55c8-a09a-400851a1575f]",
+          "SOC Scratch mockpack created group [4705e0be-38cb-528d-aa16-11aed5f14eb5]",
+          "group-example-16 [707636e6-e1c5-538a-b49d-fc70505f194e]",
+          "mockpack cloned team [4f1b4ac4-8821-562c-942c-6adbe1b868f5]",
+          "SOC Scratch mockpack created group [b2575c0a-2f5c-5a09-85c6-c46d6fd390b7]",
+          "mockpack created team [695834b7-8cfd-5072-85e5-97201faf1c46]",
+          "group-example-11 [7e2eaeba-cc7d-5dbe-a5e6-3759c5641690]",
+          "team-example-6 [456b7b87-a8c9-5d38-a97f-305d4ec05d44]",
+          "mockpack grp-ops a40a25 [43c627b7-a63e-5d39-b7e2-e782ee5a02de]",
+          "group-example-12 [6773cca9-86b4-530f-b54f-9ac3c9b8ae19]",
+          "mockpack grp-ops 8c48dd [ID8ff66e3feb8e14]",
+          "mockpack created group [e139d867-c1fe-5ede-bc3a-55d398fc2821]",
+          "group-example-4 [0f4f5397-75dd-53ed-98b3-8755423162d1]",
+          "group-example-14 [59c5b912-7ada-53e8-987d-5770b214c2b0]",
+          "group-example-7 [7d3601fb-6a0b-5dc2-a2da-1c75bd89e46c]",
+          "example [e61c3f41-d21e-57f2-acb1-b0648e2d6833]",
+          "group-example-3 [5f34fdd3-e7fa-55ed-9536-a8b1a3532ec5]",
+          "mockpack team 39a44c [ID18930f94c9c6ec]",
+          "group-example-21 [d5a7b191-d3c5-5257-b357-9d996f2a073c]",
+          "example Team [3d0c0116-6884-570a-bfc0-384d7658a4ee]",
+          "example [ID5d29752c751bc7]",
+          "mockpack created team [8a8bd0e2-4dbb-5cb2-a415-f92bea1399e5]",
+          "mockpack created group [be913c68-b498-5f58-b098-66d260a4bdf2]",
+          "group-example-24 [af699fa0-ef1c-5a59-8f8f-216ad37f43c1]",
+          "mockpack created group [50c9a79c-b112-5f85-8612-0b8da6b8b80e]"
+        ],
+        "error": null
+      }
+    }
+  }
+}

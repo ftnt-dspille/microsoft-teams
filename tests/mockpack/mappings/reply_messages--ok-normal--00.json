@@ -1,0 +1,83 @@
+{
+  "name": "reply_messages ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec/channels/19:user-418877eb@example.com2/messages/1700000000000/replies"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "id": "1700000000001",
+      "messageType": "message",
+      "createdDateTime": "1970-01-01T00:00:00Z",
+      "from": {
+        "application": null,
+        "device": null,
+        "user": {
+          "id": "074c7ab4-47f9-5c22-a6aa-40cc09647608",
+          "displayName": "person-00000001",
+          "userIdentityType": "aadUser"
+        }
+      },
+      "body": {
+        "contentType": "text",
+        "content": "mock message"
+      },
+      "importance": "normal",
+      "chatId": null,
+      "channelIdentity": {
+        "teamId": "3449a9f4-d103-56fe-bd39-cf24d955cdc2",
+        "channelId": "19:user-323af708@example.com2"
+      },
+      "replyToId": "1700000000000"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "reply_messages",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"body\":{\"content\":\"mockpack probe\"}}"
+      },
+      "step": 0,
+      "case": "ok-normal",
+      "kind": "success",
+      "provenance": "derived",
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "group_id": "ID18930f94c9c6ec",
+          "channel_id": "19:user-418877eb@example.com2",
+          "message_id": "1700000000000",
+          "message": "mockpack probe"
+        },
+        "data_class": "tenant",
+        "variant": "normal",
+        "note": "DERIVED success mock. The request shape comes from a recorded refusal of the same operation; the success response is written from the vendor docs because the test tenant could not produce it (no licence, role or throwaway object).",
+        "result": null,
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "send_chat ok-delegated step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/chats"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "b46ae229-5fed-5aa1-8749-5bf50f97f17b",
+      "client-request-id": "b46ae229-5fed-5aa1-8749-5bf50f97f17b",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats/$entity",
+      "id": "19:user-78717306@example.com",
+      "topic": null,
+      "createdDateTime": "1970-01-01T01:17:36.396Z",
+      "lastUpdatedDateTime": "1970-01-01T01:17:47.713Z",
+      "chatType": "oneOnOne",
+      "webUrl": "https://teams.microsoft.com/l/chat/user-5fd53f05@example.com/0?tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+      "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+      "isHiddenForAllMembers": false,
+      "viewpoint": null,
+      "onlineMeetingInfo": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "send_chat",
+      "case": "ok-delegated",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"chatType\":\"oneOnOne\",\"members\":[{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[\"owner\"],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('user-5c23d7ce@example.com')\"},{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[\"owner\"],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('user-b67fd928@example.com')\"}]}"
+      }
+    }
+  },
+  "scenarioName": "send_chat--ok-delegated",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

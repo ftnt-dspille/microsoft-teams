@@ -1,0 +1,74 @@
+{
+  "name": "create_meeting err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/users/ID8009fb72bcaf34/onlineMeetings"
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "1a17145f-5f43-5291-95c8-d798bfd476f7",
+      "client-request-id": "1a17145f-5f43-5291-95c8-d798bfd476f7"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Forbidden",
+        "message": "Insufficient permissions",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "1a17145f-5f43-5291-95c8-d798bfd476f7",
+          "client-request-id": "1a17145f-5f43-5291-95c8-d798bfd476f7"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_meeting",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"subject\":\"mockpack probe\",\"startDateTime\":\"1970-01-01T10:00:00Z\",\"endDateTime\":\"1970-01-01T11:00:00Z\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "subject": "mockpack probe",
+          "user_id": "ID8009fb72bcaf34",
+          "startDateTime": "1970-01-01T10:00:00Z",
+          "endDateTime": "1970-01-01T11:00:00Z"
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "Needs a tenant application access policy for the app.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [403:Forbidden Details: Insufficient permissions]"
+        }
+      }
+    }
+  }
+}

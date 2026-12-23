@@ -1,0 +1,107 @@
+{
+  "name": "list_channel_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec/channels",
+    "queryParameters": {
+      "$select": {
+        "equalTo": "id,displayName"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "2aeb07cf-ece3-53b4-8bb9-bbd80fe12838",
+      "client-request-id": "2aeb07cf-ece3-53b4-8bb9-bbd80fe12838",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ID18930f94c9c6ec')/channels(id,displayName)",
+      "@odata.count": 7,
+      "value": [
+        {
+          "id": "19:user-0d39f45b@example.com2",
+          "displayName": "person-829301aa"
+        },
+        {
+          "id": "19:user-663830e7@example.com2",
+          "displayName": "person-44feb77c"
+        },
+        {
+          "id": "19:user-418877eb@example.com2",
+          "displayName": "person-afe956c3"
+        },
+        {
+          "id": "19:user-90328e11@example.com2",
+          "displayName": "person-fe6441a6"
+        },
+        {
+          "id": "19:user-f2fe630c@example.com2",
+          "displayName": "person-80ed46d0"
+        },
+        {
+          "id": "19:user-0bd6d220@example.com2",
+          "displayName": "person-f46c90eb"
+        },
+        {
+          "id": "19:user-0d49d2e5@example.com2",
+          "displayName": "person-86ad39cb"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_channel_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$select": "id,displayName"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "group_id": "ID18930f94c9c6ec"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "mockpack-archive-aecb [19:user-0d39f45b@example.com2]",
+          "mockpack-delete-aecb [19:user-663830e7@example.com2]",
+          "mockpack-archive [19:user-418877eb@example.com2]",
+          "mockpack created channel [19:user-90328e11@example.com2]",
+          "mockpack-private [19:user-f2fe630c@example.com2]",
+          "mockpack-private-aecb [19:user-0bd6d220@example.com2]",
+          "General [19:user-0d49d2e5@example.com2]"
+        ],
+        "error": null
+      }
+    }
+  }
+}

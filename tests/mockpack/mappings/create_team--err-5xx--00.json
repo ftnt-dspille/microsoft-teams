@@ -1,0 +1,74 @@
+{
+  "name": "create_team err-5xx step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/teams"
+  },
+  "response": {
+    "status": 502,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "ffd677d8-a140-5104-b21a-de56558a2d4c",
+      "client-request-id": "ffd677d8-a140-5104-b21a-de56558a2d4c"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "BadGateway",
+        "message": "Failed to execute backend request.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "ffd677d8-a140-5104-b21a-de56558a2d4c",
+          "client-request-id": "ffd677d8-a140-5104-b21a-de56558a2d4c"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_team",
+      "case": "err-5xx",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"displayName\":\"person-137c6711\",\"description\":\"mockpack probe\",\"visibility\":\"Private\",\"members\":[{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[\"owner\"],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('507a05db-6466-5486-bcbe-5151ab900e1a')\"}],\"user-d4c9730e@example.com\":\"https://graph.microsoft.com/v1.0/teamsTemplates('standard')\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "displayName": "person-137c6711",
+          "description": "mockpack probe",
+          "user_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+          "visibility": "Private"
+        },
+        "variant": "5xx",
+        "data_class": "tenant",
+        "note": "The owner user does not exist.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [502:Bad Gateway Details: Failed to execute backend request.]"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "name": "get_channel ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec/channels"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "12dad4a2-36b6-5472-8f5e-80db8b96daae",
+      "client-request-id": "12dad4a2-36b6-5472-8f5e-80db8b96daae",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ID18930f94c9c6ec')/channels",
+      "@odata.count": 7,
+      "value": [
+        {
+          "id": "19:user-0d39f45b@example.com2",
+          "createdDateTime": "1970-01-01T16:21:21.702Z",
+          "displayName": "person-829301aa",
+          "description": null,
+          "isFavoriteByDefault": null,
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-4e476897@example.com2/mockpack-archive-aecb?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+          "membershipType": "standard",
+          "layoutType": null,
+          "isArchived": true
+        },
+        {
+          "id": "19:user-663830e7@example.com2",
+          "createdDateTime": "1970-01-01T16:21:25.596Z",
+          "displayName": "person-44feb77c",
+          "description": null,
+          "isFavoriteByDefault": null,
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-412c47cf@example.com2/mockpack-delete-aecb?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+          "membershipType": "standard",
+          "layoutType": null,
+          "isArchived": true
+        },
+        {
+          "id": "19:user-418877eb@example.com2",
+          "createdDateTime": "1970-01-01T16:01:09.424Z",
+          "displayName": "person-afe956c3",
+          "description": null,
+          "isFavoriteByDefault": null,
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-f94ffa78@example.com2/mockpack-archive?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+          "membershipType": "standard",
+          "layoutType": null,
+          "isArchived": true
+        },
+        {
+          "id": "19:user-90328e11@example.com2",
+          "createdDateTime": "1970-01-01T16:04:59.647Z",
+          "displayName": "person-fe6441a6",
+          "description": "mockpack probe",
+          "isFavoriteByDefault": null,
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-777e18bc@example.com2/mockpack%20created%20channel?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+          "membershipType": "standard",
+          "layoutType": null,
+          "isArchived": true
+        },
+        {
+          "id": "19:user-f2fe630c@example.com2",
+          "createdDateTime": "1970-01-01T16:01:21.182Z",
+          "displayName": "person-80ed46d0",
+          "description": null,
+          "isFavoriteByDefault": null,
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-31cc03da@example.com2/mockpack-private?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False&ngc=True",
+          "membershipType": "private",
+          "layoutType": null,
+          "isArchived": true
+        },
+        {
+          "id": "19:user-0bd6d220@example.com2",
+          "createdDateTime": "1970-01-01T16:21:46.21Z",
+          "displayName": "person-f46c90eb",
+          "description": null,
+          "isFavoriteByDefault": null,
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-8dcee1fa@example.com2/mockpack-private-aecb?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False&ngc=True",
+          "membershipType": "private",
+          "layoutType": null,
+          "isArchived": true
+        },
+        {
+          "id": "19:user-0d49d2e5@example.com2",
+          "createdDateTime": "1970-01-01T15:59:45.948Z",
+          "displayName": "person-86ad39cb",
+          "description": "mockpack scratch team updated",
+          "isFavoriteByDefault": null,
+          "email": "user-851496ae@example.com",
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "webUrl": "https://teams.cloud.microsoft/l/channel/user-b2fb94da@example.com2/mockpack%20team%2039a44c?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+          "membershipType": "standard",
+          "layoutType": null,
+          "isArchived": true
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_channel",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "group_id": "ID18930f94c9c6ec"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ID18930f94c9c6ec')/channels",
+          "@odata.count": 7,
+          "value": [
+            {
+              "id": "19:user-0d39f45b@example.com2",
+              "createdDateTime": "1970-01-01T16:21:21.702Z",
+              "displayName": "person-829301aa",
+              "description": null,
+              "isFavoriteByDefault": null,
+              "email": null,
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-4e476897@example.com2/mockpack-archive-aecb?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+              "membershipType": "standard",
+              "layoutType": null,
+              "isArchived": true
+            },
+            {
+              "id": "19:user-663830e7@example.com2",
+              "createdDateTime": "1970-01-01T16:21:25.596Z",
+              "displayName": "person-44feb77c",
+              "description": null,
+              "isFavoriteByDefault": null,
+              "email": null,
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-412c47cf@example.com2/mockpack-delete-aecb?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+              "membershipType": "standard",
+              "layoutType": null,
+              "isArchived": true
+            },
+            {
+              "id": "19:user-418877eb@example.com2",
+              "createdDateTime": "1970-01-01T16:01:09.424Z",
+              "displayName": "person-afe956c3",
+              "description": null,
+              "isFavoriteByDefault": null,
+              "email": null,
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-f94ffa78@example.com2/mockpack-archive?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+              "membershipType": "standard",
+              "layoutType": null,
+              "isArchived": true
+            },
+            {
+              "id": "19:user-90328e11@example.com2",
+              "createdDateTime": "1970-01-01T16:04:59.647Z",
+              "displayName": "person-fe6441a6",
+              "description": "mockpack probe",
+              "isFavoriteByDefault": null,
+              "email": null,
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-777e18bc@example.com2/mockpack%20created%20channel?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+              "membershipType": "standard",
+              "layoutType": null,
+              "isArchived": true
+            },
+            {
+              "id": "19:user-f2fe630c@example.com2",
+              "createdDateTime": "1970-01-01T16:01:21.182Z",
+              "displayName": "person-80ed46d0",
+              "description": null,
+              "isFavoriteByDefault": null,
+              "email": null,
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-31cc03da@example.com2/mockpack-private?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False&ngc=True",
+              "membershipType": "private",
+              "layoutType": null,
+              "isArchived": true
+            },
+            {
+              "id": "19:user-0bd6d220@example.com2",
+              "createdDateTime": "1970-01-01T16:21:46.21Z",
+              "displayName": "person-f46c90eb",
+              "description": null,
+              "isFavoriteByDefault": null,
+              "email": null,
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-8dcee1fa@example.com2/mockpack-private-aecb?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False&ngc=True",
+              "membershipType": "private",
+              "layoutType": null,
+              "isArchived": true
+            },
+            {
+              "id": "19:user-0d49d2e5@example.com2",
+              "createdDateTime": "1970-01-01T15:59:45.948Z",
+              "displayName": "person-86ad39cb",
+              "description": "mockpack scratch team updated",
+              "isFavoriteByDefault": null,
+              "email": "user-851496ae@example.com",
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+              "webUrl": "https://teams.cloud.microsoft/l/channel/user-b2fb94da@example.com2/mockpack%20team%2039a44c?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&allowXTenantAccess=False",
+              "membershipType": "standard",
+              "layoutType": null,
+              "isArchived": true
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "name": "update_team ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "ae45ae93-3abf-56f1-b121-25d103ac2c89",
+      "client-request-id": "ae45ae93-3abf-56f1-b121-25d103ac2c89"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_team",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"description\":\"mockpack scratch team updated\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "id": "ID18930f94c9c6ec",
+          "custom_attributes": {
+            "description": "mockpack scratch team updated"
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "status": "success",
+          "message": "User properties successfully updated",
+          "result": {
+            "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams/$entity",
+            "id": "ID18930f94c9c6ec",
+            "createdDateTime": "1970-01-01T15:59:45.948Z",
+            "displayName": "person-ac08baba",
+            "description": "mockpack scratch team updated",
+            "internalId": "19:user-0d49d2e5@example.com2",
+            "classification": null,
+            "specialization": "none",
+            "visibility": "public",
+            "webUrl": "https://teams.microsoft.com/l/team/user-b2fb94da@example.com2/conversations?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+            "isArchived": false,
+            "isMembershipLimitedToOwners": false,
+            "discoverySettings": {
+              "showInTeamsSearchAndSuggestions": true
+            },
+            "tagSettings": null,
+            "memberSettings": {
+              "allowCreateUpdateChannels": true,
+              "allowCreatePrivateChannels": true,
+              "allowDeleteChannels": true,
+              "allowAddRemoveApps": true,
+              "allowCreateUpdateRemoveTabs": true,
+              "allowCreateUpdateRemoveConnectors": true
+            },
+            "guestSettings": {
+              "allowCreateUpdateChannels": false,
+              "allowDeleteChannels": false
+            },
+            "messagingSettings": {
+              "allowUserEditMessages": true,
+              "allowUserDeleteMessages": true,
+              "allowOwnerDeleteMessages": true,
+              "allowTeamMentions": true,
+              "allowChannelMentions": true
+            },
+            "funSettings": {
+              "allowGiphy": true,
+              "giphyContentRating": "moderate",
+              "allowStickersAndMemes": true,
+              "allowCustomMemes": true
+            },
+            "summary": {
+              "ownersCount": 1,
+              "membersCount": 2,
+              "guestsCount": 0
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "update_team--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

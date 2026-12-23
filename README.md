@@ -156,3 +156,5 @@ for a new chat or channel, so it was not verified and is not used.
 - `make live-lifecycle INSTANCE=<alias> LIVE_ENV=<envrun file> TEAMS_OWNER_PREFIX=<prefix> TEAMS_MEMBER_PREFIX=<prefix>`:
   runs `tools/live_sweep.py`, the per-run create and delete lifecycle (users, groups, clone, meetings), which
   creates its own objects and removes them at the end. `live.yaml` lists these as not live-testable.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

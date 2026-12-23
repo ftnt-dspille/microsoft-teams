@@ -1,0 +1,80 @@
+{
+  "name": "archive_team err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/teams/507a05db-6466-5486-bcbe-5151ab900e1a/archive"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "f35fb109-9dcf-5c85-a6e3-8a481ac1dbf9",
+      "client-request-id": "f35fb109-9dcf-5c85-a6e3-8a481ac1dbf9"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "NotFound",
+        "message": "Failed to execute Templates backend request ArchiveRequest. Request Url: https://teams.microsoft.com/fabric/amer/templates/api/groups/507a05db-6466-5486-bcbe-5151ab900e1a/Archive?setSpoSiteReadOnlyForMembers=False, Request Method: POST, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=2592000\r\nx-operationid: ee4c042df99558c5893c90a8890e9e9d\r\nx-telemetryid: 00-ee4c042df99558c5893c90a8890e9e9d-8864c81da0452c6d-01\r\nX-MSEdge-Ref: Ref A: 72271d88384e5aa78904a169b6e1bb84 Ref B: YQ1AA2090601052 Ref C: 1970-01-01T16:28:14Z\r\nDate: Fri, 18 Dec 2026 16:28:13 GMT\r\n, ErrorMessage : {\"errors\":[{\"message\":\"Team Not found\",\"errorCode\":\"Unknown\"}],\"operationId\":\"ee4c042df99558c5893c90a8890e9e9d\"}",
+        "innerError": {
+          "code": "ItemNotFound",
+          "message": "Failed to execute Templates backend request ArchiveRequest. Request Url: https://teams.microsoft.com/fabric/amer/templates/api/groups/507a05db-6466-5486-bcbe-5151ab900e1a/Archive?setSpoSiteReadOnlyForMembers=False, Request Method: POST, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=2592000\r\nx-operationid: ee4c042df99558c5893c90a8890e9e9d\r\nx-telemetryid: 00-ee4c042df99558c5893c90a8890e9e9d-8864c81da0452c6d-01\r\nX-MSEdge-Ref: Ref A: 72271d88384e5aa78904a169b6e1bb84 Ref B: YQ1AA2090601052 Ref C: 1970-01-01T16:28:14Z\r\nDate: Fri, 18 Dec 2026 16:28:13 GMT\r\n, ErrorMessage : {\"errors\":[{\"message\":\"Team Not found\",\"errorCode\":\"Unknown\"}],\"operationId\":\"ee4c042df99558c5893c90a8890e9e9d\"}",
+          "details": [
+            {
+              "code": "Unknown",
+              "message": "Team Not found",
+              "target": "Templates"
+            }
+          ],
+          "date": "1970-01-01T00:00:00",
+          "request-id": "f35fb109-9dcf-5c85-a6e3-8a481ac1dbf9",
+          "client-request-id": "f35fb109-9dcf-5c85-a6e3-8a481ac1dbf9"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "archive_team",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [404:Not Found Details: Failed to execute Templates backend request ArchiveRequest. Request Url: https://teams.microsoft.com/fabric/amer/templates/api/groups/507a05db-6466-5486-bcbe-5151ab900e1a/Archive?setSpoSiteReadOnlyForMembers=False, Request Method: POST, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=2592000\r\nx-operationid: ee4c042df99558c5893c90a8890e9e9d\r\nx-telemetryid: 00-ee4c042df99558c5893c90a8890e9e9d-8864c81da0452c6d-01\r\nX-MSEdge-Ref: Ref A: 72271d88384e5aa78904a169b6e1bb84 Ref B: YQ1AA2090601052 Ref C: 1970-01-01T16:28:14Z\r\nDate: Fri, 18 Dec 2026 16:28:13 GMT\r\n, ErrorMessage : {\"errors\":[{\"message\":\"Team Not found\",\"errorCode\":\"Unknown\"}],\"operationId\":\"ee4c042df99558c5893c90a8890e9e9d\"}]"
+        }
+      }
+    }
+  }
+}

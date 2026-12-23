@@ -22,12 +22,19 @@ def bot_listener_secret():
     return SECRET_KEY
 
 
-def make_rest_call(endpoint, method, params=None, data=None, json_data=None, headers=None):
-    secret = bot_listener_secret()
-    if secret is None:
-        raise ConnectorError(BOT_LISTENER_MISSING_MSG)
-    try:
+def make_rest_call(endpoint, method, params=None, data=None, json_data=None, headers=None, secret_override=None):
+    if secret_override:
+        # A caller that owns the auth (e.g. the config-driven bot_listener_secret) supplies its own secret;
+        # shipped callers never pass this, so their behavior is unchanged.
+        headers = dict(headers or {})
+        headers.setdefault('Content-Type', 'application/json')
+        headers['Authorization'] = f'Bearer {secret_override}'
+    else:
+        secret = bot_listener_secret()
+        if secret is None:
+            raise ConnectorError(BOT_LISTENER_MISSING_MSG)
         headers = headers if headers else {'Content-Type': 'application/json', 'Authorization': f'Bearer {secret}'}
+    try:
         response = requests.request(method, endpoint, headers=headers, params=params,
                                     data=data, json=json_data, verify=False)
         if response.ok:

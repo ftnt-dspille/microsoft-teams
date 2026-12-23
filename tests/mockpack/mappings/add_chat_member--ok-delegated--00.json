@@ -1,0 +1,59 @@
+{
+  "name": "add_chat_member ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/chats/19:6e5a3612cbcc5bd68f9c2eae0a89717d@thread.v2/members"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "location": "/chats/19:6e5a3612cbcc5bd68f9c2eae0a89717d@thread.v2/members/MCMjMCMjMjA3ZjFiNzEtNzk5NC00YzdiLTg0NjMtODAyMGM1NGMxM2Q3IyMxOTo4MmYyNDZhZTIxOTk0MTRiOWFhMzQ4OTM1NTcxYjg5ZUB0aHJlYWQudjIjI2U0NWRiMTI5LTdiODItNDAxYy05MTllLTYwNjA3MzA4ZGI4Mg==",
+      "request-id": "705882b0-042d-5b16-a355-96c6cf2355a0",
+      "client-request-id": "705882b0-042d-5b16-a355-96c6cf2355a0"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_chat_member",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[\"owner\"],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('user-ef8eb419@example.com')\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "chat_id": "19:6e5a3612cbcc5bd68f9c2eae0a89717d@thread.v2",
+          "member": "user-ef8eb419@example.com",
+          "owner": true
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user; members can only be added to a group chat.",
+        "result": {},
+        "error": null
+      }
+    }
+  }
+}

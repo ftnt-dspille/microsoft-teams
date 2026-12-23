@@ -1,0 +1,208 @@
+{
+  "name": "get_meeting ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/me/onlineMeetings/IDcafd9d1d99c606"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "fe7de250-bb3d-55ca-b402-05031b800e82",
+      "client-request-id": "fe7de250-bb3d-55ca-b402-05031b800e82",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('47d139cb-9e09-51c0-a3cf-298a78b41c34')/onlineMeetings/$entity",
+      "creationDateTime": "1970-01-01T13:55:07.8768851Z",
+      "startDateTime": "1970-01-01T15:00:00Z",
+      "endDateTime": "1970-01-01T15:30:00Z",
+      "joinUrl": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2/0?context=%7b%22Tid%22%3a%225c69158a-5cf6-5454-a917-3842bff7700a%22%2c%22Oid%22%3a%2247d139cb-9e09-51c0-a3cf-298a78b41c34%22%7d",
+      "meetingCode": "2790309546470419",
+      "isBroadcast": false,
+      "autoAdmittedUsers": "everyoneInCompany",
+      "joinWebUrl": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2/0?context=%7b%22Tid%22%3a%225c69158a-5cf6-5454-a917-3842bff7700a%22%2c%22Oid%22%3a%2247d139cb-9e09-51c0-a3cf-298a78b41c34%22%7d",
+      "subject": "mockpack seed",
+      "meetingType": "scheduled",
+      "isEntryExitAnnounced": true,
+      "isEndToEndEncryptionEnabled": false,
+      "allowedPresenters": "everyone",
+      "allowAttendeeToEnableMic": true,
+      "allowAttendeeToEnableCamera": true,
+      "allowMeetingChat": "enabled",
+      "allowedLobbyAdmitters": "organizerAndCoOrganizersAndPresenters",
+      "shareMeetingChatHistoryDefault": "none",
+      "allowTeamworkReactions": true,
+      "anonymizeIdentityForRoles": [],
+      "recordAutomatically": false,
+      "allowParticipantsToChangeName": false,
+      "allowTranscription": true,
+      "allowRecording": true,
+      "allowWhiteboard": true,
+      "allowBreakoutRooms": true,
+      "allowLiveShare": "enabled",
+      "allowPowerPointSharing": true,
+      "allowCopyingAndSharingMeetingContent": true,
+      "meetingOptionsWebUrl": "https://teams.microsoft.com/meetingOptions/?organizerId=47d139cb-9e09-51c0-a3cf-298a78b41c34&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&threadId=19_meeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2&messageId=0&language=en-US",
+      "expiryDateTime": "1970-01-01T15:30:00Z",
+      "id": "IDcafd9d1d99c606",
+      "participants": {
+        "organizer": {
+          "upn": "user-5c23d7ce@example.com",
+          "role": "presenter",
+          "identity": {
+            "user": {
+              "@odata.type": "#microsoft.graph.communicationsUserIdentity",
+              "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+              "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+            }
+          }
+        },
+        "attendees": []
+      },
+      "audioConferencing": {
+        "conferenceId": "777441207",
+        "tollNumber": "+1 213-279-1576",
+        "dialinUrl": "https://dialin.teams.cloud.microsoft/5198e766-c213-5aa0-9148-f8e2fbebef80?id=777441207",
+        "tollNumbers": [
+          "+1 213-279-1576"
+        ]
+      },
+      "chatInfo": {
+        "threadId": "19:meeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2",
+        "messageId": "0"
+      },
+      "joinInformation": {
+        "content": "data:text/html,%3cdiv+style%3d%22max-width%3a+1024px%3b+color%3a+%23242424%3b+font-family%3a%27Segoe+UI%27%2c%27Helvetica+Neue%27%2cHelvetica%2cArial%2csans-serif%22+class%3d%22me-email-text%22+lang%3d%22en-US%22%3e%0d%0a++%3cdiv+style%3d%22margin-bottom%3a24px%3boverflow%3ahidden%3bwhite-space%3anowrap%3b%22+aria-hidden%3d%22true%22%3e________________________________________________________________________________%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+12px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+20px%3b+color%3a+%23242424%3b+font-weight%3a+600%22%3eMicrosoft+Teams+meeting%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+6px%3b+overflow-wrap%3a+break-word%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+20px%3b+color%3a+%23242424%3b+font-weight%3a+600%22%3eJoin%3a+%3c%2fspan%3e%0d%0a++++%3ca+id%3d%22meet_invite_block.action.join_link%22+title%3d%22Meeting+join%22+aria-label%3d%22Meeting+join%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+20px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b%22+href%3d%22https%3a%2f%2fteams.microsoft.com%2fmeet%2f2790309546470419%3fp%3dvJv43CQ83FQ03FvI29%22%3ehttps%3a%2f%2fteams.microsoft.com%2fmeet%2f2790309546470419%3fp%3dvJv43CQ83FQ03FvI29%3c%2fa%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3eMeeting+ID%3a+%3c%2fspan%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23242424%3b%22%3e279+030+954+647+041+9%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+32px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3ePasscode%3a+%3c%2fspan%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23242424%3b%22%3e3ho9tR9e%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+12px%3b+max-width%3a+1024px%3b%22%3e%0d%0a++++%3chr+style%3d%22border%3a+0%3b+background%3a+%23616161%3b+height%3a+1px%3b%22%3e%3c%2fhr%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+24px%3b%22%3e%0d%0a++++%3ca+id%3d%22meet_invite_block.action.help%22+class%3d%22me-email-link%22+style%3d%22font-size%3a14px%3b+text-decoration%3aunderline%3b+color%3a+%235B5FC7%3b%22+href%3d%22https%3a%2f%2faka.ms%2fJoinTeamsMeeting%3fomkt%3den-US%22%3eNeed+help%3f%3c%2fa%3e%0d%0a++++%3cspan+style%3d%22color%3a+%23616161%22%3e%7c%3c%2fspan%3e%0d%0a+++++%3ca+id%3d%22meet_invite_block.action.join_link_compatibility%22+href%3d%22https%3a%2f%2fteams.microsoft.com%2fl%2fmeetup-join%2f19%253ameeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1%2540thread.v2%2f0%3fcontext%3d%257b%2522Tid%2522%253a%25225c69158a-5cf6-5454-a917-3842bff7700a%2522%252c%2522Oid%2522%253a%252247d139cb-9e09-51c0-a3cf-298a78b41c34%2522%257d%22+class%3d%22me-email-link%22+style%3d%22font-size%3a14px%3b+text-decoration%3aunderline%3b+color%3a+%235B5FC7%3b%22%3eSystem+reference%3c%2fa%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv%3e%0d%0a++++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+16px%3b+color%3a+%23242424%3b+font-weight%3a+600%3b+margin-right%3a+4px%3b%22%3eDial+in+by+phone%3c%2fspan%3e%0d%0a++++%3c%2fdiv%3e%0d%0a++++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++++%3ca+id%3d%22meet_invite_block.action.join_phone_number1%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b+margin-right%3a+6px%3b%22+href%3d%22tel%3a%2b12132791576%2c%2c777441207%26%2335%22%3e%2b1+213-279-1576%2c%2c777441207%23%3c%2fa%3e%0d%0a++++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3eUnited+States%2c+Los+Angeles%3c%2fspan%3e%0d%0a++++%3c%2fdiv%3e%0a%0d%0a++++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++++%3ca+id%3d%22meet_invite_block.action.join_phone_find_local_number%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%22+href%3d%22https%3a%2f%2fdialin.teams.cloud.microsoft%2fc8bdd0f7-6838-4ca9-bfbd-4609b2e7cf49%3fid%3d777441207%22%3eFind+a+local+number%3c%2fa%3e%0d%0a++++%3c%2fdiv%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+24px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3ePhone+conference+ID%3a+%3c%2fspan%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23242424%3b%22%3e777+441+207%23%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a%0d%0a%0d%0a++%3cdiv%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3eFor+organizers%3a+%3c%2fspan%3e%0d%0a++++%3ca+id%3d%22meet_invite_block.action.organizer_meet_options%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b%22+target%3d%22_blank%22+href%3d%22https%3a%2f%2fteams.microsoft.com%2fmeetingOptions%2f%3forganizerId%3d47d139cb-9e09-51c0-a3cf-298a78b41c34%26tenantId%3d5c69158a-5cf6-5454-a917-3842bff7700a%26threadId%3d19_meeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2%26messageId%3d0%26language%3den-US%22+rel%3d%22noreferrer+noopener%22%3eMeeting+options%3c%2fa%3e%0a++++%3cspan+style%3d%22color%3a+%23616161%22%3e%7c%3c%2fspan%3e%0a++++%3ca+id%3d%22meet_invite_block.action.organizer_reset_dialin_pin%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b%22+target%3d%22_blank%22+href%3d%22https%3a%2f%2fdialin.teams.cloud.microsoft%2fusp%2fpstnconferencing%22+rel%3d%22noreferrer+noopener%22%3eReset+dial-in+PIN%3c%2fa%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-top%3a+24px%3b+margin-bottom%3a+6px%3b%22%3e%0d%0a++++%0d%0a++++%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+24px%3b%22%3e%0d%0a++++%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a24px%3boverflow%3ahidden%3bwhite-space%3anowrap%3b%22+aria-hidden%3d%22true%22%3e________________________________________________________________________________%3c%2fdiv%3e%0d%0a%0d%0a%3c%2fdiv%3e",
+        "contentType": "html"
+      },
+      "joinMeetingIdSettings": {
+        "isPasscodeRequired": true,
+        "joinMeetingId": "2790309546470419",
+        "passcode": "3ho9tR9e"
+      },
+      "lobbyBypassSettings": {
+        "scope": "organization",
+        "isDialInBypassEnabled": false
+      },
+      "cloudVideoInteropInfo": {}
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_meeting",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "meeting_id": "IDcafd9d1d99c606",
+          "user_id": "47d139cb-9e09-51c0-a3cf-298a78b41c34"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user (OnlineMeetings.ReadWrite).",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('47d139cb-9e09-51c0-a3cf-298a78b41c34')/onlineMeetings/$entity",
+          "creationDateTime": "1970-01-01T13:55:07.8768851Z",
+          "startDateTime": "1970-01-01T15:00:00Z",
+          "endDateTime": "1970-01-01T15:30:00Z",
+          "joinUrl": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2/0?context=%7b%22Tid%22%3a%225c69158a-5cf6-5454-a917-3842bff7700a%22%2c%22Oid%22%3a%2247d139cb-9e09-51c0-a3cf-298a78b41c34%22%7d",
+          "meetingCode": "2790309546470419",
+          "isBroadcast": false,
+          "autoAdmittedUsers": "everyoneInCompany",
+          "joinWebUrl": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2/0?context=%7b%22Tid%22%3a%225c69158a-5cf6-5454-a917-3842bff7700a%22%2c%22Oid%22%3a%2247d139cb-9e09-51c0-a3cf-298a78b41c34%22%7d",
+          "subject": "mockpack seed",
+          "meetingType": "scheduled",
+          "isEntryExitAnnounced": true,
+          "isEndToEndEncryptionEnabled": false,
+          "allowedPresenters": "everyone",
+          "allowAttendeeToEnableMic": true,
+          "allowAttendeeToEnableCamera": true,
+          "allowMeetingChat": "enabled",
+          "allowedLobbyAdmitters": "organizerAndCoOrganizersAndPresenters",
+          "shareMeetingChatHistoryDefault": "none",
+          "allowTeamworkReactions": true,
+          "anonymizeIdentityForRoles": [],
+          "recordAutomatically": false,
+          "allowParticipantsToChangeName": false,
+          "allowTranscription": true,
+          "allowRecording": true,
+          "allowWhiteboard": true,
+          "allowBreakoutRooms": true,
+          "allowLiveShare": "enabled",
+          "allowPowerPointSharing": true,
+          "allowCopyingAndSharingMeetingContent": true,
+          "meetingOptionsWebUrl": "https://teams.microsoft.com/meetingOptions/?organizerId=47d139cb-9e09-51c0-a3cf-298a78b41c34&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a&threadId=19_meeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2&messageId=0&language=en-US",
+          "expiryDateTime": "1970-01-01T15:30:00Z",
+          "id": "IDcafd9d1d99c606",
+          "participants": {
+            "organizer": {
+              "upn": "user-5c23d7ce@example.com",
+              "role": "presenter",
+              "identity": {
+                "user": {
+                  "@odata.type": "#microsoft.graph.communicationsUserIdentity",
+                  "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+                  "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+                }
+              }
+            },
+            "attendees": []
+          },
+          "audioConferencing": {
+            "conferenceId": "777441207",
+            "tollNumber": "+1 213-279-1576",
+            "dialinUrl": "https://dialin.teams.cloud.microsoft/5198e766-c213-5aa0-9148-f8e2fbebef80?id=777441207",
+            "tollNumbers": [
+              "+1 213-279-1576"
+            ]
+          },
+          "chatInfo": {
+            "threadId": "19:meeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2",
+            "messageId": "0"
+          },
+          "joinInformation": {
+            "content": "data:text/html,%3cdiv+style%3d%22max-width%3a+1024px%3b+color%3a+%23242424%3b+font-family%3a%27Segoe+UI%27%2c%27Helvetica+Neue%27%2cHelvetica%2cArial%2csans-serif%22+class%3d%22me-email-text%22+lang%3d%22en-US%22%3e%0d%0a++%3cdiv+style%3d%22margin-bottom%3a24px%3boverflow%3ahidden%3bwhite-space%3anowrap%3b%22+aria-hidden%3d%22true%22%3e________________________________________________________________________________%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+12px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+20px%3b+color%3a+%23242424%3b+font-weight%3a+600%22%3eMicrosoft+Teams+meeting%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+6px%3b+overflow-wrap%3a+break-word%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+20px%3b+color%3a+%23242424%3b+font-weight%3a+600%22%3eJoin%3a+%3c%2fspan%3e%0d%0a++++%3ca+id%3d%22meet_invite_block.action.join_link%22+title%3d%22Meeting+join%22+aria-label%3d%22Meeting+join%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+20px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b%22+href%3d%22https%3a%2f%2fteams.microsoft.com%2fmeet%2f2790309546470419%3fp%3dvJv43CQ83FQ03FvI29%22%3ehttps%3a%2f%2fteams.microsoft.com%2fmeet%2f2790309546470419%3fp%3dvJv43CQ83FQ03FvI29%3c%2fa%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3eMeeting+ID%3a+%3c%2fspan%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23242424%3b%22%3e279+030+954+647+041+9%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+32px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3ePasscode%3a+%3c%2fspan%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23242424%3b%22%3e3ho9tR9e%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+12px%3b+max-width%3a+1024px%3b%22%3e%0d%0a++++%3chr+style%3d%22border%3a+0%3b+background%3a+%23616161%3b+height%3a+1px%3b%22%3e%3c%2fhr%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+24px%3b%22%3e%0d%0a++++%3ca+id%3d%22meet_invite_block.action.help%22+class%3d%22me-email-link%22+style%3d%22font-size%3a14px%3b+text-decoration%3aunderline%3b+color%3a+%235B5FC7%3b%22+href%3d%22https%3a%2f%2faka.ms%2fJoinTeamsMeeting%3fomkt%3den-US%22%3eNeed+help%3f%3c%2fa%3e%0d%0a++++%3cspan+style%3d%22color%3a+%23616161%22%3e%7c%3c%2fspan%3e%0d%0a+++++%3ca+id%3d%22meet_invite_block.action.join_link_compatibility%22+href%3d%22https%3a%2f%2fteams.microsoft.com%2fl%2fmeetup-join%2f19%253ameeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1%2540thread.v2%2f0%3fcontext%3d%257b%2522Tid%2522%253a%25225c69158a-5cf6-5454-a917-3842bff7700a%2522%252c%2522Oid%2522%253a%252247d139cb-9e09-51c0-a3cf-298a78b41c34%2522%257d%22+class%3d%22me-email-link%22+style%3d%22font-size%3a14px%3b+text-decoration%3aunderline%3b+color%3a+%235B5FC7%3b%22%3eSystem+reference%3c%2fa%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv%3e%0d%0a++++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+16px%3b+color%3a+%23242424%3b+font-weight%3a+600%3b+margin-right%3a+4px%3b%22%3eDial+in+by+phone%3c%2fspan%3e%0d%0a++++%3c%2fdiv%3e%0d%0a++++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++++%3ca+id%3d%22meet_invite_block.action.join_phone_number1%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b+margin-right%3a+6px%3b%22+href%3d%22tel%3a%2b12132791576%2c%2c777441207%26%2335%22%3e%2b1+213-279-1576%2c%2c777441207%23%3c%2fa%3e%0d%0a++++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3eUnited+States%2c+Los+Angeles%3c%2fspan%3e%0d%0a++++%3c%2fdiv%3e%0a%0d%0a++++%3cdiv+style%3d%22margin-bottom%3a+6px%3b%22%3e%0d%0a++++++%3ca+id%3d%22meet_invite_block.action.join_phone_find_local_number%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%22+href%3d%22https%3a%2f%2fdialin.teams.cloud.microsoft%2fc8bdd0f7-6838-4ca9-bfbd-4609b2e7cf49%3fid%3d777441207%22%3eFind+a+local+number%3c%2fa%3e%0d%0a++++%3c%2fdiv%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+24px%3b%22%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3ePhone+conference+ID%3a+%3c%2fspan%3e%0d%0a++++%3cspan+class%3d%22me-email-text%22+style%3d%22font-size%3a+14px%3b+color%3a+%23242424%3b%22%3e777+441+207%23%3c%2fspan%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a%0d%0a%0d%0a++%3cdiv%3e%0d%0a++++%3cspan+class%3d%22me-email-text-secondary%22+style%3d%22font-size%3a+14px%3b+color%3a+%23616161%3b%22%3eFor+organizers%3a+%3c%2fspan%3e%0d%0a++++%3ca+id%3d%22meet_invite_block.action.organizer_meet_options%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b%22+target%3d%22_blank%22+href%3d%22https%3a%2f%2fteams.microsoft.com%2fmeetingOptions%2f%3forganizerId%3d47d139cb-9e09-51c0-a3cf-298a78b41c34%26tenantId%3d5c69158a-5cf6-5454-a917-3842bff7700a%26threadId%3d19_meeting_Y2JjMTViZDItNzI0OC00NjU5LTk2OGQtNTk2MmYwODJkNjc1@thread.v2%26messageId%3d0%26language%3den-US%22+rel%3d%22noreferrer+noopener%22%3eMeeting+options%3c%2fa%3e%0a++++%3cspan+style%3d%22color%3a+%23616161%22%3e%7c%3c%2fspan%3e%0a++++%3ca+id%3d%22meet_invite_block.action.organizer_reset_dialin_pin%22+class%3d%22me-email-link%22+style%3d%22font-size%3a+14px%3b+text-decoration%3a+underline%3b+color%3a+%235B5FC7%3b%22+target%3d%22_blank%22+href%3d%22https%3a%2f%2fdialin.teams.cloud.microsoft%2fusp%2fpstnconferencing%22+rel%3d%22noreferrer+noopener%22%3eReset+dial-in+PIN%3c%2fa%3e%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-top%3a+24px%3b+margin-bottom%3a+6px%3b%22%3e%0d%0a++++%0d%0a++++%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a+24px%3b%22%3e%0d%0a++++%0d%0a++%3c%2fdiv%3e%0d%0a%0d%0a%0d%0a%0d%0a++%3cdiv+style%3d%22margin-bottom%3a24px%3boverflow%3ahidden%3bwhite-space%3anowrap%3b%22+aria-hidden%3d%22true%22%3e________________________________________________________________________________%3c%2fdiv%3e%0d%0a%0d%0a%3c%2fdiv%3e",
+            "contentType": "html"
+          },
+          "joinMeetingIdSettings": {
+            "isPasscodeRequired": true,
+            "joinMeetingId": "2790309546470419",
+            "passcode": "3ho9tR9e"
+          },
+          "lobbyBypassSettings": {
+            "scope": "organization",
+            "isDialInBypassEnabled": false
+          },
+          "cloudVideoInteropInfo": {}
+        },
+        "error": null
+      }
+    }
+  }
+}

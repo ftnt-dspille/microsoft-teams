@@ -1,0 +1,74 @@
+{
+  "name": "list_user_joined_teams err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/507a05db-6466-5486-bcbe-5151ab900e1a/joinedTeams"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "969b92f3-7840-5b12-a00a-8b54586caf4d",
+      "client-request-id": "969b92f3-7840-5b12-a00a-8b54586caf4d"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "NotFound",
+        "message": "Failed to execute MsGraph backend request GetUserGroupsS2SRequest. Workload MsGraph_DirectoryServices. Request Url: https://graph.microsoft.com/edu/users/507a05db-6466-5486-bcbe-5151ab900e1a/memberOf/$/microsoft.graph.group?$filter=groupTypes/any(c:c+eq+'Unified')&$top=999, Request Method: GET, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=31536000\r\nrequest-id: 938c92a9-96c5-5d09-817f-bd614017b60f\r\nclient-request-id: 938c92a9-96c5-5d09-817f-bd614017b60f\r\nx-ms-ags-diagnostic: {\"ServerInfo\":{\"DataCenter\":\"Canada East\",\"Slice\":\"E\",\"Ring\":\"3\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"QB1PEPF00022557\"}}\r\nx-ms-resource-unit: 2\r\nDate: Fri, 18 Dec 2026 16:22:32 GMT\r\n, Reason Phrase: Not Found, Request ID cebe7d6e869952588dd1b6ab28171169.",
+        "innerError": {
+          "code": "ItemNotFound",
+          "message": "Failed to execute MsGraph backend request GetUserGroupsS2SRequest. Workload MsGraph_DirectoryServices. Request Url: https://graph.microsoft.com/edu/users/507a05db-6466-5486-bcbe-5151ab900e1a/memberOf/$/microsoft.graph.group?$filter=groupTypes/any(c:c+eq+'Unified')&$top=999, Request Method: GET, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=31536000\r\nrequest-id: 938c92a9-96c5-5d09-817f-bd614017b60f\r\nclient-request-id: 938c92a9-96c5-5d09-817f-bd614017b60f\r\nx-ms-ags-diagnostic: {\"ServerInfo\":{\"DataCenter\":\"Canada East\",\"Slice\":\"E\",\"Ring\":\"3\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"QB1PEPF00022557\"}}\r\nx-ms-resource-unit: 2\r\nDate: Fri, 18 Dec 2026 16:22:32 GMT\r\n, Reason Phrase: Not Found, Request ID cebe7d6e869952588dd1b6ab28171169.",
+          "details": [],
+          "date": "1970-01-01T00:00:00",
+          "request-id": "969b92f3-7840-5b12-a00a-8b54586caf4d",
+          "client-request-id": "969b92f3-7840-5b12-a00a-8b54586caf4d"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_user_joined_teams",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "user_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [404:Not Found Details: Failed to execute MsGraph backend request GetUserGroupsS2SRequest. Workload MsGraph_DirectoryServices. Request Url: https://graph.microsoft.com/edu/users/507a05db-6466-5486-bcbe-5151ab900e1a/memberOf/$/microsoft.graph.group?$filter=groupTypes/any(c:c+eq+'Unified')&$top=999, Request Method: GET, Response Status Code: NotFound, Response Headers: Strict-Transport-Security: max-age=31536000\r\nrequest-id: 938c92a9-96c5-5d09-817f-bd614017b60f\r\nclient-request-id: 938c92a9-96c5-5d09-817f-bd614017b60f\r\nx-ms-ags-diagnostic: {\"ServerInfo\":{\"DataCenter\":\"Canada East\",\"Slice\":\"E\",\"Ring\":\"3\",\"ScaleUnit\":\"002\",\"RoleInstance\":\"QB1PEPF00022557\"}}\r\nx-ms-resource-unit: 2\r\nDate: Fri, 18 Dec 2026 16:22:32 GMT\r\n, Reason Phrase: Not Found, Request ID cebe7d6e869952588dd1b6ab28171169.]"
+        }
+      }
+    }
+  }
+}

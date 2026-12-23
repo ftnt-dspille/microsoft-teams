@@ -1,0 +1,126 @@
+{
+ "name": "send_chat ok-normal step 0",
+ "priority": 5,
+ "request": {
+  "method": "GET",
+  "urlPath": "/v1.0/users",
+  "queryParameters": {
+   "$filter": {
+    "equalTo": "mail eq 'user-f5397cf6@example.com'"
+   }
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+   "request-id": "b734d812-ed26-58c6-a725-d4dfd0cb3f05",
+   "client-request-id": "b734d812-ed26-58c6-a725-d4dfd0cb3f05",
+   "odata-version": "4.0"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+   "value": [
+    {
+     "businessPhones": [],
+     "displayName": "person-b960d667",
+     "givenName": null,
+     "jobTitle": null,
+     "mail": "user-b67fd928@example.com",
+     "mobilePhone": null,
+     "officeLocation": null,
+     "preferredLanguage": null,
+     "surname": null,
+     "userPrincipalName": "user-b67fd928@example.com",
+     "id": "50f7c103-9b4b-522c-a6c7-923f554984c5"
+    }
+   ]
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "send_chat",
+   "case": "ok-normal",
+   "step": 0,
+   "kind": "success",
+   "provenance": "derived",
+   "auth": true,
+   "exchange": {
+    "query": {
+     "$filter": "mail eq 'user-f5397cf6@example.com'"
+    },
+    "request_headers": {
+     "accept": "*/*",
+     "content-type": "application/json",
+     "consistencylevel": "eventual"
+    },
+    "request_body": null
+   },
+   "case_meta": {
+    "config": {
+     "auth_type": "On behalf of User - Delegate Permission",
+     "resource": "https://graph.microsoft.com",
+     "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+     "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+     "client_secret": "REDACTED",
+     "verify_ssl": true,
+     "config_id": "mockpack-config",
+     "accessToken": "REDACTED",
+     "expiresOn": 4102444800.0,
+     "enable_teams_bot": false
+    },
+    "params": {
+     "sender_user_email": "user-5c23d7ce@example.com",
+     "receiver_user_email": "user-b67fd928@example.com",
+     "message_type": "Text",
+     "message": "mockpack chat"
+    },
+    "variant": "normal",
+    "data_class": "tenant",
+    "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused.",
+    "result": {
+     "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats('user-5fd53f05@example.com')/messages/$entity",
+     "id": "1797774467231",
+     "replyToId": null,
+     "etag": "1797774467231",
+     "messageType": "message",
+     "createdDateTime": "1970-01-01T13:47:47.231Z",
+     "lastModifiedDateTime": "1970-01-01T13:47:47.231Z",
+     "lastEditedDateTime": null,
+     "deletedDateTime": null,
+     "subject": null,
+     "summary": null,
+     "chatId": "19:user-78717306@example.com",
+     "importance": "normal",
+     "locale": "en-us",
+     "webUrl": "https://teams.microsoft.com/l/message/user-5fd53f05@example.com/1797774467231?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+     "channelIdentity": null,
+     "policyViolation": null,
+     "eventDetail": null,
+     "from": {
+      "application": null,
+      "device": null,
+      "user": {
+       "@odata.type": "#microsoft.graph.teamworkUserIdentity",
+       "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34",
+       "displayName": "person-4f5d6e0a",
+       "userIdentityType": "aadUser",
+       "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+      }
+     },
+     "body": {
+      "contentType": "text",
+      "content": "mockpack chat"
+     },
+     "attachments": [],
+     "mentions": [],
+     "reactions": []
+    },
+    "error": null
+   }
+  }
+ },
+ "scenarioName": "send_chat--ok-normal",
+ "requiredScenarioState": "Started",
+ "newScenarioState": "step-1"
+}

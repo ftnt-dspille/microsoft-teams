@@ -1,0 +1,35 @@
+{
+ "name": "send_message_or_approval_form_to_bot ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/msteamsbot/api/sendCard"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body": "ok"
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "send_message_or_approval_form_to_bot",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "derived",
+   "auth": false,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "content-type": "application/json"
+    },
+    "request_body": "{\"message\": \"mockpack probe\"}"
+   }
+  }
+ },
+ "scenarioName": "send_message_or_approval_form_to_bot--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

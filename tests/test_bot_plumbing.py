@@ -57,7 +57,7 @@ def _bot_config(**extra):
 def test_token_request_uses_the_configs_own_tenant_not_the_pseudo_tenant(monkeypatch, saved):
     seen = {}
 
-    def fake_request(method, url, headers=None, data=None):
+    def fake_request(method, url, headers=None, data=None, verify=None):
         seen.update(method=method, url=url, data=data)
         return Resp(200, {"access_token": "bf-token", "expires_in": 3600})
 
@@ -74,7 +74,7 @@ def test_token_request_uses_the_configs_own_tenant_not_the_pseudo_tenant(monkeyp
 def test_token_falls_back_to_the_pseudo_tenant_when_the_config_has_none(monkeypatch, saved):
     seen = {}
 
-    def fake_request(method, url, headers=None, data=None):
+    def fake_request(method, url, headers=None, data=None, verify=None):
         seen["url"] = url
         return Resp(200, {"access_token": "t", "expires_in": 60})
 

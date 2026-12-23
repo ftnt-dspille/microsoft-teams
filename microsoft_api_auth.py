@@ -1,4 +1,5 @@
 from requests import request
+from urllib.parse import urlsplit
 from time import time, ctime
 from datetime import datetime
 from connectors.core.connector import get_logger, ConnectorError
@@ -25,6 +26,24 @@ def _token_error_message(resp):
     return 'Response {0}: {1} \n Error Message: {2}'.format(resp.status_code, resp.reason, detail)
 
 
+def override_base(value, default, label):
+    """The base URL of an optional override field. Empty means the real service (``default``); anything else
+    must be an http(s) URL with no credentials, query or fragment, so a mock server or proxy can stand in."""
+    value = str(value or '').strip()
+    if not value:
+        return default
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('%s must be an http or https URL without credentials, query or fragment: %r'
+                             % (label, value))
+    return value.rstrip('/')
+
+
 class MicrosoftAuth:
 
     def __init__(self, config):
@@ -39,10 +58,13 @@ class MicrosoftAuth:
             self.host = "{0}".format(self.host)
         else:
             self.host = "https://{0}".format(self.host)
+        # Optional overrides (empty = the real Microsoft hosts) so a mock server can stand in for demos and tests.
+        self.host = override_base(config.get('api_base_url'), self.host, 'API base URL (override)')
+        login_host = override_base(config.get('auth_base_url'), 'https://login.microsoftonline.com', 'Authority base URL (override)')
         tenant_id = config.get('tenant_id')
-        self.auth_url = 'https://login.microsoftonline.com/{0}'.format(tenant_id)
+        self.auth_url = '{0}/{1}'.format(login_host, tenant_id)
         self.auth_type = config.get("auth_type")
-        self.token_url = "https://login.microsoftonline.com/{0}/oauth2/v2.0/token".format(tenant_id)
+        self.token_url = "{0}/{1}/oauth2/v2.0/token".format(login_host, tenant_id)
         if self.auth_type == AUTH_BEHALF_OF_USER:
             self.refresh_token = ""
             self.code = config.get("code")

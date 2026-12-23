@@ -1,0 +1,81 @@
+{
+  "name": "get_users_all_messages err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/ID8009fb72bcaf34/chats/getAllMessages",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "a7deba60-d69a-53c2-9967-ec84355671ce",
+      "client-request-id": "a7deba60-d69a-53c2-9967-ec84355671ce",
+      "www-authenticate": "Bearer realm=\"\", authorization_uri=\"https://login.microsoftonline.com/common/oauth2/authorize\", client_id=\"00000003-0000-0000-c000-000000000000\""
+    },
+    "jsonBody": {
+      "error": {
+        "code": "InvalidAuthenticationToken",
+        "message": "Protocol 'Bearer' failed to validate because The token could not be read.",
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "a7deba60-d69a-53c2-9967-ec84355671ce",
+          "client-request-id": "a7deba60-d69a-53c2-9967-ec84355671ce"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_users_all_messages",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "based_on": "User ID",
+          "user_id": "ID8009fb72bcaf34",
+          "limit": 5
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Invalid bearer token on purpose: Graph answers 401.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [401:Unauthorized Details: Protocol 'Bearer' failed to validate because The token could not be read.]"
+        }
+      }
+    }
+  }
+}

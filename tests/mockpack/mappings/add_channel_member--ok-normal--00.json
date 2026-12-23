@@ -1,0 +1,82 @@
+{
+  "name": "add_channel_member ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec/channels/19:user-0bd6d220@example.com2/members"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://teamsgraph.teams.microsoft.com/v1.0/teams('ID18930f94c9c6ec')/channels('user-8dcee1fa@example.com2')/members('ID8c66fc1089ab4b%3D%3D')/Microsoft.Teams.GraphSvc.aadUserConversationMember",
+      "request-id": "d869686d-25ce-58cd-a9e6-47b851be59a4",
+      "client-request-id": "d869686d-25ce-58cd-a9e6-47b851be59a4",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ID18930f94c9c6ec')/channels('user-8dcee1fa@example.com2')/members/$entity",
+      "@odata.type": "#microsoft.graph.aadUserConversationMember",
+      "id": "ID81585e7d3f3235",
+      "roles": [],
+      "displayName": "person-2b6aadde",
+      "visibleHistoryStartDateTime": null,
+      "userId": "IDb4630e79357069",
+      "email": null,
+      "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_channel_member",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('IDb4630e79357069')\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "team_id": "ID18930f94c9c6ec",
+          "channel_id": "19:user-0bd6d220@example.com2",
+          "member": "IDb4630e79357069"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams('ID18930f94c9c6ec')/channels('user-8dcee1fa@example.com2')/members/$entity",
+          "@odata.type": "#microsoft.graph.aadUserConversationMember",
+          "id": "ID81585e7d3f3235",
+          "roles": [],
+          "displayName": "person-2b6aadde",
+          "visibleHistoryStartDateTime": null,
+          "userId": "IDb4630e79357069",
+          "email": null,
+          "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+        },
+        "error": null
+      }
+    }
+  }
+}

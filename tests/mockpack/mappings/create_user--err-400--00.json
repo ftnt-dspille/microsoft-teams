@@ -1,0 +1,86 @@
+{
+  "name": "create_user err-400 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/users"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "request-id": "9600e09d-8f08-58b6-9db4-7ea6081ad8f3",
+      "client-request-id": "9600e09d-8f08-58b6-9db4-7ea6081ad8f3"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "Request_BadRequest",
+        "message": "Another object with the same value for property userPrincipalName already exists.",
+        "details": [
+          {
+            "code": "ObjectConflict",
+            "message": "Another object with the same value for property userPrincipalName already exists.",
+            "target": "userPrincipalName",
+            "blockedWord": "",
+            "prefix": "",
+            "suffix": ""
+          }
+        ],
+        "innerError": {
+          "date": "1970-01-01T00:00:00",
+          "request-id": "9600e09d-8f08-58b6-9db4-7ea6081ad8f3",
+          "client-request-id": "9600e09d-8f08-58b6-9db4-7ea6081ad8f3"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_user",
+      "case": "err-400",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"accountEnabled\":true,\"displayName\":\"person-607b0be1\",\"mailNickname\":\"person-a3f9a632\",\"userPrincipalName\":\"user-0e3e4a94@example.com\",\"passwordProfile\":\"REDACTED\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "displayName": "person-607b0be1",
+          "accountEnabled": true,
+          "mailNickname": "person-a3f9a632",
+          "userPrincipalName": "user-0e3e4a94@example.com",
+          "password": "REDACTED",
+          "forceChangePasswordNextSignIn": "REDACTED"
+        },
+        "variant": "400",
+        "data_class": "tenant",
+        "note": "The user principal name already exists.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Response [400:Bad Request Details: Another object with the same value for property userPrincipalName already exists.]"
+        }
+      }
+    }
+  }
+}

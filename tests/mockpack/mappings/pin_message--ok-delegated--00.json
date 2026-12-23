@@ -1,0 +1,67 @@
+{
+  "name": "pin_message ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/chats/19:user-78717306@example.com/pinnedMessages"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://teamsgraph.teams.microsoft.com/v1.0/chats('user-5fd53f05@example.com')/pinnedMessages('IDbedf3dd42cc7cb')",
+      "request-id": "73ef9a55-6d76-52f9-9230-7b3ecca246b5",
+      "client-request-id": "73ef9a55-6d76-52f9-9230-7b3ecca246b5",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats('user-5fd53f05@example.com')/pinnedMessages/$entity",
+      "id": "IDbedf3dd42cc7cb"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "pin_message",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"user-a817f142@example.com\":\"https://graph.microsoft.com/v1.0/chats('19:user-78717306@example.com')/messages('IDbedf3dd42cc7cb')\"}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "chat_id": "19:user-78717306@example.com",
+          "message_id": "IDbedf3dd42cc7cb"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused.",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats('user-5fd53f05@example.com')/pinnedMessages/$entity",
+          "id": "IDbedf3dd42cc7cb"
+        },
+        "error": null
+      }
+    }
+  }
+}

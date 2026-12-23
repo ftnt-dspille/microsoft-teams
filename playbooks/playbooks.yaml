@@ -1,4 +1,4 @@
-collection: Sample - Microsoft Teams v2 - 4.1.3
+collection: Sample - Microsoft Teams v2 - 4.1.9
 description: |
   Teams SOC and NOC question flows for the standalone listener. Each manual input is
   delivered to Teams as an Adaptive Card by the listener sender and answered by a click

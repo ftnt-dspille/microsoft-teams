@@ -1,0 +1,87 @@
+{
+  "name": "update_team ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "97eea453-f617-5389-a722-914564ea4615",
+      "client-request-id": "97eea453-f617-5389-a722-914564ea4615",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#teams/$entity",
+      "id": "ID18930f94c9c6ec",
+      "createdDateTime": "1970-01-01T15:59:45.948Z",
+      "displayName": "person-ac08baba",
+      "description": "mockpack scratch team updated",
+      "internalId": "19:user-0d49d2e5@example.com2",
+      "classification": null,
+      "specialization": "none",
+      "visibility": "public",
+      "webUrl": "https://teams.microsoft.com/l/team/user-b2fb94da@example.com2/conversations?groupId=ID18930f94c9c6ec&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+      "isArchived": false,
+      "isMembershipLimitedToOwners": false,
+      "discoverySettings": {
+        "showInTeamsSearchAndSuggestions": true
+      },
+      "tagSettings": null,
+      "memberSettings": {
+        "allowCreateUpdateChannels": true,
+        "allowCreatePrivateChannels": true,
+        "allowDeleteChannels": true,
+        "allowAddRemoveApps": true,
+        "allowCreateUpdateRemoveTabs": true,
+        "allowCreateUpdateRemoveConnectors": true
+      },
+      "guestSettings": {
+        "allowCreateUpdateChannels": false,
+        "allowDeleteChannels": false
+      },
+      "messagingSettings": {
+        "allowUserEditMessages": true,
+        "allowUserDeleteMessages": true,
+        "allowOwnerDeleteMessages": true,
+        "allowTeamMentions": true,
+        "allowChannelMentions": true
+      },
+      "funSettings": {
+        "allowGiphy": true,
+        "giphyContentRating": "moderate",
+        "allowStickersAndMemes": true,
+        "allowCustomMemes": true
+      },
+      "summary": {
+        "ownersCount": 1,
+        "membersCount": 2,
+        "guestsCount": 0
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_team",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      }
+    }
+  },
+  "scenarioName": "update_team--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

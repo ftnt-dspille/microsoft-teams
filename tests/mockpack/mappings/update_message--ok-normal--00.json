@@ -1,0 +1,57 @@
+{
+  "name": "update_message ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "PATCH",
+    "urlPath": "/v1.0/teams/ID18930f94c9c6ec/channels/19:user-418877eb@example.com2/messages/1700000000000"
+  },
+  "response": {
+    "status": 204,
+    "headers": {}
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_message",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"body\":{\"content\":\"x\"}}"
+      },
+      "step": 0,
+      "case": "ok-normal",
+      "kind": "success",
+      "provenance": "derived",
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "scope": "channel",
+          "team_id": "ID18930f94c9c6ec",
+          "channel_id": "19:user-418877eb@example.com2",
+          "message_id": "1700000000000",
+          "message": "x"
+        },
+        "data_class": "tenant",
+        "variant": "normal",
+        "note": "DERIVED success mock. The request shape comes from a recorded refusal of the same operation; the success response is written from the vendor docs because the test tenant could not produce it (no licence, role or throwaway object).",
+        "result": null,
+        "error": null
+      }
+    }
+  }
+}

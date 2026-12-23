@@ -1,0 +1,895 @@
+{
+  "name": "get_chat_messages ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/chats/19:user-4caa13b5@example.com/messages"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "39b07c94-c7d9-5c18-b83f-9f9c3be57498",
+      "client-request-id": "39b07c94-c7d9-5c18-b83f-9f9c3be57498",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats('user-654fa128@example.com')/messages",
+      "@odata.count": 10,
+      "value": [
+        {
+          "id": "1796327774337",
+          "replyToId": null,
+          "etag": "1796327800491",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T19:56:14.337Z",
+          "lastModifiedDateTime": "1970-01-01T19:56:40.491Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": "1970-01-01T19:56:40.491Z",
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796327774337?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": null
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796324224598",
+          "replyToId": null,
+          "etag": "1796324224598",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T18:57:04.598Z",
+          "lastModifiedDateTime": "1970-01-01T18:57:04.598Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324224598?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": "<attachment id=\"1696ed0f472f526982a68b286ab730d4\"></attachment>"
+          },
+          "attachments": [
+            {
+              "id": "1696ed0f472f526982a68b286ab730d4",
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "contentUrl": null,
+              "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"**Maintenance window start**\\n\\nPick the date and time the window opens.\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"size\": \"small\",\r\n      \"style\": \"heading\",\r\n      \"text\": \"Answer *(required)\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"columns\": [\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_date\",\r\n              \"type\": \"Input.Date\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        },\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"placeholder\": \"Select Time\",\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_time\",\r\n              \"type\": \"Input.Time\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        }\r\n      ],\r\n      \"type\": \"ColumnSet\"\r\n    }\r\n  ],\r\n  \"actions\": [\r\n    {\r\n      \"data\": {\r\n        \"value\": \"/api/3/workflow_steps/df7b494d-1192-5e24-9ff4-458eb6eb83bd\",\r\n        \"action_id\": \"578682_1419_4765169\",\r\n        \"cardId\": \"card-578682_1419_4765169\"\r\n      },\r\n      \"title\": \"Submit\",\r\n      \"type\": \"Action.Submit\"\r\n    }\r\n  ],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+              "name": null,
+              "thumbnailUrl": null,
+              "teamsAppId": null
+            }
+          ],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796324095617",
+          "replyToId": null,
+          "etag": "1796324095617",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T18:54:55.617Z",
+          "lastModifiedDateTime": "1970-01-01T18:54:55.617Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324095617?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": "<attachment id=\"06ffd3f2cea95b17891997d431fb425f\"></attachment>"
+          },
+          "attachments": [
+            {
+              "id": "06ffd3f2cea95b17891997d431fb425f",
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "contentUrl": null,
+              "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"**Maintenance window start**\\n\\nPick the date and time the window opens.\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"size\": \"small\",\r\n      \"style\": \"heading\",\r\n      \"text\": \"Answer *(required)\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"columns\": [\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_date\",\r\n              \"type\": \"Input.Date\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        },\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"placeholder\": \"Select Time\",\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_time\",\r\n              \"type\": \"Input.Time\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        }\r\n      ],\r\n      \"type\": \"ColumnSet\"\r\n    }\r\n  ],\r\n  \"actions\": [\r\n    {\r\n      \"data\": {\r\n        \"value\": \"/api/3/workflow_steps/df7b494d-1192-5e24-9ff4-458eb6eb83bd\",\r\n        \"action_id\": \"578677_1412_4765087\",\r\n        \"cardId\": \"card-578677_1412_4765087\"\r\n      },\r\n      \"title\": \"Submit\",\r\n      \"type\": \"Action.Submit\"\r\n    }\r\n  ],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+              "name": null,
+              "thumbnailUrl": null,
+              "teamsAppId": null
+            }
+          ],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796324076667",
+          "replyToId": null,
+          "etag": "1796324080673",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T18:54:36.667Z",
+          "lastModifiedDateTime": "1970-01-01T18:54:40.673Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": "1970-01-01T18:54:40.673Z",
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324076667?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": null
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796324058557",
+          "replyToId": null,
+          "etag": "1796324062269",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T18:54:18.557Z",
+          "lastModifiedDateTime": "1970-01-01T18:54:22.269Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": "1970-01-01T18:54:22.269Z",
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324058557?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": null
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796324037067",
+          "replyToId": null,
+          "etag": "1796324040910",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T18:53:57.067Z",
+          "lastModifiedDateTime": "1970-01-01T18:54:00.91Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": "1970-01-01T18:54:00.91Z",
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324037067?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": null
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796323962440",
+          "replyToId": null,
+          "etag": "1796323962440",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T18:52:42.44Z",
+          "lastModifiedDateTime": "1970-01-01T18:52:42.44Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796323962440?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": "<attachment id=\"d54c1422988d599a85b256a1721ed468\"></attachment>"
+          },
+          "attachments": [
+            {
+              "id": "d54c1422988d599a85b256a1721ed468",
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "contentUrl": null,
+              "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"**Maintenance window start**\\n\\nPick the date and time the window opens.\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"size\": \"small\",\r\n      \"style\": \"heading\",\r\n      \"text\": \"Answer *(required)\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"columns\": [\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_date\",\r\n              \"type\": \"Input.Date\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        },\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"placeholder\": \"Select Time\",\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_time\",\r\n              \"type\": \"Input.Time\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        }\r\n      ],\r\n      \"type\": \"ColumnSet\"\r\n    }\r\n  ],\r\n  \"actions\": [\r\n    {\r\n      \"data\": {\r\n        \"value\": \"/api/3/workflow_steps/df7b494d-1192-5e24-9ff4-458eb6eb83bd\",\r\n        \"action_id\": \"578664_1407_4764947\",\r\n        \"cardId\": \"card-578664_1407_4764947\"\r\n      },\r\n      \"title\": \"Submit\",\r\n      \"type\": \"Action.Submit\"\r\n    }\r\n  ],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+              "name": null,
+              "thumbnailUrl": null,
+              "teamsAppId": null
+            }
+          ],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796259200813",
+          "replyToId": null,
+          "etag": "1796259200813",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T00:53:20.813Z",
+          "lastModifiedDateTime": "1970-01-01T00:53:20.813Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796259200813?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": "<p>Input submitted successfully</p>"
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796259158300",
+          "replyToId": null,
+          "etag": "1796259200365",
+          "messageType": "message",
+          "createdDateTime": "1970-01-01T00:52:38.3Z",
+          "lastModifiedDateTime": "1970-01-01T00:53:20.365Z",
+          "lastEditedDateTime": "1970-01-01T00:53:20.365Z",
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796259158300?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "channelIdentity": null,
+          "policyViolation": null,
+          "eventDetail": null,
+          "from": {
+            "device": null,
+            "user": null,
+            "application": {
+              "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+              "id": "ae10576b-39d4-563b-9876-e352989f259b",
+              "displayName": "person-b205e6e1",
+              "applicationIdentityType": "bot"
+            }
+          },
+          "body": {
+            "contentType": "html",
+            "content": "<attachment id=\"5a3e1ead5f7e508888d4fc6bd40a6f48\"></attachment>"
+          },
+          "attachments": [
+            {
+              "id": "5a3e1ead5f7e508888d4fc6bd40a6f48",
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "contentUrl": null,
+              "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"Answered by example\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"isSubtle\": true,\r\n      \"size\": \"small\",\r\n      \"text\": \"Input 576066_1403_4746206\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"text\": \"M365 listener test: rehearsal E2E click 1\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    }\r\n  ],\r\n  \"actions\": [],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+              "name": null,
+              "thumbnailUrl": null,
+              "teamsAppId": null
+            }
+          ],
+          "mentions": [],
+          "reactions": []
+        },
+        {
+          "id": "1796254068875",
+          "replyToId": null,
+          "etag": "1796254068875",
+          "messageType": "unknownFutureValue",
+          "createdDateTime": "1970-01-01T23:27:48.875Z",
+          "lastModifiedDateTime": "1970-01-01T23:27:48.875Z",
+          "lastEditedDateTime": null,
+          "deletedDateTime": null,
+          "subject": null,
+          "summary": null,
+          "chatId": "19:user-4caa13b5@example.com",
+          "importance": "normal",
+          "locale": "en-us",
+          "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796254068875?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "from": null,
+          "channelIdentity": null,
+          "policyViolation": null,
+          "body": {
+            "contentType": "html",
+            "content": "<systemEventMessage/>"
+          },
+          "attachments": [],
+          "mentions": [],
+          "reactions": [],
+          "eventDetail": {
+            "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+            "visibleHistoryStartDateTime": "1970-01-01T23:27:48.629Z",
+            "members": [
+              {
+                "id": "ID8009fb72bcaf34",
+                "displayName": null,
+                "userIdentityType": "aadUser",
+                "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+              }
+            ],
+            "initiator": {
+              "application": null,
+              "device": null,
+              "user": {
+                "@odata.type": "#microsoft.graph.teamworkUserIdentity",
+                "id": "ID8009fb72bcaf34",
+                "displayName": null,
+                "userIdentityType": "aadUser",
+                "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_chat_messages",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "chat_id": "19:user-4caa13b5@example.com"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats('user-654fa128@example.com')/messages",
+          "@odata.count": 10,
+          "value": [
+            {
+              "id": "1796327774337",
+              "replyToId": null,
+              "etag": "1796327800491",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T19:56:14.337Z",
+              "lastModifiedDateTime": "1970-01-01T19:56:40.491Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": "1970-01-01T19:56:40.491Z",
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796327774337?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": null
+              },
+              "attachments": [],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796324224598",
+              "replyToId": null,
+              "etag": "1796324224598",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T18:57:04.598Z",
+              "lastModifiedDateTime": "1970-01-01T18:57:04.598Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": null,
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324224598?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "<attachment id=\"1696ed0f472f526982a68b286ab730d4\"></attachment>"
+              },
+              "attachments": [
+                {
+                  "id": "1696ed0f472f526982a68b286ab730d4",
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "contentUrl": null,
+                  "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"**Maintenance window start**\\n\\nPick the date and time the window opens.\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"size\": \"small\",\r\n      \"style\": \"heading\",\r\n      \"text\": \"Answer *(required)\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"columns\": [\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_date\",\r\n              \"type\": \"Input.Date\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        },\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"placeholder\": \"Select Time\",\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_time\",\r\n              \"type\": \"Input.Time\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        }\r\n      ],\r\n      \"type\": \"ColumnSet\"\r\n    }\r\n  ],\r\n  \"actions\": [\r\n    {\r\n      \"data\": {\r\n        \"value\": \"/api/3/workflow_steps/df7b494d-1192-5e24-9ff4-458eb6eb83bd\",\r\n        \"action_id\": \"578682_1419_4765169\",\r\n        \"cardId\": \"card-578682_1419_4765169\"\r\n      },\r\n      \"title\": \"Submit\",\r\n      \"type\": \"Action.Submit\"\r\n    }\r\n  ],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+                  "name": null,
+                  "thumbnailUrl": null,
+                  "teamsAppId": null
+                }
+              ],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796324095617",
+              "replyToId": null,
+              "etag": "1796324095617",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T18:54:55.617Z",
+              "lastModifiedDateTime": "1970-01-01T18:54:55.617Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": null,
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324095617?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "<attachment id=\"06ffd3f2cea95b17891997d431fb425f\"></attachment>"
+              },
+              "attachments": [
+                {
+                  "id": "06ffd3f2cea95b17891997d431fb425f",
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "contentUrl": null,
+                  "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"**Maintenance window start**\\n\\nPick the date and time the window opens.\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"size\": \"small\",\r\n      \"style\": \"heading\",\r\n      \"text\": \"Answer *(required)\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"columns\": [\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_date\",\r\n              \"type\": \"Input.Date\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        },\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"placeholder\": \"Select Time\",\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_time\",\r\n              \"type\": \"Input.Time\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        }\r\n      ],\r\n      \"type\": \"ColumnSet\"\r\n    }\r\n  ],\r\n  \"actions\": [\r\n    {\r\n      \"data\": {\r\n        \"value\": \"/api/3/workflow_steps/df7b494d-1192-5e24-9ff4-458eb6eb83bd\",\r\n        \"action_id\": \"578677_1412_4765087\",\r\n        \"cardId\": \"card-578677_1412_4765087\"\r\n      },\r\n      \"title\": \"Submit\",\r\n      \"type\": \"Action.Submit\"\r\n    }\r\n  ],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+                  "name": null,
+                  "thumbnailUrl": null,
+                  "teamsAppId": null
+                }
+              ],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796324076667",
+              "replyToId": null,
+              "etag": "1796324080673",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T18:54:36.667Z",
+              "lastModifiedDateTime": "1970-01-01T18:54:40.673Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": "1970-01-01T18:54:40.673Z",
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324076667?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": null
+              },
+              "attachments": [],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796324058557",
+              "replyToId": null,
+              "etag": "1796324062269",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T18:54:18.557Z",
+              "lastModifiedDateTime": "1970-01-01T18:54:22.269Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": "1970-01-01T18:54:22.269Z",
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324058557?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": null
+              },
+              "attachments": [],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796324037067",
+              "replyToId": null,
+              "etag": "1796324040910",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T18:53:57.067Z",
+              "lastModifiedDateTime": "1970-01-01T18:54:00.91Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": "1970-01-01T18:54:00.91Z",
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796324037067?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": null
+              },
+              "attachments": [],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796323962440",
+              "replyToId": null,
+              "etag": "1796323962440",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T18:52:42.44Z",
+              "lastModifiedDateTime": "1970-01-01T18:52:42.44Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": null,
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796323962440?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "<attachment id=\"d54c1422988d599a85b256a1721ed468\"></attachment>"
+              },
+              "attachments": [
+                {
+                  "id": "d54c1422988d599a85b256a1721ed468",
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "contentUrl": null,
+                  "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"**Maintenance window start**\\n\\nPick the date and time the window opens.\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"size\": \"small\",\r\n      \"style\": \"heading\",\r\n      \"text\": \"Answer *(required)\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"columns\": [\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_date\",\r\n              \"type\": \"Input.Date\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        },\r\n        {\r\n          \"width\": \"stretch\",\r\n          \"items\": [\r\n            {\r\n              \"placeholder\": \"Select Time\",\r\n              \"isRequired\": true,\r\n              \"errorMessage\": \"This field is required.\",\r\n              \"id\": \"answer__fsr_time\",\r\n              \"type\": \"Input.Time\"\r\n            }\r\n          ],\r\n          \"type\": \"Column\"\r\n        }\r\n      ],\r\n      \"type\": \"ColumnSet\"\r\n    }\r\n  ],\r\n  \"actions\": [\r\n    {\r\n      \"data\": {\r\n        \"value\": \"/api/3/workflow_steps/df7b494d-1192-5e24-9ff4-458eb6eb83bd\",\r\n        \"action_id\": \"578664_1407_4764947\",\r\n        \"cardId\": \"card-578664_1407_4764947\"\r\n      },\r\n      \"title\": \"Submit\",\r\n      \"type\": \"Action.Submit\"\r\n    }\r\n  ],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+                  "name": null,
+                  "thumbnailUrl": null,
+                  "teamsAppId": null
+                }
+              ],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796259200813",
+              "replyToId": null,
+              "etag": "1796259200813",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T00:53:20.813Z",
+              "lastModifiedDateTime": "1970-01-01T00:53:20.813Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": null,
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796259200813?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "<p>Input submitted successfully</p>"
+              },
+              "attachments": [],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796259158300",
+              "replyToId": null,
+              "etag": "1796259200365",
+              "messageType": "message",
+              "createdDateTime": "1970-01-01T00:52:38.3Z",
+              "lastModifiedDateTime": "1970-01-01T00:53:20.365Z",
+              "lastEditedDateTime": "1970-01-01T00:53:20.365Z",
+              "deletedDateTime": null,
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796259158300?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "channelIdentity": null,
+              "policyViolation": null,
+              "eventDetail": null,
+              "from": {
+                "device": null,
+                "user": null,
+                "application": {
+                  "@odata.type": "#microsoft.graph.teamworkApplicationIdentity",
+                  "id": "ae10576b-39d4-563b-9876-e352989f259b",
+                  "displayName": "person-b205e6e1",
+                  "applicationIdentityType": "bot"
+                }
+              },
+              "body": {
+                "contentType": "html",
+                "content": "<attachment id=\"5a3e1ead5f7e508888d4fc6bd40a6f48\"></attachment>"
+              },
+              "attachments": [
+                {
+                  "id": "5a3e1ead5f7e508888d4fc6bd40a6f48",
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "contentUrl": null,
+                  "content": "{\r\n  \"type\": \"AdaptiveCard\",\r\n  \"body\": [\r\n    {\r\n      \"text\": \"Answered by example\",\r\n      \"weight\": \"bolder\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"isSubtle\": true,\r\n      \"size\": \"small\",\r\n      \"text\": \"Input 576066_1403_4746206\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    },\r\n    {\r\n      \"text\": \"M365 listener test: rehearsal E2E click 1\",\r\n      \"wrap\": true,\r\n      \"type\": \"TextBlock\"\r\n    }\r\n  ],\r\n  \"actions\": [],\r\n  \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\r\n  \"version\": \"1.2\"\r\n}",
+                  "name": null,
+                  "thumbnailUrl": null,
+                  "teamsAppId": null
+                }
+              ],
+              "mentions": [],
+              "reactions": []
+            },
+            {
+              "id": "1796254068875",
+              "replyToId": null,
+              "etag": "1796254068875",
+              "messageType": "unknownFutureValue",
+              "createdDateTime": "1970-01-01T23:27:48.875Z",
+              "lastModifiedDateTime": "1970-01-01T23:27:48.875Z",
+              "lastEditedDateTime": null,
+              "deletedDateTime": null,
+              "subject": null,
+              "summary": null,
+              "chatId": "19:user-4caa13b5@example.com",
+              "importance": "normal",
+              "locale": "en-us",
+              "webUrl": "https://teams.microsoft.com/l/message/user-654fa128@example.com/1796254068875?context=%7b%22contextType%22%3a%22chat%22%7d&tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+              "from": null,
+              "channelIdentity": null,
+              "policyViolation": null,
+              "body": {
+                "contentType": "html",
+                "content": "<systemEventMessage/>"
+              },
+              "attachments": [],
+              "mentions": [],
+              "reactions": [],
+              "eventDetail": {
+                "@odata.type": "#microsoft.graph.membersAddedEventMessageDetail",
+                "visibleHistoryStartDateTime": "1970-01-01T23:27:48.629Z",
+                "members": [
+                  {
+                    "id": "ID8009fb72bcaf34",
+                    "displayName": null,
+                    "userIdentityType": "aadUser",
+                    "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+                  }
+                ],
+                "initiator": {
+                  "application": null,
+                  "device": null,
+                  "user": {
+                    "@odata.type": "#microsoft.graph.teamworkUserIdentity",
+                    "id": "ID8009fb72bcaf34",
+                    "displayName": null,
+                    "userIdentityType": "aadUser",
+                    "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

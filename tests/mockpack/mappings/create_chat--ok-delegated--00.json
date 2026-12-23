@@ -1,0 +1,79 @@
+{
+  "name": "create_chat ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1.0/chats"
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "location": "https://graph.microsoft.com",
+      "request-id": "f5cb81a1-dd71-5a3e-8a2d-1fab44f3a258",
+      "client-request-id": "f5cb81a1-dd71-5a3e-8a2d-1fab44f3a258",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#chats/$entity",
+      "id": "19:user-78717306@example.com",
+      "topic": null,
+      "createdDateTime": "1970-01-01T01:17:36.396Z",
+      "lastUpdatedDateTime": "1970-01-01T01:17:47.713Z",
+      "chatType": "oneOnOne",
+      "webUrl": "https://teams.microsoft.com/l/chat/user-5fd53f05@example.com/0?tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+      "tenantId": "5c69158a-5cf6-5454-a917-3842bff7700a",
+      "isHiddenForAllMembers": false,
+      "viewpoint": null,
+      "onlineMeetingInfo": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_chat",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": "{\"chatType\":\"oneOnOne\",\"members\":[{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[\"owner\"],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('user-5c23d7ce@example.com')\"},{\"@odata.type\":\"#microsoft.graph.aadUserConversationMember\",\"roles\":[\"owner\"],\"user-ad9b8032@example.com\":\"https://graph.microsoft.com/v1.0/users('user-b67fd928@example.com')\"}]}"
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "chat_type": "oneOnOne",
+          "members": "user-5c23d7ce@example.com,user-b67fd928@example.com"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused.",
+        "result": {
+          "id": "19:user-78717306@example.com",
+          "chatType": "oneOnOne",
+          "topic": null,
+          "webUrl": "https://teams.microsoft.com/l/chat/user-5fd53f05@example.com/0?tenantId=5c69158a-5cf6-5454-a917-3842bff7700a",
+          "firstMessageId": null
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "get_user_presence ok-unknown-user step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/507a05db-6466-5486-bcbe-5151ab900e1a/presence"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "239dfa68-c662-5aec-bd0c-85e8abaf3e5e",
+      "client-request-id": "239dfa68-c662-5aec-bd0c-85e8abaf3e5e",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('507a05db-6466-5486-bcbe-5151ab900e1a')/presence/$entity",
+      "id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+      "availability": "Offline",
+      "activity": "Offline",
+      "sequenceNumber": "A0219774214",
+      "outOfOfficeSettings": null,
+      "statusMessage": null,
+      "workLocation": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_user_presence",
+      "case": "ok-unknown-user",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "user_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+        },
+        "variant": "unknown-user",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('507a05db-6466-5486-bcbe-5151ab900e1a')/presence/$entity",
+          "id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+          "availability": "Offline",
+          "activity": "Offline",
+          "sequenceNumber": "A0219774214",
+          "outOfOfficeSettings": null,
+          "statusMessage": null,
+          "workLocation": null
+        },
+        "error": null
+      }
+    }
+  }
+}

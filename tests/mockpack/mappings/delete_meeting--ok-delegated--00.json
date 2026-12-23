@@ -1,0 +1,59 @@
+{
+  "name": "delete_meeting ok-delegated step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1.0/me/onlineMeetings/ID6d76b9b11c0697"
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "request-id": "c9541682-0460-5828-8e0b-fe9d2714222c",
+      "client-request-id": "c9541682-0460-5828-8e0b-fe9d2714222c"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_meeting",
+      "case": "ok-delegated",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "On behalf of User - Delegate Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "meeting_id": "ID6d76b9b11c0697",
+          "user_id": "47d139cb-9e09-51c0-a3cf-298a78b41c34"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delegated sign-in as the lab test user (OnlineMeetings.ReadWrite).",
+        "result": {
+          "message": "Successfully deleted meeting: ID6d76b9b11c0697"
+        },
+        "error": null
+      }
+    }
+  }
+}

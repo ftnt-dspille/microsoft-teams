@@ -1,0 +1,37 @@
+{
+ "name": "send_message_or_approval_form_to_bot ok-normal step 0",
+ "priority": 5,
+ "request": {
+  "method": "POST",
+  "urlPath": "/v3/conversations"
+ },
+ "response": {
+  "status": 201,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "jsonBody": {
+   "id": "19:mockconversation0000000000000000@thread.tacv2"
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "send_message_or_approval_form_to_bot",
+   "case": "ok-normal",
+   "step": 0,
+   "kind": "success",
+   "provenance": "derived",
+   "auth": true,
+   "exchange": {
+    "query": {},
+    "request_headers": {
+     "content-type": "application/json"
+    },
+    "request_body": "{\"bot\": {\"id\": \"5822bb90-c0a7-46db-bb5e-7581ace0bf56\"}}"
+   }
+  }
+ },
+ "scenarioName": "send_message_or_approval_form_to_bot--ok-normal",
+ "requiredScenarioState": "Started",
+ "newScenarioState": "step-1"
+}

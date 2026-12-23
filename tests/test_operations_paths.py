@@ -858,7 +858,7 @@ def test_conversation_id_with_nothing_to_go_on_is_refused():
 def test_bot_send_posts_the_card_to_the_listener_with_the_app_credentials(monkeypatch):
     seen = {}
     monkeypatch.setattr(ops, "get_conversation_id", lambda c, p, i: "19:conv@thread.v2")
-    monkeypatch.setattr(ops, "make_rest_call", lambda endpoint, method, params=None, data=None:
+    monkeypatch.setattr(ops, "make_rest_call", lambda endpoint, method, params=None, data=None, **kwargs:
                         seen.update(endpoint=endpoint, method=method, params=params, data=data) or "ok")
     params = {"input": {"input": {"bot_context": {"service_url": "https://svc.invalid/"}}, "id": "in1",
                         "step_id": "st1", "workflow": "wf1", "response_mapping": {"options": []}},

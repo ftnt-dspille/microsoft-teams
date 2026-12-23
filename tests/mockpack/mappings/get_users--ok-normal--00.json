@@ -1,0 +1,86 @@
+{
+  "name": "get_users ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1.0/users/IDb4630e79357069"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+      "request-id": "7821a101-1e4c-504d-b5a0-85ea0c870e8d",
+      "client-request-id": "7821a101-1e4c-504d-b5a0-85ea0c870e8d",
+      "odata-version": "4.0"
+    },
+    "jsonBody": {
+      "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users/$entity",
+      "businessPhones": [],
+      "displayName": "person-2b6aadde",
+      "givenName": null,
+      "jobTitle": "Mockpack probe",
+      "mail": null,
+      "mobilePhone": null,
+      "officeLocation": null,
+      "preferredLanguage": null,
+      "surname": null,
+      "userPrincipalName": "user-0e3e4a94@example.com",
+      "id": "IDb4630e79357069"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_users",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json",
+          "consistencylevel": "eventual"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "auth_type": "Without a User - Application Permission",
+          "resource": "https://graph.microsoft.com",
+          "tenant_id": "5c69158a-5cf6-5454-a917-3842bff7700a",
+          "client_id": "db2c5d41-9300-5a3e-b236-a49c3fb2a4b6",
+          "client_secret": "REDACTED",
+          "verify_ssl": true,
+          "config_id": "mockpack-config",
+          "accessToken": "REDACTED",
+          "expiresOn": 4102444800.0,
+          "enable_teams_bot": false
+        },
+        "params": {
+          "based_on": "User ID",
+          "id": "IDb4630e79357069"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users/$entity",
+          "businessPhones": [],
+          "displayName": "person-2b6aadde",
+          "givenName": null,
+          "jobTitle": "Mockpack probe",
+          "mail": null,
+          "mobilePhone": null,
+          "officeLocation": null,
+          "preferredLanguage": null,
+          "surname": null,
+          "userPrincipalName": "user-0e3e4a94@example.com",
+          "id": "IDb4630e79357069"
+        },
+        "error": null
+      }
+    }
+  }
+}

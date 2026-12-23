@@ -1,0 +1,64 @@
+{
+ "name": "send_chat ok-normal step 1",
+ "priority": 5,
+ "request": {
+  "method": "GET",
+  "urlPath": "/v1.0/users",
+  "queryParameters": {
+   "$filter": {
+    "equalTo": "mail eq 'user-7744f2e1@example.com'"
+   }
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json;odata.metadata=minimal;odata.streaming=true;IEEE754Compatible=false;charset=utf-8",
+   "request-id": "53ff89e3-d956-5154-9353-c57d263dcb5c",
+   "client-request-id": "53ff89e3-d956-5154-9353-c57d263dcb5c",
+   "odata-version": "4.0"
+  },
+  "jsonBody": {
+   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+   "value": [
+    {
+     "businessPhones": [],
+     "displayName": "person-4f5d6e0a",
+     "givenName": null,
+     "jobTitle": null,
+     "mail": "user-5c23d7ce@example.com",
+     "mobilePhone": null,
+     "officeLocation": null,
+     "preferredLanguage": null,
+     "surname": null,
+     "userPrincipalName": "user-5c23d7ce@example.com",
+     "id": "47d139cb-9e09-51c0-a3cf-298a78b41c34"
+    }
+   ]
+  }
+ },
+ "metadata": {
+  "mockpack": {
+   "operation": "send_chat",
+   "case": "ok-normal",
+   "step": 1,
+   "kind": "success",
+   "provenance": "derived",
+   "auth": true,
+   "exchange": {
+    "query": {
+     "$filter": "mail eq 'user-7744f2e1@example.com'"
+    },
+    "request_headers": {
+     "accept": "*/*",
+     "content-type": "application/json",
+     "consistencylevel": "eventual"
+    },
+    "request_body": null
+   }
+  }
+ },
+ "scenarioName": "send_chat--ok-normal",
+ "requiredScenarioState": "step-1",
+ "newScenarioState": "step-2"
+}

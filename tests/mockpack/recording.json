@@ -1,0 +1,2281 @@
+{
+ "_about": "Recording plan for mockpack record. Values written as $env:NAME come from a local env file at run time and are never stored. Every case is read-only unless it says writes.",
+ "connector_config": {
+  "auth_type": "Without a User - Application Permission",
+  "resource": "https://graph.microsoft.com",
+  "tenant_id": "$env:M365_TENANT_ID",
+  "client_id": "$env:M365_CLIENT_ID",
+  "client_secret": "$env:M365_CLIENT_SECRET",
+  "verify_ssl": true,
+  "config_id": "mockpack-config",
+  "accessToken": "$env:M365_ACCESS_TOKEN",
+  "expiresOn": 4102444800.0,
+  "enable_teams_bot": false
+ },
+ "data_class": "tenant",
+ "source": {
+  "vendor": "Microsoft Graph (Teams, groups, chats, meetings; application permissions)",
+  "api_version": "v1.0"
+ },
+ "cases": [
+  {
+   "operation": "list_users",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "$top": 3,
+    "$select": "id,displayName,userPrincipalName"
+   }
+  },
+  {
+   "operation": "list_users",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "$top": 3,
+    "$select": "id,displayName,userPrincipalName"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_users",
+   "case": "ok-empty",
+   "kind": "success",
+   "variant": "empty",
+   "params": {
+    "$filter": "displayName eq 'zzz-no-such-user-mockpack'"
+   }
+  },
+  {
+   "operation": "list_users",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "$filter": "notAProperty eq 'x'"
+   }
+  },
+  {
+   "operation": "get_users",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "based_on": "User ID",
+    "id": "$env:TM_USER_ID"
+   }
+  },
+  {
+   "operation": "get_users",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "based_on": "User ID",
+    "id": "$env:TM_USER_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_users",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "based_on": "User ID",
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "create_user",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "displayName": "mockpack created",
+    "accountEnabled": true,
+    "mailNickname": "mockpack-created",
+    "userPrincipalName": "$env:TM_CREATE_UPN",
+    "password": "$env:TM_PW",
+    "forceChangePasswordNextSignIn": true
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/users"
+   ]
+  },
+  {
+   "operation": "create_user",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "displayName": "mockpack created",
+    "accountEnabled": true,
+    "mailNickname": "mockpack-created",
+    "userPrincipalName": "$env:TM_CREATE_UPN",
+    "password": "$env:TM_PW",
+    "forceChangePasswordNextSignIn": true
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "create_user",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "displayName": "mockpack dup",
+    "accountEnabled": true,
+    "mailNickname": "mockpack-dup",
+    "userPrincipalName": "$env:TM_USER_UPN",
+    "password": "$env:TM_PW",
+    "forceChangePasswordNextSignIn": true
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/users"
+   ],
+   "note": "The user principal name already exists."
+  },
+  {
+   "operation": "update_user",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "based_on": "User ID",
+    "id": "$env:TM_USER_ID",
+    "jobTitle": "Mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_USER_ID"
+   ]
+  },
+  {
+   "operation": "update_user",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "based_on": "User ID",
+    "id": "$env:TM_USER_ID",
+    "jobTitle": "Mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "update_user",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "based_on": "User ID",
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "jobTitle": "x"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "delete_user",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "based_on": "User ID",
+    "id": "$env:TM_USER2_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_USER2_ID"
+   ]
+  },
+  {
+   "operation": "delete_user",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "based_on": "User ID",
+    "id": "$env:TM_USER2_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "delete_user",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "based_on": "User ID",
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_groups",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "get_groups",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {},
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_groups",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "create_group",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "displayName": "mockpack created group",
+    "mailNickname": "mockpack-created-group",
+    "mailEnabled": false,
+    "securityEnabled": true,
+    "groupTypes": "",
+    "description": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/groups"
+   ]
+  },
+  {
+   "operation": "create_group",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "displayName": "mockpack created group",
+    "mailNickname": "mockpack-created-group",
+    "mailEnabled": false,
+    "securityEnabled": true,
+    "groupTypes": "",
+    "description": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "delete_group",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_DEL"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_DEL"
+   ]
+  },
+  {
+   "operation": "delete_group",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_DEL"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "delete_group",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "add_owner",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_OPS"
+   ]
+  },
+  {
+   "operation": "add_owner",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "add_owner",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_group_owner",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS"
+   }
+  },
+  {
+   "operation": "get_group_owner",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_group_owner",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "remove_group_owner",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "owner_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_OPS"
+   ]
+  },
+  {
+   "operation": "remove_group_owner",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "owner_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "remove_group_owner",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "owner_id": "$env:TM_OWNER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_OPS"
+   ],
+   "note": "The last owner of a group cannot be removed."
+  },
+  {
+   "operation": "remove_group_owner",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "owner_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "add_member",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_OPS"
+   ]
+  },
+  {
+   "operation": "add_member",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "add_member",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_group_member",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS"
+   }
+  },
+  {
+   "operation": "get_group_member",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_group_member",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "remove_group_member",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_OPS"
+   ]
+  },
+  {
+   "operation": "remove_group_member",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_GROUP_OPS",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "remove_group_member",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "user_id": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_team",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID"
+   }
+  },
+  {
+   "operation": "get_team",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_team",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "list_user_joined_teams",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "user_id": "$env:TM_OWNER_ID"
+   }
+  },
+  {
+   "operation": "list_user_joined_teams",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "user_id": "$env:TM_OWNER_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_user_joined_teams",
+   "case": "ok-empty",
+   "kind": "success",
+   "variant": "empty",
+   "params": {
+    "user_id": "$env:TM_USER_ID"
+   }
+  },
+  {
+   "operation": "list_user_joined_teams",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "user_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "create_team",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "displayName": "mockpack created team",
+    "description": "mockpack probe",
+    "user_id": "$env:TM_OWNER_ID",
+    "visibility": "Private"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/teams",
+    "$env:TM_OWNER_ID"
+   ]
+  },
+  {
+   "operation": "create_team",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "displayName": "mockpack created team",
+    "description": "mockpack probe",
+    "user_id": "$env:TM_OWNER_ID",
+    "visibility": "Private"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "create_team",
+   "case": "err-5xx",
+   "kind": "error",
+   "variant": "5xx",
+   "params": {
+    "displayName": "mockpack bad team",
+    "description": "mockpack probe",
+    "user_id": "ffd677d8-a140-5104-b21a-de56558a2d4c",
+    "visibility": "Private"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/teams"
+   ],
+   "note": "The owner user does not exist."
+  },
+  {
+   "operation": "update_team",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "id": "$env:TM_TEAM_ID",
+    "custom_attributes": {
+     "description": "mockpack scratch team updated"
+    }
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "update_team",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "id": "$env:TM_TEAM_ID",
+    "custom_attributes": {
+     "description": "mockpack scratch team updated"
+    }
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "update_team",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "custom_attributes": {
+     "description": "x"
+    }
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "archive_team",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "id": "$env:TM_TEAM_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "archive_team",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "id": "$env:TM_TEAM_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "archive_team",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "unarchive_team",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "id": "$env:TM_TEAM_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "unarchive_team",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "id": "$env:TM_TEAM_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "unarchive_team",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "clone_team",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "id": "$env:TM_TEAM_ID",
+    "displayName": "mockpack cloned team",
+    "mailNickname": "mockpack-cloned-team",
+    "partsToClone": "apps,tabs,settings,channels,members",
+    "visibility": "Private"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "clone_team",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "id": "$env:TM_TEAM_ID",
+    "displayName": "mockpack cloned team",
+    "mailNickname": "mockpack-cloned-team",
+    "partsToClone": "apps,tabs,settings,channels,members",
+    "visibility": "Private"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "clone_team",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "displayName": "x",
+    "mailNickname": "mockpack-nope",
+    "partsToClone": "apps",
+    "visibility": "Private"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_channel",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID"
+   }
+  },
+  {
+   "operation": "get_channel",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_channel",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "create_channel",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "displayName": "mockpack created channel",
+    "description": "mockpack probe",
+    "membershipType": "Standard"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "create_channel",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "displayName": "mockpack created channel",
+    "description": "mockpack probe",
+    "membershipType": "Standard"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "create_channel",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "group_id": "507a05db-6466-5486-bcbe-5151ab900e1a",
+    "displayName": "x",
+    "description": "x",
+    "membershipType": "Standard"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "507a05db-6466-5486-bcbe-5151ab900e1a"
+   ]
+  },
+  {
+   "operation": "get_channel_messages",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_SL_TEAM",
+    "channel_id": "$env:TM_SL_CH"
+   }
+  },
+  {
+   "operation": "get_channel_messages",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_SL_TEAM",
+    "channel_id": "$env:TM_SL_CH"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_channel_messages",
+   "case": "err-410",
+   "kind": "error",
+   "variant": "410",
+   "params": {
+    "group_id": "$env:TM_SL_TEAM",
+    "channel_id": "19:d392149171b753808868dedc222e9f2c@thread.tacv2"
+   }
+  },
+  {
+   "operation": "get_replies_to_channel_message",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_SL_TEAM",
+    "channel_id": "$env:TM_SL_CH",
+    "message_id": "$env:TM_SL_REPLY_MSG",
+    "limit": 5
+   }
+  },
+  {
+   "operation": "get_replies_to_channel_message",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_SL_TEAM",
+    "channel_id": "$env:TM_SL_CH",
+    "message_id": "$env:TM_SL_REPLY_MSG",
+    "limit": 5
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_replies_to_channel_message",
+   "case": "ok-empty",
+   "kind": "success",
+   "variant": "empty",
+   "params": {
+    "group_id": "$env:TM_SL_TEAM",
+    "channel_id": "$env:TM_SL_CH",
+    "message_id": "1700000000000",
+    "limit": 5
+   }
+  },
+  {
+   "operation": "get_chat_messages",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID"
+   }
+  },
+  {
+   "operation": "get_chat_messages",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_chat_messages",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "chat_id": "19:nosuchchat@unq.gbl.spaces"
+   }
+  },
+  {
+   "operation": "get_users_all_messages",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "based_on": "User ID",
+    "user_id": "$env:TM_OWNER_ID",
+    "limit": 5
+   }
+  },
+  {
+   "operation": "get_users_all_messages",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "based_on": "User ID",
+    "user_id": "$env:TM_OWNER_ID",
+    "limit": 5
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_team_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "list_team_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {},
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_group_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "list_group_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {},
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_user_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {}
+  },
+  {
+   "operation": "list_user_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {},
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_channel_options",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID"
+   }
+  },
+  {
+   "operation": "list_channel_options",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_chats",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "user_id": "$env:TM_OWNER_ID"
+   }
+  },
+  {
+   "operation": "list_chats",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "user_id": "$env:TM_OWNER_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_chat_members",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID"
+   }
+  },
+  {
+   "operation": "list_chat_members",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_chat_members",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "chat_id": "19:nosuchchat@unq.gbl.spaces"
+   }
+  },
+  {
+   "operation": "create_chat",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "chat_type": "oneOnOne",
+    "members": "$env:TM_OWNER_UPN,$env:TM_USER_UPN"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/chats"
+   ],
+   "note": "Needs Chat.Create, which the test app does not have."
+  },
+  {
+   "operation": "add_chat_member",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID",
+    "member": "$env:TM_USER_UPN"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_CHAT_ID"
+   ],
+   "note": "A one-on-one chat refuses new members."
+  },
+  {
+   "operation": "get_user_presence",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "user_id": "$env:TM_OWNER_ID"
+   }
+  },
+  {
+   "operation": "get_user_presence",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "user_id": "$env:TM_OWNER_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "get_user_presence",
+   "case": "ok-unknown-user",
+   "kind": "success",
+   "variant": "unknown-user",
+   "params": {
+    "user_id": "507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "list_channel_members",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_PRIV"
+   }
+  },
+  {
+   "operation": "list_channel_members",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_PRIV"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "list_channel_members",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "19:b22cfe43a691533f861146a2d9691605@thread.tacv2"
+   }
+  },
+  {
+   "operation": "add_channel_member",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_PRIV",
+    "member": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "add_channel_member",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_PRIV",
+    "member": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "add_channel_member",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "19:b503ba16143a5fdbbbe2aa1baf30ad49@thread.tacv2",
+    "member": "$env:TM_USER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "archive_channel",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_ARCH"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_CH_ARCH"
+   ]
+  },
+  {
+   "operation": "archive_channel",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_ARCH"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "archive_channel",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "19:5afbe3f2b51f50d492fe03fb1c737bf1@thread.tacv2"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "delete_channel",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_DEL"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_CH_DEL"
+   ]
+  },
+  {
+   "operation": "delete_channel",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_DEL"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID",
+    "$env:TM_USER_ID",
+    "$env:TM_OWNER_ID",
+    "$env:TM_CH_PRIV",
+    "$env:TM_GROUP_OPS",
+    "/users",
+    "/groups",
+    "/teams",
+    "/chats",
+    "/onlineMeetings"
+   ],
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "delete_channel",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "19:d54e8c3dfe9f5244a8dfa774c3b10dd7@thread.tacv2"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "send_message",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_type": "Text",
+    "message": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ],
+   "note": "Application tokens cannot post channel messages; only delegated can."
+  },
+  {
+   "operation": "reply_messages",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_id": "1700000000000",
+    "message": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "messages_mention",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message": "mockpack probe",
+    "user_id": "$env:TM_USER_ID",
+    "displayName": "mockpack"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "update_message",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "scope": "channel",
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_id": "1700000000000",
+    "message": "x"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "delete_message",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "scope": "channel",
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_id": "1700000000000"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ]
+  },
+  {
+   "operation": "pin_message",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID",
+    "message_id": "1700000000000"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_CHAT_ID"
+   ]
+  },
+  {
+   "operation": "send_chat",
+   "case": "err-wrong-auth-method",
+   "kind": "error",
+   "variant": "wrong-auth-method",
+   "params": {
+    "sender_user_email": "$env:TM_OWNER_UPN",
+    "receiver_user_email": "$env:TM_USER_UPN",
+    "message_type": "Text",
+    "message": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/chats",
+    "$env:TM_OWNER_ID",
+    "$env:TM_USER_ID"
+   ]
+  },
+  {
+   "operation": "create_meeting",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "subject": "mockpack probe",
+    "user_id": "$env:TM_OWNER_ID",
+    "startDateTime": "2030-01-01T10:00:00Z",
+    "endDateTime": "2030-01-01T11:00:00Z"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_OWNER_ID"
+   ],
+   "note": "Needs a tenant application access policy for the app."
+  },
+  {
+   "operation": "get_meeting",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "meeting_id": "MSo1N2Y5ZGFjYy03MWJmLTQ3NDMtYjQxMy01M2EdFAKE",
+    "user_id": "$env:TM_OWNER_ID"
+   }
+  },
+  {
+   "operation": "update_meeting",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "meeting_id": "MSo1N2Y5ZGFjYy03MWJmLTQ3NDMtYjQxMy01M2EdFAKE",
+    "user_id": "$env:TM_OWNER_ID",
+    "subject": "x"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_OWNER_ID"
+   ]
+  },
+  {
+   "operation": "delete_meeting",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "meeting_id": "MSo1N2Y5ZGFjYy03MWJmLTQ3NDMtYjQxMy01M2EdFAKE",
+    "user_id": "$env:TM_OWNER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_OWNER_ID"
+   ]
+  },
+  {
+   "operation": "send_message_or_approval_form_to_bot",
+   "case": "err-bad-app-password",
+   "kind": "error",
+   "variant": "bad-app-password",
+   "config": {
+    "enable_teams_bot": true,
+    "app_service_url": "https://smba.trafficmanager.net/amer/",
+    "app_id": "$env:M365_BOT_CLIENT_ID",
+    "app_pass": "REDACTED"
+   },
+   "params": {
+    "type": "Text Message",
+    "conversation_id": "19:5f490c5b7ce55f2b9f998cba20997058@thread.tacv2",
+    "message": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/v3/conversations"
+   ],
+   "note": "Bot Framework token request with a wrong app password: refused."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "method": "GET",
+    "endpoint": "/teams/$env:TM_TEAM_ID"
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-401",
+   "kind": "error",
+   "variant": "401",
+   "config": {
+    "accessToken": "REDACTED"
+   },
+   "params": {
+    "method": "GET",
+    "endpoint": "/teams/$env:TM_TEAM_ID"
+   },
+   "note": "Invalid bearer token on purpose: Graph answers 401."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "ok-empty",
+   "kind": "success",
+   "variant": "empty",
+   "params": {
+    "method": "GET",
+    "endpoint": "/users",
+    "query": {
+     "$filter": "displayName eq 'zzz-no-such-user-mockpack'"
+    }
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "ok-paged",
+   "kind": "success",
+   "variant": "paged",
+   "params": {
+    "method": "GET",
+    "endpoint": "/users",
+    "query": {
+     "$top": "2",
+     "$select": "id,displayName"
+    }
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-403",
+   "kind": "error",
+   "variant": "403",
+   "params": {
+    "method": "GET",
+    "endpoint": "/reports/getTeamsUserActivityUserDetail(period='D7')"
+   },
+   "note": "Needs Reports.Read.All, which the test app does not have."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-404",
+   "kind": "error",
+   "variant": "404",
+   "params": {
+    "method": "GET",
+    "endpoint": "/teams/507a05db-6466-5486-bcbe-5151ab900e1a"
+   }
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "err-400",
+   "kind": "error",
+   "variant": "400",
+   "params": {
+    "method": "GET",
+    "endpoint": "/users",
+    "query": {
+     "$filter": "notAProperty eq 'x'"
+    }
+   }
+  },
+  {
+   "operation": "send_message",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_type": "Text",
+    "message": "mockpack message"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "reply_messages",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_id": "$env:TM_MSG_ID",
+    "message": "mockpack reply"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "messages_mention",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "group_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message": "mockpack mention",
+    "user_id": "$env:TM_USER_ID",
+    "displayName": "mockpack"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "update_message",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "scope": "channel",
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_id": "$env:TM_MSG_ID",
+    "message": "mockpack edited"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "pin_message",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "chat_id": "$env:TM_CHAT_ID",
+    "message_id": "$env:TM_CHAT_MSG_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_CHAT_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "create_chat",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "chat_type": "oneOnOne",
+    "members": "$env:TM_OWNER_UPN,$env:TM_USER_UPN"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/chats"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "delete_message",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "scope": "channel",
+    "team_id": "$env:TM_TEAM_ID",
+    "channel_id": "$env:TM_CH_GEN",
+    "message_id": "$env:TM_MSG_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_TEAM_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "send_chat",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "sender_user_email": "$env:TM_OWNER_UPN",
+    "receiver_user_email": "$env:TM_USER_UPN",
+    "message_type": "Text",
+    "message": "mockpack chat"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/chats",
+    "$env:TM_CHAT_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user: sending as a user needs it, the app-only token is refused."
+  },
+  {
+   "operation": "add_chat_member",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "chat_id": "$env:TM_GROUP_CHAT_ID",
+    "member": "$env:TM_SCRATCH_UPN",
+    "owner": true
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "$env:TM_GROUP_CHAT_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user; members can only be added to a group chat."
+  },
+  {
+   "operation": "create_meeting",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "subject": "mockpack meeting",
+    "user_id": "$env:TM_OWNER_ID",
+    "startDateTime": "2026-12-21T16:00:00Z",
+    "endDateTime": "2026-12-21T16:30:00Z"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/onlineMeetings",
+    "$env:TM_MEET_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user (OnlineMeetings.ReadWrite)."
+  },
+  {
+   "operation": "get_meeting",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "meeting_id": "$env:TM_MEET_ID",
+    "user_id": "$env:TM_OWNER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/onlineMeetings",
+    "$env:TM_MEET_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user (OnlineMeetings.ReadWrite)."
+  },
+  {
+   "operation": "update_meeting",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "meeting_id": "$env:TM_MEET_ID",
+    "user_id": "$env:TM_OWNER_ID",
+    "subject": "mockpack renamed"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/onlineMeetings",
+    "$env:TM_MEET_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user (OnlineMeetings.ReadWrite)."
+  },
+  {
+   "operation": "delete_meeting",
+   "case": "ok-delegated",
+   "kind": "success",
+   "variant": "normal",
+   "config": {
+    "auth_type": "On behalf of User - Delegate Permission",
+    "accessToken": "$env:TM_DELEGATED_TOKEN"
+   },
+   "params": {
+    "meeting_id": "$env:TM_MEET_ID",
+    "user_id": "$env:TM_OWNER_ID"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/onlineMeetings",
+    "$env:TM_MEET_ID"
+   ],
+   "note": "Delegated sign-in as the lab test user (OnlineMeetings.ReadWrite)."
+  },
+  {
+   "operation": "execute_api_request",
+   "case": "ok-users-health",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "method": "GET",
+    "endpoint": "/users"
+   }
+  },
+  {
+   "operation": "send_message_or_approval_form_to_bot",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "type": "Manual Input Form",
+    "message_type": "Text",
+    "message": "mockpack probe",
+    "input": {
+     "owner_details": {
+      "emailRecipients": "alice.adams@contoso.example"
+     }
+    }
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/v3/conversations",
+    "/msteamsbot/"
+   ],
+   "note": "Derived, never live-recorded: app-only bots cannot send (the tenant refuses without Chat.Create), the shipped package lacks the compiled listener/auth_util module, and the token/listener hosts are hardcoded constants. The pack serves the two relay legs (v3/conversations, msteamsbot/api/sendCard); the Graph resolution legs (users/{id}, groups) ride the pack handlers. Re-record only against a tenant whose app holds Chat.Create and a real bot registration."
+  },
+  {
+   "operation": "send_chat",
+   "case": "ok-normal",
+   "kind": "success",
+   "variant": "normal",
+   "params": {
+    "sender_user_email": "alice.adams@contoso.example",
+    "receiver_user_email": "bob.barnes@contoso.example",
+    "message_type": "Text",
+    "message": "mockpack probe"
+   },
+   "writes": true,
+   "throwaway_ids": [
+    "/chats",
+    "alice.adams@contoso.example",
+    "bob.barnes@contoso.example"
+   ],
+   "note": "Derived from the recorded ok-delegated chain: app-only send is refused live (403, missing Chat.Create), so the success flow is synthesized from the delegated recording with the app-only config."
+  }
+ ]
+}

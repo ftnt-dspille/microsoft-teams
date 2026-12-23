@@ -56,7 +56,10 @@ def api_request(method, endpoint, connector_info, config, params=None, data=None
     headers = dict(headers or {})
     try:
         if is_bot_api:
-            endpoint = config.get("app_service_url") + endpoint
+            # Normalize the join so the base works with or without a trailing slash; bot_api_url lets a
+            # mock (or a relocated Bot Service endpoint) stand in without enabling the listener branch.
+            base = (config.get("bot_api_url") or config.get("app_service_url") or "").rstrip("/")
+            endpoint = base + "/" + endpoint if base else endpoint
             token = get_botframework_token(config, connector_info, config.get('config_id'))
             headers['Authorization'] = token
             headers['Content-Type'] = 'application/json'
@@ -742,15 +745,20 @@ def send_message_or_approval_form_to_bot(config, params, connector_info):
         payload = get_bot_message_payload(params)
         input_data = params.get('input', {})
         bot_context = input_data.get('input', {}).get('bot_context', {})
-        service_url = bot_context.get('service_url') or config.get('app_service_url')
+        service_url = bot_context.get('service_url') or config.get('bot_api_url') or config.get('app_service_url')
         params = {
             'conversation_id': conversation_id,
             'app_id': config.get('app_id'),
             'app_pass': config.get('app_pass'),
             'service_url': service_url
         }
-        endpoint = BOT_HOST + BOT_SEND_MESSAGE_API
-        return make_rest_call(endpoint, method='POST', params=params, data=json.dumps(payload))
+        # The listener host and its shared secret are configurable so a mock (or a relocated listener)
+        # can stand in for the hardcoded https://localhost default.
+        endpoint = (config.get('bot_listener_url') or BOT_HOST) + BOT_SEND_MESSAGE_API
+        secret = config.get('bot_listener_secret')
+        headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer {0}'.format(secret)} if secret else None
+        return make_rest_call(endpoint, method='POST', params=params, data=json.dumps(payload), headers=headers,
+                              secret_override=secret)
     except Exception as err:
         raise ConnectorError(str(err))
 
