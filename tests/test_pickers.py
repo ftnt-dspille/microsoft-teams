@@ -50,6 +50,25 @@ def test_team_options_are_name_id_strings_filtered_to_teams(capture):
     assert "Team" in capture["calls"][0]["params"]["$filter"]
 
 
+def test_options_follow_the_next_page(monkeypatch, capture):
+    pages = [{"value": [{"id": "g1", "displayName": "Alpha"}],
+              "@odata.nextLink": "https://graph.microsoft.com/v1.0/groups?$select=id,displayName&$skiptoken=x"},
+             {"value": [{"id": "g2", "displayName": "Beta"}]}]
+    calls = []
+    monkeypatch.setattr(ops_mod, "request", lambda method, endpoint, params=None, **kw: (
+        calls.append((endpoint, params)), _Resp(200, pages[len(calls) - 1]))[1])
+    assert ops_mod.operations["list_group_options"](CFG, {}, INFO) == ["Alpha [g1]", "Beta [g2]"]
+    assert calls[0][1]["$top"] == 999
+    assert calls[1] == ("https://graph.microsoft.com/v1.0/groups?$select=id,displayName&$skiptoken=x", None)
+
+
+def test_options_stop_after_a_few_pages(monkeypatch, capture):
+    calls = []
+    page = {"value": [{"id": "g", "displayName": "G"}], "@odata.nextLink": "https://graph.microsoft.com/v1.0/groups?$skiptoken=x"}
+    monkeypatch.setattr(ops_mod, "request", lambda *a, **kw: (calls.append(a), _Resp(200, page))[1])
+    assert len(ops_mod.operations["list_team_options"](CFG, {}, INFO)) == len(calls) == ops_mod._PICKER_PAGES
+
+
 def test_user_options_fall_back_to_upn(capture):
     capture["body"] = {"value": [{"id": "u1", "userPrincipalName": "a@example.com"}]}
     assert ops_mod.operations["list_user_options"](CFG, {}, INFO) == ["a@example.com [u1]"]

@@ -1074,11 +1074,25 @@ def _check_health(config, connector_info={}, config_id=None):
 PICKER_OPS = {"list_team_options", "list_group_options", "list_user_options", "list_channel_options"}
 _PICKER_ID_RE = re.compile(r'^(?P<name>.*\S)\s*\[(?P<id>[^\[\]]+)\]$')
 _PICKER_PARAM_KEYS = ("group_id", "channel_id", "user_id", "owner_id", "id")
-_PICKER_LIMIT = 100
+_PICKER_LIMIT = 999  # Graph's largest page of groups or users; the default page holds 100
+_PICKER_PAGES = 5  # a dropdown with more entries than this is of no use: type the id instead
 
 
-def _picker_labels(resp):
-    items = resp.get('value', []) if isinstance(resp, dict) else []
+def _picker_items(endpoint, config, connector_info, params):
+    """The entries of a Graph list, following @odata.nextLink (an absolute URL that carries the query)."""
+    items = []
+    for _page in range(_PICKER_PAGES):
+        resp = api_request("GET", endpoint, connector_info, config, params=params)
+        if not isinstance(resp, dict):
+            break
+        items.extend(resp.get('value') or [])
+        endpoint, params = resp.get('@odata.nextLink', '').partition('/' + API_VERSION)[2], None
+        if not endpoint:
+            break
+    return items
+
+
+def _picker_labels(items):
     labels = []
     for item in items:
         if not isinstance(item, dict) or not item.get('id'):
@@ -1089,22 +1103,22 @@ def _picker_labels(resp):
 
 
 def list_team_options(config, params, connector_info):
-    resp = api_request("GET", "/groups", connector_info, config, params={
+    items = _picker_items("/groups", config, connector_info, params={
         '$filter': "resourceProvisioningOptions/Any(x:x eq 'Team')",
         '$select': 'id,displayName', '$top': _PICKER_LIMIT})
-    return _picker_labels(resp)
+    return _picker_labels(items)
 
 
 def list_group_options(config, params, connector_info):
-    resp = api_request("GET", "/groups", connector_info, config, params={
+    items = _picker_items("/groups", config, connector_info, params={
         '$select': 'id,displayName', '$top': _PICKER_LIMIT})
-    return _picker_labels(resp)
+    return _picker_labels(items)
 
 
 def list_user_options(config, params, connector_info):
-    resp = api_request("GET", "/users", connector_info, config, params={
+    items = _picker_items("/users", config, connector_info, params={
         '$select': 'id,displayName,userPrincipalName', '$top': _PICKER_LIMIT})
-    return _picker_labels(resp)
+    return _picker_labels(items)
 
 
 def list_channel_options(config, params, connector_info):
@@ -1112,9 +1126,9 @@ def list_channel_options(config, params, connector_info):
     group_id = _accept_picker_value(dict(params or {})).get('group_id')
     if not group_id:
         return []
-    resp = api_request("GET", '/teams/{0}/channels'.format(group_id), connector_info, config, params={
+    items = _picker_items('/teams/{0}/channels'.format(group_id), config, connector_info, params={
         '$select': 'id,displayName'})
-    return _picker_labels(resp)
+    return _picker_labels(items)
 
 
 def _accept_picker_value(params):

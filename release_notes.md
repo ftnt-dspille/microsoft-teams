@@ -5,6 +5,7 @@
 - Send Message or Approval Form to Bot finds a team by name in tenants with more than 100 groups. Before, the message went to no conversation. A group that has the team's name but no channels is skipped.
 - Optional bot settings: Bot API URL, Bot Token URL, Bot Listener URL and Bot Listener Secret. Leave them empty for the real services; set them for a mock server or a listener on another host.
 - The bot token request follows the Verify SSL setting.
+- The Team, Group and User dropdowns list up to 4,995 entries. Before, they stopped at the first 100.
 
 ## 4.1.4
 
