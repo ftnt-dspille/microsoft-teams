@@ -5,7 +5,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Teams v2 - 4.1.9",
+      "name": "Sample - Microsoft Teams v2 - 4.1.10",
       "description": "Teams SOC and NOC question flows for the standalone listener. Each manual input is\ndelivered to Teams as an Adaptive Card by the listener sender and answered by a click\n(Bot Framework) or resumed directly through the FortiSOAR manual-input API.\n",
       "visible": true,
       "image": null,
@@ -1334,7 +1334,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Escalation_Team.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Groups",
                 "step_variables": [],
@@ -1399,7 +1399,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Escalation_Team.data.value[0].id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Team Details",
                 "step_variables": [],
@@ -2134,7 +2134,7 @@
                     "$filter": "{{ \"resourceProvisioningOptions/Any(x:x eq 'Team') and displayName eq '\" ~ (vars.steps.Notify_Team_Name.input.team_name | trim | replace(\"'\", \"''\")) ~ \"'\" }}"
                   }
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Groups",
                 "step_variables": [],
@@ -2199,7 +2199,7 @@
                 "params": {
                   "group_id": "{{ vars.steps.Find_Notify_Team.data.value[0].id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Team Details",
                 "step_variables": [],
@@ -2686,7 +2686,7 @@
                   "members": "{{ vars.member_list }}",
                   "first_message": "Alert: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/alerts/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Chat",
                 "step_variables": [],
@@ -3007,7 +3007,7 @@
                   "description": "War room for incident {{ vars.input.records[0].uuid }}",
                   "membershipType": "Private"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Channel",
                 "step_variables": [],
@@ -3034,7 +3034,7 @@
                   "channel_id": "{{ vars.steps.Create_War_Room_Channel.data.id }}",
                   "member": "{{ vars.item }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Add Channel Member",
                 "step_variables": [],
@@ -3067,7 +3067,7 @@
                   "message_type": "Text",
                   "message": "Incident: {{ vars.input.records[0].name }} | Severity: {{ vars.input.records[0].severity.itemValue | default(vars.input.records[0].severity, true) }} | Open in FortiSOAR: {{ vars.input.params.soar_base_url }}/modules/incidents/{{ vars.input.records[0].uuid }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Send Message to Channel",
                 "step_variables": [],
@@ -3137,7 +3137,7 @@
                   "user_id": "{{ vars.input.params.organizer_upn }}",
                   "subject": "P1 bridge: {{ vars.input.records[0].name }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Meeting",
                 "step_variables": [],
@@ -3165,7 +3165,7 @@
                   "message_type": "Text",
                   "message": "P1 bridge: {{ vars.steps.Create_Bridge.data.joinWebUrl | default('(no join link returned)', true) }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Send Message to Channel",
                 "step_variables": [],
@@ -3458,7 +3458,7 @@
                   "message_id": "{{ (vars.steps.Find_War_Room[0].collaboration | from_json).message_id }}",
                   "message": "Status: {{ vars.input.records[0].status.itemValue | default(vars.input.records[0].status, true) }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Update Message",
                 "step_variables": [],
@@ -3678,7 +3678,7 @@
                   "message_type": "Text",
                   "message": "War room closed for {{ vars.input.records[0].name }}. Summary: {{ vars.input.params.closing_summary }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Send Message to Channel",
                 "step_variables": [],
@@ -3702,7 +3702,7 @@
                   "team_id": "{{ vars.input.params.war_room_team_id }}",
                   "channel_id": "{{ vars.input.params.war_room_channel_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Archive Channel",
                 "step_variables": [],
@@ -3899,7 +3899,7 @@
                 "params": {
                   "user_id": "{{ vars.input.params.oncall_upn }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get User Presence",
                 "step_variables": [],
@@ -3953,7 +3953,7 @@
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.oncall_upn }}",
                   "first_message": "{{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Chat",
                 "step_variables": [],
@@ -3979,7 +3979,7 @@
                   "members": "{{ vars.input.params.pager_upn }},{{ vars.input.params.backup_upn }}",
                   "first_message": "On-call analyst is not available. Escalated to backup: {{ vars.input.params.page_text }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Chat",
                 "step_variables": [],
@@ -4605,7 +4605,7 @@
                   "forceChangePasswordNextSignIn": "{{ vars.input.params.forceChangePasswordNextSignIn }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create User",
                 "step_variables": [],
@@ -4829,7 +4829,7 @@
                   "$top": "{{ vars.input.params['$top'] }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get All Users",
                 "step_variables": [],
@@ -5004,7 +5004,7 @@
                   "based_on": "User ID",
                   "id": "{{ vars.input.params.id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get User Details",
                 "step_variables": [],
@@ -5239,7 +5239,7 @@
                   "officeLocation": "{{ vars.input.params.officeLocation }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Update User Details",
                 "step_variables": [],
@@ -5414,7 +5414,7 @@
                   "based_on": "User ID",
                   "id": "{{ vars.input.params.id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Delete User",
                 "step_variables": [],
@@ -5658,7 +5658,7 @@
                   "visibility": "{{ vars.input.params.visibility }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Group",
                 "step_variables": [],
@@ -5832,7 +5832,7 @@
                 "params": {
                   "group_id": "{{ vars.input.params.group_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Delete Group",
                 "step_variables": [],
@@ -6016,7 +6016,7 @@
                   "group_id": "{{ vars.input.params.group_id }}",
                   "user_id": "{{ vars.input.params.user_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Add Group's Owner",
                 "step_variables": [],
@@ -6200,7 +6200,7 @@
                   "group_id": "{{ vars.input.params.group_id }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Group's Owner",
                 "step_variables": [],
@@ -6384,7 +6384,7 @@
                   "group_id": "{{ vars.input.params.group_id }}",
                   "owner_id": "{{ vars.input.params.owner_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Remove Group's Owner",
                 "step_variables": [],
@@ -6568,7 +6568,7 @@
                   "group_id": "{{ vars.input.params.group_id }}",
                   "user_id": "{{ vars.input.params.user_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Add Group's Member",
                 "step_variables": [],
@@ -6762,7 +6762,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Group's Member",
                 "step_variables": [],
@@ -6946,7 +6946,7 @@
                   "group_id": "{{ vars.input.params.group_id }}",
                   "user_id": "{{ vars.input.params.user_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Remove Group's Member",
                 "step_variables": [],
@@ -7140,7 +7140,7 @@
                   "channel_id": "{{ vars.input.params.channel_id }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Channel Details",
                 "step_variables": [],
@@ -7334,7 +7334,7 @@
                   "channel_id": "{{ vars.input.params.channel_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Channel's Messages",
                 "step_variables": [],
@@ -7508,7 +7508,7 @@
                 "params": {
                   "chat_id": "{{ vars.input.params.chat_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Chat Messages",
                 "step_variables": [],
@@ -7712,7 +7712,7 @@
                   "message_id": "{{ vars.input.params.message_id }}",
                   "limit": "{{ vars.input.params.limit }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Replies to Channel Message",
                 "step_variables": [],
@@ -7907,7 +7907,7 @@
                   "query_string": "{{ vars.input.params.query_string }}",
                   "limit": "{{ vars.input.params.limit }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get User's all Chat Messages",
                 "step_variables": [],
@@ -8111,7 +8111,7 @@
                   "message_id": "{{ vars.input.params.message_id }}",
                   "message": "{{ vars.input.params.message }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Reply Message",
                 "step_variables": [],
@@ -8325,7 +8325,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "displayName": "{{ vars.input.params.displayName }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Tag User in Message",
                 "step_variables": [],
@@ -8549,7 +8549,7 @@
                   "visibility": "{{ vars.input.params.visibility }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Create Team",
                 "step_variables": [],
@@ -8723,7 +8723,7 @@
                 "params": {
                   "user_id": "{{ vars.input.params.user_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get User's Teams",
                 "step_variables": [],
@@ -8907,7 +8907,7 @@
                   "id": "{{ vars.input.params.id }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Update Team Details",
                 "step_variables": [],
@@ -9081,7 +9081,7 @@
                 "params": {
                   "id": "{{ vars.input.params.id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Archive Team",
                 "step_variables": [],
@@ -9255,7 +9255,7 @@
                 "params": {
                   "id": "{{ vars.input.params.id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Unarchive Team",
                 "step_variables": [],
@@ -9469,7 +9469,7 @@
                   "partsToClone": "{{ vars.input.params.partsToClone }}",
                   "visibility": "{{ vars.input.params.visibility }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Clone Team",
                 "step_variables": [],
@@ -9663,7 +9663,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Get Meeting Details",
                 "step_variables": [],
@@ -9907,7 +9907,7 @@
                   "allowAttendeeToEnableMic": "{{ vars.input.params.allowAttendeeToEnableMic }}",
                   "custom_attributes": "{{ vars.input.params.custom_attributes }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Update Meeting Details",
                 "step_variables": [],
@@ -10091,7 +10091,7 @@
                   "meeting_id": "{{ vars.input.params.meeting_id }}",
                   "user_id": "{{ vars.input.params.user_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Delete Meeting",
                 "step_variables": [],
@@ -10286,7 +10286,7 @@
                   "receiver_user_email": "{{ vars.input.params.receiver_user_email }}",
                   "message": "{{ vars.input.params.message }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Send Direct Message",
                 "step_variables": [],
@@ -10461,7 +10461,7 @@
                   "type": "Manual Input Form",
                   "input": "{{ vars.input.params.input }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Send Bot Message/Input Form",
                 "step_variables": [],
@@ -10665,7 +10665,7 @@
                   "body": "{{ vars.input.params.body }}",
                   "query": "{{ vars.input.params.query }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],
@@ -10859,7 +10859,7 @@
                   "member": "{{ vars.input.params.member }}",
                   "owner": "{{ vars.input.params.owner }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Add Chat Member",
                 "step_variables": [],
@@ -11033,7 +11033,7 @@
                 "params": {
                   "chat_id": "{{ vars.input.params.chat_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "List Chat Members",
                 "step_variables": [],
@@ -11207,7 +11207,7 @@
                 "params": {
                   "user_id": "{{ vars.input.params.user_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "List Chats",
                 "step_variables": [],
@@ -11402,7 +11402,7 @@
                   "user_id": "{{ vars.input.params.user_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Delete Message",
                 "step_variables": [],
@@ -11586,7 +11586,7 @@
                   "chat_id": "{{ vars.input.params.chat_id }}",
                   "message_id": "{{ vars.input.params.message_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Pin Chat Message",
                 "step_variables": [],
@@ -11770,7 +11770,7 @@
                   "team_id": "{{ vars.input.params.team_id }}",
                   "channel_id": "{{ vars.input.params.channel_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "List Channel Members",
                 "step_variables": [],
@@ -11954,7 +11954,7 @@
                   "team_id": "{{ vars.input.params.team_id }}",
                   "channel_id": "{{ vars.input.params.channel_id }}"
                 },
-                "version": "4.1.9",
+                "version": "4.1.10",
                 "name": "Microsoft Teams v2",
                 "operationTitle": "Delete Channel",
                 "step_variables": [],
